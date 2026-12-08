@@ -515,7 +515,7 @@ function archivePage(items) {
     </a>`).join('\n    ')
     : '<p class="empty">La premi&egrave;re newsletter arrive bient&ocirc;t.</p>';
   return page({
-    title: 'La newsletter du mardi | Igor Sautier',
+    title: 'Newsletter IA gratuite chaque mardi | Igor Sautier',
     description: "Toutes les newsletters d'Igor Sautier : l'actu IA qui compte vraiment, un prompt à tester et une automatisation à copier. Chaque mardi, gratuit.",
     canonical: `${SITE}/newsletter/`,
     schema: jsonLd({
