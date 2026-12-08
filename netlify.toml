@@ -55,6 +55,11 @@
   status = 301
   force = true
 [[redirects]]
+  from = "/ressources/automatiser-son-entreprise.html"
+  to = "/ressources/automatiser-son-entreprise"
+  status = 301
+  force = true
+[[redirects]]
   from = "/ressources/claude-ou-chatgpt-pour-coder.html"
   to = "/ressources/claude-ou-chatgpt-pour-coder"
   status = 301

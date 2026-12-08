@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Comment automatiser son entreprise : le guide pas à pas | Igor Sautier</title>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="bc9d294b-7ed0-4bb4-a810-b07bada25d07"></script>
+<meta name="description" content="Comment automatiser son entreprise ? Quelles tâches automatiser, la méthode en 5 étapes, Make, Zapier ou n8n, l'IA et ce que ça coûte vraiment.">
+<link rel="canonical" href="https://nevios.fr/ressources/automatiser-son-entreprise">
+<meta property="og:title" content="Comment automatiser son entreprise : le guide pas à pas | Igor Sautier">
+<meta property="og:description" content="Comment automatiser son entreprise ? Quelles tâches automatiser, la méthode en 5 étapes, Make, Zapier ou n8n, l'IA et ce que ça coûte vraiment.">
+<meta property="og:image" content="https://nevios.fr/og/automatiser-son-entreprise.jpg">
+<meta property="og:image:alt" content="Igor Sautier, formateur IA et automatisation">
+<meta property="og:url" content="https://nevios.fr/ressources/automatiser-son-entreprise">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="@automatise_avec_igor">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Comment automatiser son entreprise : le guide pas à pas | Igor Sautier">
+<meta name="twitter:description" content="Comment automatiser son entreprise ? Quelles tâches automatiser, la méthode en 5 étapes, Make, Zapier ou n8n, l'IA et ce que ça coûte vraiment.">
+<meta name="twitter:image" content="https://nevios.fr/og/automatiser-son-entreprise.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://nevios.fr/#igor","name":"Igor Sautier","alternateName":"@automatise_avec_igor","url":"https://nevios.fr/","image":"https://nevios.fr/igor-avatar.jpg","jobTitle":"Formateur IA et automatisation","description":"Formateur IA et automatisation. Il aide les indépendants et les entreprises à utiliser l'IA (ChatGPT, Claude, n8n) pour automatiser leurs tâches.","knowsAbout":["Intelligence artificielle","Automatisation","ChatGPT","Claude","n8n","Prompt engineering"],"worksFor":{"@type":"Organization","name":"Nevios","url":"https://nevios.fr/"},"sameAs":["https://instagram.com/automatise_avec_igor","https://tiktok.com/@automatise_avec_igor","https://youtube.com/@automatise_avec_igor","https://linkedin.com/in/igor-sautier"]},{"@type":"WebSite","@id":"https://nevios.fr/#website","url":"https://nevios.fr/","name":"Igor Sautier","inLanguage":"fr-FR","publisher":{"@id":"https://nevios.fr/#igor"}},{"@type":"Article","@id":"https://nevios.fr/ressources/automatiser-son-entreprise#article","headline":"Comment automatiser son entreprise : le guide pas à pas","description":"Comment automatiser son entreprise ? Quelles tâches automatiser, la méthode en 5 étapes, Make, Zapier ou n8n, l'IA et ce que ça coûte vraiment.","url":"https://nevios.fr/ressources/automatiser-son-entreprise","mainEntityOfPage":"https://nevios.fr/ressources/automatiser-son-entreprise","image":"https://nevios.fr/og/automatiser-son-entreprise.jpg","inLanguage":"fr-FR","author":{"@id":"https://nevios.fr/#igor"},"publisher":{"@id":"https://nevios.fr/#igor"},"datePublished":"2026-12-08","dateModified":"2026-12-08"},{"@type":"FAQPage","@id":"https://nevios.fr/ressources/automatiser-son-entreprise#faq","inLanguage":"fr-FR","mainEntity":[{"@type":"Question","name":"Comment automatiser son entreprise ?","acceptedAnswer":{"@type":"Answer","text":"Note tes tâches répétitives pendant une semaine, avec le temps qu'elles te prennent. Choisis celle qui coûte le plus d'heures et qui suit des règles claires. Vérifie si tes outils actuels savent déjà l'automatiser, sinon relie-les avec Zapier, Make ou n8n. Mesure le temps gagné, puis passe à la tâche suivante."}},{"@type":"Question","name":"Quelles tâches automatiser dans une entreprise ?","acceptedAnswer":{"@type":"Answer","text":"Les tâches répétitives, aux règles claires, où une erreur se rattrape facilement : saisir les demandes de contact dans le CRM, relancer les factures impayées, trier les emails, ranger les factures reçues, résumer les réunions ou envoyer un rapport chaque semaine. Garde les décisions importantes pour un humain."}},{"@type":"Question","name":"Combien coûte l'automatisation d'une entreprise ?","acceptedAnswer":{"@type":"Answer","text":"Tu peux commencer gratuitement : Zapier et Make ont une version gratuite, et n8n est gratuit si tu l'installes toi-même. Les offres payantes démarrent entre 11 $ et 30 $ par mois selon l'outil et la formule. L'IA se paie à l'usage : trier 1 000 emails avec Claude Haiku 5.5 coûte une dizaine de centimes. Le vrai coût, c'est le temps de mise en place."}},{"@type":"Question","name":"Quel outil pour automatiser son entreprise ?","acceptedAnswer":{"@type":"Answer","text":"Zapier est le plus simple pour débuter. Make est un bon compromis entre simplicité et puissance. n8n donne le plus de contrôle : tu peux l'installer chez toi et il intègre l'IA. Avant de choisir, vérifie si tes outils actuels (facturation, CRM, messagerie) n'ont pas déjà des automatisations intégrées."}},{"@type":"Question","name":"Peut-on automatiser son entreprise sans savoir coder ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Zapier, Make et n8n fonctionnent avec un éditeur visuel : tu relies des blocs, sans écrire de code. Pour les étapes plus fines, comme trier un email ou extraire les données d'une facture, tu ajoutes une étape d'IA et tu lui donnes une consigne en français."}}]}]}</script>
+<link rel="preload" href="/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:'Outfit';font-style:normal;font-weight:400 800;font-display:swap;src:url(/fonts/outfit-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Outfit';font-style:normal;font-weight:400 800;font-display:swap;src:url(/fonts/outfit-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}</style>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+    --accent:#BB111C;
+    --accent-hover:#a00f18;
+    --t1:#1a1a1a;
+    --t2:#6b6b6b;
+    --t3:#6e6e6e;
+    --bg:#f5f2ef;
+    --card:#ffffff;
+    --line:#ded9d3;
+    --sans:'Outfit',system-ui,sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);font-size:15px;background:var(--bg);color:var(--t1);-webkit-font-smoothing:antialiased;line-height:1.7}
+::selection{background:rgba(187,17,28,0.12)}
+a{text-decoration:none;color:inherit}
+img{display:block;max-width:100%}
+
+/* ---- NAV ---- */
+nav{position:sticky;top:0;z-index:100;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav-inner{max-width:1280px;margin:0 auto;padding:0 48px;display:flex;align-items:center;justify-content:space-between;height:56px}
+.nav-brand{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:700}
+.nav-avatar{width:36px;height:36px;border-radius:50%;overflow:hidden;flex-shrink:0}
+.nav-avatar img{width:100%;height:100%;object-fit:cover}
+.nav-links{display:flex;align-items:center;gap:32px}
+.nav-links a{font-size:14px;color:var(--t2);font-weight:400;transition:color .15s}
+.nav-links a:hover{color:var(--t1)}
+.nav-cta{display:inline-flex;align-items:center;background:var(--accent);color:#fff;font-size:14px;font-weight:600;padding:8px 20px;border-radius:9999px;border:none;cursor:pointer;transition:background .15s}
+.nav-cta:hover{background:var(--accent-hover)}
+.hamburger{display:none;background:none;border:none;cursor:pointer;padding:12px 10px;margin-right:-10px;min-width:44px;min-height:44px;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.hamburger span{display:block;width:20px;height:1.5px;background:var(--t1);border-radius:1px}
+.mobile-overlay{display:none;position:fixed;inset:0;z-index:150;background:rgba(0,0,0,0.3)}
+.mobile-overlay.open{display:block}
+.mobile-menu{display:none;position:fixed;top:0;left:0;bottom:0;width:85%;max-width:380px;background:var(--bg);z-index:200;flex-direction:column;overflow-y:auto;box-shadow:4px 0 24px rgba(0,0,0,0.1)}
+.mobile-menu.open{display:flex}
+.mm-close{position:absolute;top:16px;right:16px;background:none;border:1px solid var(--line);border-radius:8px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;color:var(--t2)}
+.mm-profile{text-align:center;padding:64px 24px 24px;border-bottom:1px solid var(--line)}
+.mm-avatar{width:80px;height:80px;border-radius:50%;overflow:hidden;margin:0 auto 12px}
+.mm-avatar img{width:100%;height:100%;object-fit:cover}
+.mm-name{font-size:18px;font-weight:700}
+.mm-title{font-size:14px;color:var(--t3)}
+.mm-links{padding:16px 0;flex:1}
+.mm-link{display:flex;align-items:center;gap:14px;padding:14px 24px;font-size:16px;color:var(--t2);font-weight:500;transition:color .15s}
+.mm-link:hover,.mm-link.active{background:rgba(0,0,0,0.03);color:var(--accent)}
+.mm-link:hover svg,.mm-link.active svg{color:var(--accent)}
+.mm-link svg{width:20px;height:20px;flex-shrink:0;color:var(--t3)}
+.mm-bottom{padding:20px 24px;border-top:1px solid var(--line)}
+.mm-bottom p{font-size:15px;font-weight:700;margin-bottom:4px}
+.mm-bottom .mm-sub{font-size:13px;color:var(--t3);font-weight:400;margin-bottom:12px}
+.mm-bottom .mm-cta{display:block;width:100%;padding:14px;background:var(--accent);color:#fff;border-radius:9999px;font-size:15px;font-weight:600;text-align:center;border:none;cursor:pointer;font-family:var(--sans)}
+
+/* ---- BACK LINK ---- */
+.back-bar{max-width:720px;margin:0 auto;padding:24px 24px 0}
+.back-bar a{font-size:14px;color:var(--t2);font-weight:500;transition:color .15s}
+.back-bar a:hover{color:var(--t1)}
+
+/* ---- ARTICLE ---- */
+.wrap{max-width:720px;margin:0 auto;padding:32px 24px 80px}
+.meta{font-size:12px;color:var(--t2);margin-bottom:10px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.cat{color:var(--accent);font-weight:600;text-transform:uppercase;letter-spacing:1.5px}
+h1{font-size:40px;font-weight:800;line-height:1.1;margin-bottom:14px}
+.subtitle{font-size:17px;color:var(--t2);margin-bottom:40px;line-height:1.6}
+
+/* ---- TOC ---- */
+.toc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px 28px;margin-bottom:40px}
+.toc-title{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:var(--t3);margin-bottom:12px}
+.toc ul{list-style:none;margin:0;padding:0}
+.toc li{margin-bottom:8px}
+.toc a{font-size:15px;color:var(--t2);font-weight:500;transition:color .15s}
+.toc a:hover{color:var(--accent)}
+
+/* ---- CONTENT ---- */
+.content h2{font-size:22px;font-weight:700;margin:36px 0 12px;line-height:1.3}
+.content p{font-size:16px;color:#444;margin-bottom:16px;line-height:1.7}
+.content strong{color:var(--t1)}
+.content ul{margin:0 0 16px 20px;color:#444}
+.content li{margin-bottom:8px;font-size:15px;line-height:1.6}
+.content li strong{color:var(--t1)}
+
+/* ---- SUMMARY TABLE ---- */
+.summary-table{width:100%;border-collapse:collapse;margin:20px 0 28px;font-size:14px}
+.summary-table th{text-align:left;padding:12px 16px;background:var(--card);border:1px solid var(--line);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:0.5px;color:var(--t2)}
+.summary-table td{padding:12px 16px;border:1px solid var(--line);color:#444;line-height:1.5}
+.summary-table tr:nth-child(even) td{background:var(--card)}
+.summary-table .winner{color:var(--accent);font-weight:600}
+
+/* ---- PROMPT BLOCK ---- */
+.prompt-block{background:#1a1a1a;border-radius:12px;margin:20px 0 28px;overflow:hidden}
+.prompt-header{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;border-bottom:1px solid rgba(255,255,255,0.08)}
+.prompt-label{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:1.5px;color:rgba(255,255,255,0.65)}
+.prompt-copy{background:none;border:1px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.6);font-size:12px;font-weight:600;padding:4px 14px;border-radius:6px;cursor:pointer;font-family:var(--sans);transition:all .15s}
+.prompt-copy:hover{border-color:rgba(255,255,255,0.3);color:#fff}
+.prompt-text{padding:20px;font-size:14px;color:rgba(255,255,255,0.88);line-height:1.7;white-space:pre-wrap;word-wrap:break-word;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+
+/* ---- TIP BOX ---- */
+.tip-box{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:0 12px 12px 0;padding:20px 24px;margin:20px 0 28px}
+.tip-box p{font-size:15px;color:#444;line-height:1.7;margin:0}
+.tip-box strong{color:var(--t1)}
+
+/* ---- EN BREF + FAQ: the short answers search engines and AI assistants quote ---- */
+.tldr{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:0 12px 12px 0;padding:18px 22px;margin:-16px 0 36px}
+.tldr-label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:var(--accent);margin-bottom:6px}
+.tldr p{font-size:16px;color:var(--t1);line-height:1.6;margin:0}
+.content .faq-q{font-size:17px;font-weight:700;margin:24px 0 8px;line-height:1.4}
+.related-nl{margin-top:20px;font-size:14px;color:var(--t2);line-height:1.6}
+.related-nl a{color:var(--accent);font-weight:500}
+.related-nl a:hover{text-decoration:underline}
+.content p:not(.related-nl) a:not([class]),.content li a:not([class]){color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+
+/* ---- CONTINUE A LIRE ---- */
+.related{margin-top:56px;padding-top:40px;border-top:1px solid var(--line)}
+.related h2{font-size:20px;font-weight:700;margin-bottom:20px}
+.related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.related-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;transition:border-color .15s}
+.related-card:hover{border-color:var(--accent)}
+.related-card .rc-cat{font-size:12px;font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+.related-card .rc-title{font-size:15px;font-weight:700;line-height:1.3;margin-bottom:6px}
+.related-card .rc-desc{font-size:13px;color:var(--t2);line-height:1.5}
+
+/* ---- CTA BOX ---- */
+.cta-box{margin-top:48px;padding:32px;background:var(--card);border:1px solid var(--line);border-radius:12px;text-align:center}
+.cta-box h3{font-size:20px;font-weight:700;margin-bottom:8px}
+.cta-box p{font-size:14px;color:var(--t2);margin-bottom:16px}
+.cta-box a.btn{display:inline-block;background:var(--accent);color:#fff;padding:12px 28px;border-radius:9999px;font-weight:600;font-size:14px;transition:background .15s}
+.cta-box a.btn:hover{background:var(--accent-hover)}
+.cta-box .micro{font-size:12px;color:var(--t3);margin-top:10px}
+
+/* ---- FOOTER ---- */
+footer{border-top:1px solid var(--line);padding:24px 0}
+.footer-inner{max-width:1280px;margin:0 auto;padding:0 48px;display:flex;align-items:center;justify-content:space-between}
+.footer-left{font-size:14px;color:var(--t2)}
+.footer-left a{margin-left:16px;text-decoration:underline;color:var(--t3)}
+.footer-left a:hover{color:var(--t1)}
+.footer-socials{display:flex;gap:16px}
+.footer-socials a{color:var(--t3);transition:color .15s}
+.footer-socials a:hover{color:var(--t1)}
+
+/* ---- MOBILE ---- */
+@media(max-width:768px){
+    .nav-inner{padding:0 20px}
+    .nav-links{display:none}
+    .nav-cta-desk{display:none}
+    .hamburger{display:flex}
+    h1{font-size:28px}
+    .wrap{padding:24px 20px 60px}
+    .back-bar{padding:16px 20px 0}
+    .related-grid{grid-template-columns:1fr}
+    .summary-table{font-size:13px}
+    .summary-table th,.summary-table td{padding:8px 10px}
+    .footer-inner{padding:0 20px;flex-direction:column;gap:16px;text-align:center}
+    .footer-left a{margin-left:0;display:block;margin-top:8px}
+    .prompt-text{font-size:13px;padding:16px}
+}
+
+/* Phones: 44px touch targets on small links and buttons, without moving the layout */
+@media(max-width:768px){
+.prompt-link,.about-link,.tools-more,.links a,.guides-header>a,.nl-top>a,.back,.back-bar a{display:inline-block;padding-block:11px;margin-block:-11px}
+.back-link{padding-block:11px;margin-top:13px;margin-bottom:13px}
+.prompt-copy{min-height:36px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-inner">
+        <a href="../index.html" class="nav-brand">
+            <div class="nav-avatar"><img src="../igor-avatar-sm.jpg" alt="" width="36" height="36"></div>
+            Igor Sautier
+        </a>
+        <div class="nav-links">
+            <a href="../index.html">Accueil</a>
+            <a href="index.html">Ressources</a>
+            <a href="/newsletter/">Newsletter</a>
+            <a href="../a-propos.html">&Agrave; propos</a>
+        </div>
+        <a href="https://cal.com/igor-sautier/audit-des-taches-automatisables" class="nav-cta nav-cta-desk" target="_blank" rel="noopener">R&eacute;server un appel</a>
+        <button class="hamburger" id="hamburgerBtn" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
+<div class="mobile-overlay" id="mobileOverlay"></div>
+<div class="mobile-menu" id="mobileMenu">
+    <button class="mm-close" id="mmClose" aria-label="Fermer">&times;</button>
+    <div class="mm-profile">
+        <div class="mm-avatar"><img src="../igor-avatar.jpg" alt=""></div>
+        <div class="mm-name">Igor Sautier</div>
+        <div class="mm-title">Formateur IA &amp; Automatisation</div>
+    </div>
+    <div class="mm-links">
+        <a href="../index.html" class="mm-link"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-4 0a1 1 0 01-1-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 01-1 1"/></svg> Accueil</a>
+        <a href="index.html" class="mm-link"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg> Ressources</a>
+        <a href="/newsletter/" class="mm-link"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/></svg> Newsletter</a>
+        <a href="../a-propos.html" class="mm-link"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg> &Agrave; propos</a>
+    </div>
+    <div class="mm-bottom">
+        <p>Rejoins 1 500+ lecteurs</p>
+        <div class="mm-sub">Guides IA et automatisation. Chaque semaine.</div>
+        <a href="/newsletter/#subscribe" class="mm-cta">S'inscrire &agrave; la newsletter</a>
+    </div>
+</div>
+<div class="back-bar">
+    <a href="index.html">&#8592; Retour aux ressources</a>
+</div>
+
+<div class="wrap">
+    <div class="meta">
+        <span class="cat">GUIDE</span>
+        <span>12 min de lecture</span>
+        <span>Publi&eacute; le <time datetime="2026-12-08">8 d&eacute;c. 2026</time></span>
+    </div>
+    <h1>Comment automatiser son entreprise : le guide pas &agrave; pas</h1>
+    <p class="subtitle">Quelles t&acirc;ches automatiser, avec quels outils, combien &ccedil;a co&ucirc;te et par o&ugrave; commencer cette semaine. Sans jargon et sans savoir coder.</p>
+
+    <div class="tldr" id="en-bref">
+        <div class="tldr-label">En bref</div>
+        <p>Pour automatiser ton entreprise, commence par une seule t&acirc;che : r&eacute;p&eacute;titive, avec des r&egrave;gles claires, qui te prend au moins une heure par semaine. Regarde d'abord si tes outils actuels savent d&eacute;j&agrave; le faire. Sinon, relie-les avec Make, Zapier ou n8n, qui ont tous une version gratuite ou un essai. Ajoute l'IA quand la t&acirc;che demande de lire, de trier ou de r&eacute;diger. Mesure le temps gagn&eacute;, puis passe &agrave; la suivante.</p>
+    </div>
+
+    <div class="toc">
+        <div class="toc-title">Sommaire</div>
+        <ul>
+            <li><a href="#definition">Automatiser son entreprise, &ccedil;a veut dire quoi ?</a></li>
+            <li><a href="#quelles-taches">Quelles t&acirc;ches automatiser en premier</a></li>
+            <li><a href="#exemples">Exemples par service</a></li>
+            <li><a href="#ne-pas-automatiser">Ce qu'il ne faut pas automatiser</a></li>
+            <li><a href="#methode">La m&eacute;thode en 5 &eacute;tapes</a></li>
+            <li><a href="#outils">Les outils : Zapier, Make ou n8n</a></li>
+            <li><a href="#ia">Ce que l'IA change</a></li>
+            <li><a href="#cout">Combien &ccedil;a co&ucirc;te</a></li>
+            <li><a href="#erreurs">Les 5 erreurs qui font tout rater</a></li>
+            <li><a href="#action">Plan d'action</a></li>
+            <li><a href="#faq">Questions fr&eacute;quentes</a></li>
+        </ul>
+    </div>
+
+    <div class="content">
+
+        <h2 id="definition">Automatiser son entreprise, &ccedil;a veut dire quoi ?</h2>
+
+        <p>Automatiser, c'est confier &agrave; un logiciel une t&acirc;che que tu fais toi-m&ecirc;me, toujours de la m&ecirc;me fa&ccedil;on. Toute automatisation suit le m&ecirc;me sch&eacute;ma : un <strong>d&eacute;clencheur</strong> (un email arrive, un client remplit un formulaire, on est lundi 9 h), puis une ou plusieurs <strong>actions</strong> (ajouter une ligne dans un tableur, envoyer un message, cr&eacute;er une facture).</p>
+
+        <p>Pendant longtemps, on ne pouvait automatiser que les t&acirc;ches aux r&egrave;gles strictes : &laquo; si le formulaire est rempli, envoie cet email &raquo;. L'IA change la donne. Elle sait lire un email, comprendre ce que veut le client, trier, r&eacute;sumer et r&eacute;diger un brouillon. Des t&acirc;ches qu'on croyait r&eacute;serv&eacute;es &agrave; un humain deviennent automatisables.</p>
+
+        <p>Le but n'est pas de remplacer qui que ce soit. C'est de r&eacute;cup&eacute;rer les heures perdues &agrave; copier-coller, relancer et ranger, pour les passer sur ce qui fait vraiment avancer ton entreprise : tes clients, tes ventes, ton produit.</p>
+
+        <h2 id="quelles-taches">Quelles t&acirc;ches automatiser en premier</h2>
+
+        <p>Une bonne premi&egrave;re automatisation coche trois cases :</p>
+
+        <ul>
+            <li><strong>Elle revient souvent</strong>, chaque jour ou chaque semaine. Une t&acirc;che que tu fais une fois par trimestre ne vaut pas le temps de la configurer.</li>
+            <li><strong>Elle suit des r&egrave;gles claires.</strong> Tu pourrais l'expliquer &agrave; un stagiaire en 5 minutes. Si toi-m&ecirc;me tu ne sais pas comment tu d&eacute;cides, l'outil ne le saura pas non plus.</li>
+            <li><strong>Une erreur se rattrape facilement.</strong> Un email mal class&eacute;, ce n'est pas grave. Un virement envoy&eacute; au mauvais fournisseur, si.</li>
+        </ul>
+
+        <p>Pour choisir entre plusieurs candidates, regarde le temps qu'elles te prennent. Commence par celle qui te co&ucirc;te le plus d'heures, ou par celle qui t'&eacute;nerve le plus : une t&acirc;che qui t'agace, c'est souvent une t&acirc;che que tu repousses.</p>
+
+        <div class="tip-box">
+            <p><strong>Le test le plus simple :</strong> si tu fais un copier-coller d'un outil &agrave; un autre plus de 10 fois par semaine, il y a une automatisation qui t'attend.</p>
+        </div>
+
+        <h2 id="exemples">Exemples par service</h2>
+
+        <p>Voici des automatisations classiques, rang&eacute;es par service. Commence par le service o&ugrave; tu perds le plus de temps.</p>
+
+        <table class="summary-table">
+            <tr>
+                <th>Service</th>
+                <th>Ce que tu peux automatiser</th>
+            </tr>
+            <tr>
+                <td>Commercial</td>
+                <td>Ajouter chaque demande de contact dans ton CRM, relancer un prospect sans r&eacute;ponse apr&egrave;s 7 jours, r&eacute;sumer un appel dans la fiche client</td>
+            </tr>
+            <tr>
+                <td>Administratif et compta</td>
+                <td>Relancer les factures impay&eacute;es, ranger les factures re&ccedil;ues par email, extraire le montant et la date d'une facture PDF vers ton tableur</td>
+            </tr>
+            <tr>
+                <td>Service client</td>
+                <td>Trier les emails par sujet et par urgence, pr&eacute;parer un brouillon de r&eacute;ponse aux questions fr&eacute;quentes, pr&eacute;venir l'&eacute;quipe quand un client m&eacute;content &eacute;crit</td>
+            </tr>
+            <tr>
+                <td>Marketing</td>
+                <td>Transformer un article en posts pour les r&eacute;seaux, programmer les publications, faire une veille des concurrents chaque semaine</td>
+            </tr>
+            <tr>
+                <td>Interne et RH</td>
+                <td>Envoyer les documents d'accueil &agrave; un nouvel arrivant, r&eacute;sumer les r&eacute;unions, envoyer un rapport d'activit&eacute; chaque lundi</td>
+            </tr>
+        </table>
+
+        <p>Plusieurs de ces exemples sont d&eacute;taill&eacute;s &eacute;tape par &eacute;tape dans <a href="/ressources/5-automatisations">5 automatisations que tu peux copier ce week-end</a> : tri d'emails, contenu pour les r&eacute;seaux, r&eacute;sum&eacute; de r&eacute;unions, veille et rapport hebdomadaire.</p>
+
+        <h2 id="ne-pas-automatiser">Ce qu'il ne faut pas automatiser</h2>
+
+        <ul>
+            <li><strong>Un processus que personne ne ma&icirc;trise.</strong> Automatiser le d&eacute;sordre, c'est produire du d&eacute;sordre plus vite. Si chacun fait la t&acirc;che &agrave; sa fa&ccedil;on, mettez-vous d'accord sur une m&eacute;thode avant de l'automatiser.</li>
+            <li><strong>Les d&eacute;cisions qui engagent ton entreprise</strong> : valider un devis, accorder une remise, refuser un candidat, payer un fournisseur. L'automatisation pr&eacute;pare, un humain valide.</li>
+            <li><strong>Les messages &agrave; tes clients, au d&eacute;but.</strong> Commence avec des brouillons que tu relis. Passe &agrave; l'envoi automatique seulement quand le r&eacute;sultat est bon depuis plusieurs semaines.</li>
+            <li><strong>La relation elle-m&ecirc;me.</strong> Un client qui appelle parce qu'il a un probl&egrave;me veut parler &agrave; quelqu'un. Automatise ce qu'il y a autour (le ticket, le suivi, le rappel), pas la conversation.</li>
+        </ul>
+
+        <h2 id="methode">La m&eacute;thode en 5 &eacute;tapes</h2>
+
+        <p><strong>&Eacute;tape 1 : note tes t&acirc;ches pendant une semaine.</strong> Garde une note ouverte et &eacute;cris chaque t&acirc;che r&eacute;p&eacute;titive au moment o&ugrave; tu la fais, avec le temps qu'elle t'a pris. Ne te fie pas &agrave; ta m&eacute;moire : on sous-estime toujours les petites t&acirc;ches. Si vous &ecirc;tes plusieurs, demande &agrave; chacun de faire pareil.</p>
+
+        <p><strong>&Eacute;tape 2 : calcule ce que chaque t&acirc;che te co&ucirc;te.</strong> La formule : minutes par fois &times; nombre de fois par mois. Exemple : 15 minutes par jour &agrave; recopier les demandes de devis dans ton tableur, c'est 315 minutes sur un mois de 21 jours ouvr&eacute;s, soit plus de 5 heures. Sur un an, plus de 60 heures. Classe ta liste de la t&acirc;che la plus co&ucirc;teuse &agrave; la moins co&ucirc;teuse.</p>
+
+        <p>Pour aller plus vite, donne ta liste &agrave; ChatGPT ou &agrave; Claude avec ce prompt :</p>
+
+        <div class="prompt-block">
+            <div class="prompt-header">
+                <span class="prompt-label">PROMPT 1 &middot; COPIER</span>
+                <button class="prompt-copy" onclick="navigator.clipboard.writeText(this.closest('.prompt-block').querySelector('.prompt-text').textContent);var b=this;b.textContent='Copie !';setTimeout(function(){b.textContent='Copier'},1500)">Copier</button>
+            </div>
+            <div class="prompt-text">Tu es consultant en automatisation pour les petites entreprises.
+
+Voici les t&acirc;ches r&eacute;p&eacute;titives que j'ai not&eacute;es cette semaine, avec le temps pass&eacute; :
+[colle ta liste]
+
+Mon entreprise : [ton activit&eacute;, ta taille, tes outils : messagerie, tableur, CRM, logiciel de facturation]
+
+Pour chaque t&acirc;che :
+1. Dis si elle est automatisable : oui, en partie ou non, et pourquoi
+2. Estime le temps gagn&eacute; par mois
+3. Propose le d&eacute;clencheur et les actions de l'automatisation
+4. Dis si l'IA est n&eacute;cessaire ou si des r&egrave;gles simples suffisent
+
+Termine par les 3 t&acirc;ches &agrave; automatiser en premier, de la plus rentable &agrave; la moins rentable.</div>
+        </div>
+
+        <p><strong>&Eacute;tape 3 : regarde d'abord dans tes outils actuels.</strong> Avant d'ajouter un logiciel, v&eacute;rifie ce que tu as d&eacute;j&agrave;. Beaucoup de logiciels de facturation savent relancer les impay&eacute;s tout seuls, ta messagerie sait trier les emails avec des r&egrave;gles, et ton CRM sait s&ucirc;rement envoyer des rappels. Souvent, l'automatisation existe d&eacute;j&agrave; : il suffit de l'activer.</p>
+
+        <p><strong>&Eacute;tape 4 : construis ta premi&egrave;re automatisation.</strong> Si tes outils ne savent pas le faire seuls, relie-les avec un outil d'automatisation comme Zapier, Make ou n8n (compar&eacute;s juste en dessous). Commence petit : un d&eacute;clencheur, deux ou trois actions. Teste avec de vraies donn&eacute;es avant de la laisser tourner seule. Pour un exemple &agrave; suivre, mon tuto <a href="/ressources/premier-workflow-ia">Cr&eacute;e ton premier workflow IA dans n8n</a> te guide pas &agrave; pas.</p>
+
+        <p><strong>&Eacute;tape 5 : mesure, puis passe &agrave; la suivante.</strong> Au bout d'un mois, regarde le temps r&eacute;ellement gagn&eacute; et les erreurs &eacute;ventuelles. Si c'est bon, attaque la t&acirc;che suivante de ta liste. Une automatisation par mois, c'est douze t&acirc;ches de moins dans un an.</p>
+
+        <h2 id="outils">Les outils : Zapier, Make ou n8n</h2>
+
+        <p>Ces trois outils font la m&ecirc;me chose : ils relient tes applications entre elles, sans code, dans un &eacute;diteur visuel. Ce qui change, c'est la prise en main, le prix et le contr&ocirc;le sur tes donn&eacute;es. Prix relev&eacute;s sur les pages officielles le 8 d&eacute;cembre 2026 :</p>
+
+        <table class="summary-table">
+            <tr>
+                <th>Outil</th>
+                <th>Pour qui</th>
+                <th>Prix</th>
+            </tr>
+            <tr>
+                <td>Zapier</td>
+                <td>Le plus simple pour d&eacute;buter, avec des milliers d'applications connect&eacute;es</td>
+                <td>Gratuit jusqu'&agrave; 100 t&acirc;ches par mois (automatisations en 2 &eacute;tapes). Pro : 29,99&nbsp;$ par mois, ou 19,99&nbsp;$ en annuel, pour 750 t&acirc;ches</td>
+            </tr>
+            <tr>
+                <td>Make</td>
+                <td>Un bon compromis : plus flexible que Zapier, plus simple que n8n</td>
+                <td>Gratuit jusqu'&agrave; 1&nbsp;000 cr&eacute;dits par mois. Core : 15&nbsp;$ par mois, ou 11&nbsp;$ en annuel, pour 10&nbsp;000 cr&eacute;dits</td>
+            </tr>
+            <tr>
+                <td>n8n</td>
+                <td>Le plus de contr&ocirc;le : tu peux l'installer chez toi, et l'IA est int&eacute;gr&eacute;e</td>
+                <td>Gratuit si tu l'installes toi-m&ecirc;me (version Community). Cloud : 24&nbsp;&euro; par mois, ou 20&nbsp;&euro; en annuel, pour 2&nbsp;500 ex&eacute;cutions, essai gratuit de 14 jours</td>
+            </tr>
+        </table>
+
+        <p>Mon choix, c'est n8n : je l'utilise tous les jours. Mais si tu n'as jamais rien automatis&eacute;, Zapier ou Make te donneront un premier r&eacute;sultat plus vite. Le bon outil, c'est celui que tu vas vraiment ouvrir. Pour la comparaison compl&egrave;te, lis mon guide <a href="/ressources/automatiser-n8n">n8n : c'est quoi et comment automatiser tes t&acirc;ches</a>.</p>
+
+        <h2 id="ia">Ce que l'IA change</h2>
+
+        <p>Les outils d'automatisation classiques suivent des r&egrave;gles. L'IA leur ajoute ce qui leur manquait : la compr&eacute;hension. Une &eacute;tape d'IA dans ton automatisation peut :</p>
+
+        <ul>
+            <li><strong>Lire et trier</strong> : classer un email entrant (devis, r&eacute;clamation, facture, spam) et l'envoyer &agrave; la bonne personne.</li>
+            <li><strong>Extraire</strong> : r&eacute;cup&eacute;rer le nom, le montant et la date d'une facture PDF ou d'un bon de commande, et les ranger dans ton tableur.</li>
+            <li><strong>R&eacute;sumer</strong> : transformer un long fil d'emails ou une r&eacute;union en 5 lignes.</li>
+            <li><strong>R&eacute;diger</strong> : pr&eacute;parer un brouillon de r&eacute;ponse, de relance ou de post, que tu relis avant d'envoyer.</li>
+        </ul>
+
+        <p>Un exemple complet : un prospect remplit ton formulaire de demande de devis. L'automatisation ajoute la demande dans ton CRM, l'IA r&eacute;sume le besoin, v&eacute;rifie qu'il correspond &agrave; ce que tu vends et pr&eacute;pare un brouillon de r&eacute;ponse. Tu re&ccedil;ois une notification avec tout &ccedil;a, et tu n'as plus qu'&agrave; relire et envoyer. Tu ne recopies plus rien, et le prospect re&ccedil;oit sa r&eacute;ponse plus vite.</p>
+
+        <p>Et &ccedil;a ne co&ucirc;te presque rien. Avec Claude Haiku 5.5, le mod&egrave;le le plus &eacute;conomique d'Anthropic, l'API co&ucirc;te 0,10&nbsp;$ par million de tokens en entr&eacute;e et 0,50&nbsp;$ en sortie. Trier 1&nbsp;000 emails (environ 800 tokens chacun avec la consigne, et une r&eacute;ponse courte) revient &agrave; une dizaine de centimes.</p>
+
+        <h2 id="cout">Combien &ccedil;a co&ucirc;te</h2>
+
+        <p>Automatiser ton entreprise co&ucirc;te bien moins cher que tu ne le penses. Il y a trois postes :</p>
+
+        <ul>
+            <li><strong>L'outil d'automatisation :</strong> 0&nbsp;&euro; pour commencer (version gratuite de Zapier ou de Make, ou n8n install&eacute; chez toi), puis quelques dizaines d'euros par mois quand tes volumes grossissent.</li>
+            <li><strong>L'IA :</strong> tu paies &agrave; l'usage. On l'a vu, trier 1&nbsp;000 emails co&ucirc;te une dizaine de centimes.</li>
+            <li><strong>Ton temps :</strong> c'est le vrai co&ucirc;t. Compte quelques heures pour ta premi&egrave;re automatisation, le temps d'apprendre l'outil. Les suivantes vont beaucoup plus vite.</li>
+        </ul>
+
+        <p>Pour savoir si &ccedil;a vaut le coup, compare le temps gagn&eacute; sur un an au temps de mise en place. Dans l'exemple des devis, plus de 60 heures gagn&eacute;es par an contre quelques heures de configuration : le calcul est vite fait.</p>
+
+        <div class="tip-box">
+            <p><strong>Tu ne sais pas par o&ugrave; commencer ?</strong> C'est exactement le but de l'audit gratuit : en 30 minutes, on regarde ensemble ton activit&eacute; et on rep&egrave;re les t&acirc;ches qui valent le coup d'&ecirc;tre automatis&eacute;es. <a href="https://cal.com/igor-sautier/audit-des-taches-automatisables" target="_blank" rel="noopener">R&eacute;serve ton audit gratuit</a>.</p>
+        </div>
+
+        <h2 id="erreurs">Les 5 erreurs qui font tout rater</h2>
+
+        <ul>
+            <li><strong>Tout automatiser d'un coup.</strong> Une automatisation &agrave; la fois. Sinon, au premier bug, tu ne sauras pas d'o&ugrave; il vient.</li>
+            <li><strong>Ne pas pr&eacute;voir les pannes.</strong> Une automatisation finit toujours par &eacute;chouer un jour : un mot de passe change, un outil &eacute;volue. Pr&eacute;vois une alerte (un email ou un message) quand elle plante, pour ne pas le d&eacute;couvrir trois semaines plus tard.</li>
+            <li><strong>Tout connecter &agrave; ton compte personnel.</strong> Utilise des comptes au nom de l'entreprise, pour que tout continue de tourner si quelqu'un s'en va.</li>
+            <li><strong>Ne rien documenter.</strong> Note ce que fait chaque automatisation, qui l'a cr&eacute;&eacute;e et quels outils elle touche. Dans six mois, tu seras content de l'avoir fait.</li>
+            <li><strong>Oublier les donn&eacute;es de tes clients.</strong> Avant d'envoyer des donn&eacute;es clients dans un outil ou dans une IA, v&eacute;rifie o&ugrave; elles sont stock&eacute;es et ce que l'&eacute;diteur en fait : le RGPD s'applique aussi &agrave; tes automatisations. Avec n8n install&eacute; chez toi, elles restent sur ton serveur. Et ne mets jamais un mot de passe ou une cl&eacute; d'API en clair dans une automatisation : utilise les identifiants enregistr&eacute;s de l'outil.</li>
+        </ul>
+
+        <h2 id="action">Plan d'action</h2>
+
+        <ul>
+            <li><strong>Cette semaine :</strong> note chaque t&acirc;che r&eacute;p&eacute;titive au moment o&ugrave; tu la fais, avec le temps pass&eacute;.</li>
+            <li><strong>Vendredi :</strong> donne ta liste au prompt 1 et choisis la t&acirc;che la plus rentable.</li>
+            <li><strong>La semaine prochaine :</strong> v&eacute;rifie si tes outils actuels savent d&eacute;j&agrave; l'automatiser. Sinon, cr&eacute;e un compte gratuit sur Zapier, Make ou n8n et construis-la.</li>
+            <li><strong>Dans un mois :</strong> mesure le temps gagn&eacute; et attaque la t&acirc;che suivante.</li>
+        </ul>
+
+        <h2 id="faq">Questions fr&eacute;quentes</h2>
+
+        <h3 class="faq-q">Comment automatiser son entreprise ?</h3>
+        <p>Note tes t&acirc;ches r&eacute;p&eacute;titives pendant une semaine, avec le temps qu'elles te prennent. Choisis celle qui co&ucirc;te le plus d'heures et qui suit des r&egrave;gles claires. V&eacute;rifie si tes outils actuels savent d&eacute;j&agrave; l'automatiser, sinon relie-les avec Zapier, Make ou n8n. Mesure le temps gagn&eacute;, puis passe &agrave; la t&acirc;che suivante.</p>
+
+        <h3 class="faq-q">Quelles t&acirc;ches automatiser dans une entreprise ?</h3>
+        <p>Les t&acirc;ches r&eacute;p&eacute;titives, aux r&egrave;gles claires, o&ugrave; une erreur se rattrape facilement : saisir les demandes de contact dans le CRM, relancer les factures impay&eacute;es, trier les emails, ranger les factures re&ccedil;ues, r&eacute;sumer les r&eacute;unions ou envoyer un rapport chaque semaine. Garde les d&eacute;cisions importantes pour un humain.</p>
+
+        <h3 class="faq-q">Combien co&ucirc;te l'automatisation d'une entreprise ?</h3>
+        <p>Tu peux commencer gratuitement : Zapier et Make ont une version gratuite, et n8n est gratuit si tu l'installes toi-m&ecirc;me. Les offres payantes d&eacute;marrent entre 11&nbsp;$ et 30&nbsp;$ par mois selon l'outil et la formule. L'IA se paie &agrave; l'usage : trier 1&nbsp;000 emails avec Claude Haiku 5.5 co&ucirc;te une dizaine de centimes. Le vrai co&ucirc;t, c'est le temps de mise en place.</p>
+
+        <h3 class="faq-q">Quel outil pour automatiser son entreprise ?</h3>
+        <p>Zapier est le plus simple pour d&eacute;buter. Make est un bon compromis entre simplicit&eacute; et puissance. n8n donne le plus de contr&ocirc;le : tu peux l'installer chez toi et il int&egrave;gre l'IA. Avant de choisir, v&eacute;rifie si tes outils actuels (facturation, CRM, messagerie) n'ont pas d&eacute;j&agrave; des automatisations int&eacute;gr&eacute;es.</p>
+
+        <h3 class="faq-q">Peut-on automatiser son entreprise sans savoir coder ?</h3>
+        <p>Oui. Zapier, Make et n8n fonctionnent avec un &eacute;diteur visuel : tu relies des blocs, sans &eacute;crire de code. Pour les &eacute;tapes plus fines, comme trier un email ou extraire les donn&eacute;es d'une facture, tu ajoutes une &eacute;tape d'IA et tu lui donnes une consigne en fran&ccedil;ais.</p>
+
+    </div>
+
+    <!-- CONTINUE A LIRE -->
+    <div class="related">
+        <h2>Continue &agrave; lire</h2>
+        <div class="related-grid">
+            <a href="automatiser-n8n.html" class="related-card">
+                <div class="rc-cat">AUTOMATISATION</div>
+                <div class="rc-title">Automatise tes t&acirc;ches avec n8n</div>
+                <div class="rc-desc">L'outil que j'utilise tous les jours, et la comparaison avec Zapier et Make.</div>
+            </a>
+            <a href="5-automatisations.html" class="related-card">
+                <div class="rc-cat">AUTOMATISATION</div>
+                <div class="rc-title">5 automatisations &agrave; copier ce week-end</div>
+                <div class="rc-desc">Chacune se met en place en moins de 15 minutes.</div>
+            </a>
+            <a href="premier-workflow-ia.html" class="related-card">
+                <div class="rc-cat">TUTO</div>
+                <div class="rc-title">Cr&eacute;e ton premier workflow IA</div>
+                <div class="rc-desc">Le tuto pas &agrave; pas pour construire ta premi&egrave;re automatisation avec l'IA.</div>
+            </a>
+        </div>
+        <p class="related-nl">Dans la newsletter : <a href="/newsletter/l-ia-peut-surveiller-ta-boite-chaque-lundi-tuto-gratuit/">L'IA peut surveiller ta bo&icirc;te chaque lundi (tuto gratuit)</a></p>
+    </div>
+
+    <!-- CTA BOX -->
+    <div class="cta-box">
+        <h3>R&eacute;serve ton audit gratuit</h3>
+        <p>30 minutes pour identifier les t&acirc;ches que tu peux automatiser dans ton business.</p>
+        <a href="https://cal.com/igor-sautier/audit-des-taches-automatisables" class="btn" target="_blank" rel="noopener">R&eacute;server mon audit gratuit &rarr;</a>
+        <p class="micro">30 min - Gratuit - Sans engagement</p>
+    </div>
+</div>
+
+<footer>
+    <div class="footer-inner">
+        <div class="footer-left">
+            &copy; 2026 Igor Sautier
+            <a href="../mentions-legales.html">Mentions l&eacute;gales</a>
+        </div>
+        <div class="footer-socials">
+            <a href="https://instagram.com/automatise_avec_igor" aria-label="Instagram" target="_blank" rel="noopener">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a href="https://tiktok.com/@automatise_avec_igor" aria-label="TikTok" target="_blank" rel="noopener">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 00-.79-.05A6.34 6.34 0 003.15 15.2a6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.34-6.34V9.48a8.27 8.27 0 004.76 1.51v-3.45a4.85 4.85 0 01-1-.85z"/></svg>
+            </a>
+            <a href="https://youtube.com/@automatise_avec_igor" aria-label="YouTube" target="_blank" rel="noopener">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.19a3.02 3.02 0 00-2.12-2.14C19.54 3.5 12 3.5 12 3.5s-7.54 0-9.38.55A3.02 3.02 0 00.5 6.19 31.6 31.6 0 000 12a31.6 31.6 0 00.5 5.81 3.02 3.02 0 002.12 2.14c1.84.55 9.38.55 9.38.55s7.54 0 9.38-.55a3.02 3.02 0 002.12-2.14A31.6 31.6 0 0024 12a31.6 31.6 0 00-.5-5.81zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"/></svg>
+            </a>
+            <a href="https://linkedin.com/in/igor-sautier" aria-label="LinkedIn" target="_blank" rel="noopener">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05a3.74 3.74 0 013.37-1.85c3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77A1.75 1.75 0 000 1.73v20.54A1.75 1.75 0 001.77 24h20.45A1.75 1.75 0 0024 22.27V1.73A1.75 1.75 0 0022.22 0z"/></svg>
+            </a>
+        </div>
+    </div>
+</footer>
+
+<script>
+(function(){
+    var btn = document.getElementById('hamburgerBtn');
+    var menu = document.getElementById('mobileMenu');
+    var overlay = document.getElementById('mobileOverlay');
+    var mmClose = document.getElementById('mmClose');
+    function openMenu(){ menu.classList.add('open'); overlay.classList.add('open'); document.body.style.overflow='hidden'; }
+    function closeMenu(){ menu.classList.remove('open'); overlay.classList.remove('open'); document.body.style.overflow=''; }
+    btn.addEventListener('click', openMenu);
+    mmClose.addEventListener('click', closeMenu);
+    overlay.addEventListener('click', closeMenu);
+    var mlinks = menu.querySelectorAll('a');
+    for(var i=0;i<mlinks.length;i++){
+        mlinks[i].addEventListener('click', closeMenu);
+    }
+})();
+</script>
+<script src="/cal.js" defer></script>
+</body>
+</html>
