@@ -232,6 +232,9 @@ h1{font-size:40px;font-weight:800;line-height:1.15;margin-bottom:16px}
 .nl-item-desc{font-size:14px;color:var(--t2);line-height:1.6}
 .nl-arrow{font-size:18px;color:var(--t3);flex-shrink:0;margin-top:22px}
 .empty{color:var(--t2)}
+.more{margin-top:56px;padding-top:40px;border-top:1px solid var(--line)}
+.more h2{font-size:22px;font-weight:700;margin-bottom:16px}
+.more-sub{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:var(--t3);margin:28px 0 12px}
 footer{border-top:1px solid var(--line);padding:20px 24px;max-width:720px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#6e6e6e;flex-wrap:wrap;gap:8px}
 footer a{color:#6e6e6e}
 footer a:hover{color:var(--accent)}
@@ -401,7 +404,66 @@ function pageDescription(n) {
   return base.length < 90 ? `${base} La newsletter IA du mardi d'Igor Sautier.` : base;
 }
 
-function newsletterPage(n) {
+// Guides suggested under each newsletter: the ones its text talks about most (ties: this order).
+// The automation guide always stays in the three, it is the one that leads to the audit.
+const GUIDE_TOPICS = {
+  'automatiser-son-entreprise': /automatis|workflow|n8n|zapier/g,
+  'claude-vs-chatgpt': /claude ou chatgpt|chatgpt ou claude|claude vs|comparatif/g,
+  'guide-chatgpt': /chatgpt/g,
+  'guide-claude': /claude/g,
+  'automatiser-n8n': /n8n/g,
+  'premier-workflow-ia': /workflow/g,
+  '5-automatisations': /automatis/g,
+  'claude-pro-ou-chatgpt-plus': /abonnement|claude pro|chatgpt plus|chatgpt go|€|&euro;/g,
+  'claude-ou-chatgpt-pour-coder': /claude code|codex|\bcode\b|coder|développeur/g,
+  'codes-secrets-chatgpt': /prompt/g,
+  'prompt-3h-semaine': /prompt/g,
+  'recherche-emploi-ia': /emploi|\bcv\b|candidat|recrut/g
+};
+const ALWAYS_SUGGESTED = 'automatiser-son-entreprise';
+const ORDER = Object.keys(GUIDE_TOPICS);
+
+function relatedGuides(n, guides) {
+  const text = decode(`${n.subject} ${n.previewText} ${String(n.html || '').replace(/<style\b[\s\S]*?<\/style>/gi, '').replace(/<[^>]+>/g, ' ')}`).toLowerCase();
+  const rank = slug => (ORDER.indexOf(slug) + 1) || ORDER.length + 1;
+  const scored = guides.map(g => {
+    const slug = g.file.replace(/^ressources\//, '').replace(/\.html$/, '');
+    const re = GUIDE_TOPICS[slug];
+    return { g, slug, score: re ? Math.min((text.match(re) || []).length, 10) : 0 };
+  }).sort((a, b) => b.score - a.score || rank(a.slug) - rank(b.slug));
+  const pick = scored.slice(0, 3);
+  const must = scored.find(x => x.slug === ALWAYS_SUGGESTED);
+  if (must && !pick.includes(must)) pick[pick.length - 1] = must;
+  return pick.map(x => x.g);
+}
+
+// Under each newsletter: the previous and next ones, and three guides. Gives every page links in and out,
+// so Google finds and revisits all of them, not only the latest ones shown on the homepage.
+function moreToRead({ newer, older, guides }) {
+  const item = (href, label, title, desc) => `<a href="${href}" class="nl-item">
+      <div>
+        ${label ? `<div class="nl-date">${label}</div>` : ''}
+        <div class="nl-item-title">${esc(title)}</div>
+        ${desc ? `<div class="nl-item-desc">${esc(desc)}</div>` : ''}
+      </div>
+      <span class="nl-arrow">&rarr;</span>
+    </a>`;
+  const nls = [older && ['Newsletter pr&eacute;c&eacute;dente', older], newer && ['Newsletter suivante', newer]].filter(Boolean)
+    .map(([label, x]) => item(`/newsletter/${x.slug}/`, `${label} &middot; ${esc(frDate(x.date))}`, x.subject, x.previewText));
+  const gds = guides.map(g => item(g.url.replace(SITE, ''), '', g.title, g.description));
+  return `<section class="more">
+    <h2>Continue &agrave; lire</h2>
+    ${nls.length ? `<div class="nl-list">
+    ${nls.join('\n    ')}
+    </div>` : ''}
+    <div class="more-sub">Guides gratuits</div>
+    <div class="nl-list">
+    ${gds.join('\n    ')}
+    </div>
+  </section>`;
+}
+
+function newsletterPage(n, more) {
   const canonical = `${SITE}/newsletter/${n.slug}/`;
   return page({
     title: pageTitle(n.subject),
@@ -436,6 +498,7 @@ function newsletterPage(n) {
     <h2>&Ccedil;a t'a plu ? Re&ccedil;ois la prochaine directement dans ta bo&icirc;te mail.</h2>
     ${subForm('S\'inscrire gratuitement')}
   </div>
+  ${more ? moreToRead(more) : ''}
 </main>`
   });
 }
@@ -573,11 +636,13 @@ async function main() {
 
   fs.rmSync(OUT, { recursive: true, force: true });
   fs.mkdirSync(OUT, { recursive: true });
-  for (const n of items) {
+  const guides = staticPages().filter(p => p.file.startsWith('ressources/') && p.file !== 'ressources/index.html');
+  items.forEach((n, i) => {
     const dir = path.join(OUT, n.slug);
     fs.mkdirSync(dir, { recursive: true });
-    fs.writeFileSync(path.join(dir, 'index.html'), newsletterPage(n));
-  }
+    // items are newest first
+    fs.writeFileSync(path.join(dir, 'index.html'), newsletterPage(n, { newer: items[i - 1], older: items[i + 1], guides: relatedGuides(n, guides) }));
+  });
   fs.writeFileSync(path.join(OUT, 'index.html'), archivePage(items));
   fs.writeFileSync(path.join(ROOT, 'newsletters.json'), JSON.stringify(
     items.map(({ subject, previewText, date, slug }) => ({ subject, previewText, date, url: `/newsletter/${slug}/` })), null, 2) + '\n');
