@@ -55,6 +55,16 @@
   status = 301
   force = true
 [[redirects]]
+  from = "/ressources/claude-ou-chatgpt-pour-coder.html"
+  to = "/ressources/claude-ou-chatgpt-pour-coder"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/ressources/claude-pro-ou-chatgpt-plus.html"
+  to = "/ressources/claude-pro-ou-chatgpt-plus"
+  status = 301
+  force = true
+[[redirects]]
   from = "/ressources/claude-vs-chatgpt.html"
   to = "/ressources/claude-vs-chatgpt"
   status = 301

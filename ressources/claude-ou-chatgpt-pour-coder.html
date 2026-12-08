@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude ou ChatGPT pour coder : lequel choisir ? | Igor Sautier</title>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="bc9d294b-7ed0-4bb4-a810-b07bada25d07"></script>
+<meta name="description" content="Claude ou ChatGPT pour coder ? Claude Code contre Codex, gros projets, version gratuite et prix : le comparatif d'un formateur qui code avec l'IA chaque jour.">
+<link rel="canonical" href="https://nevios.fr/ressources/claude-ou-chatgpt-pour-coder">
+<meta property="og:title" content="Claude ou ChatGPT pour coder : lequel choisir ? | Igor Sautier">
+<meta property="og:description" content="Claude ou ChatGPT pour coder ? Claude Code contre Codex, gros projets, version gratuite et prix : le comparatif d'un formateur qui code avec l'IA chaque jour.">
+<meta property="og:image" content="https://nevios.fr/og/claude-ou-chatgpt-pour-coder.jpg">
+<meta property="og:image:alt" content="Igor Sautier, formateur IA et automatisation">
+<meta property="og:url" content="https://nevios.fr/ressources/claude-ou-chatgpt-pour-coder">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="@automatise_avec_igor">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Claude ou ChatGPT pour coder : lequel choisir ? | Igor Sautier">
+<meta name="twitter:description" content="Claude ou ChatGPT pour coder ? Claude Code contre Codex, gros projets, version gratuite et prix : le comparatif d'un formateur qui code avec l'IA chaque jour.">
+<meta name="twitter:image" content="https://nevios.fr/og/claude-ou-chatgpt-pour-coder.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://nevios.fr/#igor","name":"Igor Sautier","alternateName":"@automatise_avec_igor","url":"https://nevios.fr/","image":"https://nevios.fr/igor-avatar.jpg","jobTitle":"Formateur IA et automatisation","description":"Formateur IA et automatisation. Il aide les indépendants et les entreprises à utiliser l'IA (ChatGPT, Claude, n8n) pour automatiser leurs tâches.","knowsAbout":["Intelligence artificielle","Automatisation","ChatGPT","Claude","n8n","Prompt engineering"],"worksFor":{"@type":"Organization","name":"Nevios","url":"https://nevios.fr/"},"sameAs":["https://instagram.com/automatise_avec_igor","https://tiktok.com/@automatise_avec_igor","https://youtube.com/@automatise_avec_igor","https://linkedin.com/in/igor-sautier"]},{"@type":"WebSite","@id":"https://nevios.fr/#website","url":"https://nevios.fr/","name":"Igor Sautier","inLanguage":"fr-FR","publisher":{"@id":"https://nevios.fr/#igor"}},{"@type":"Article","@id":"https://nevios.fr/ressources/claude-ou-chatgpt-pour-coder#article","headline":"Claude ou ChatGPT pour coder : lequel choisir ?","description":"Claude ou ChatGPT pour coder ? Claude Code contre Codex, gros projets, version gratuite et prix : le comparatif d'un formateur qui code avec l'IA chaque jour.","url":"https://nevios.fr/ressources/claude-ou-chatgpt-pour-coder","mainEntityOfPage":"https://nevios.fr/ressources/claude-ou-chatgpt-pour-coder","image":"https://nevios.fr/og/claude-ou-chatgpt-pour-coder.jpg","inLanguage":"fr-FR","author":{"@id":"https://nevios.fr/#igor"},"publisher":{"@id":"https://nevios.fr/#igor"},"datePublished":"2026-12-08","dateModified":"2026-12-08"},{"@type":"FAQPage","@id":"https://nevios.fr/ressources/claude-ou-chatgpt-pour-coder#faq","inLanguage":"fr-FR","mainEntity":[{"@type":"Question","name":"Claude ou ChatGPT : lequel est le meilleur pour coder ?","acceptedAnswer":{"@type":"Answer","text":"Pour un projet qui dure (gros code, refactoring, bug difficile), Claude a l'avantage : il garde jusqu'à 1 million de tokens de contexte et Claude Code travaille directement dans tes fichiers. Pour un script rapide à partir d'une idée floue, ChatGPT est très efficace. Les deux ont un agent de code : Claude Code et Codex."}},{"@type":"Question","name":"Claude Code est-il gratuit ?","acceptedAnswer":{"@type":"Answer","text":"Non. Claude Code est inclus dans tous les abonnements payants de Claude, à partir de Claude Pro (21,60 € par mois, ou 18 € par mois en annuel), mais pas dans la version gratuite. En gratuit, tu peux quand même coder dans le chat et créer de petits outils avec les artifacts."}},{"@type":"Question","name":"Codex est-il gratuit ?","acceptedAnswer":{"@type":"Answer","text":"Oui, avec des limites. Codex, l'agent de code d'OpenAI, est inclus dans toutes les formules de ChatGPT, gratuit compris. ChatGPT Plus (23 € par mois) étend l'usage et ajoute Codex Cloud, qui travaille sur ton code en ligne."}},{"@type":"Question","name":"Peut-on coder avec l'IA sans être développeur ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Pour un petit outil, demande-le à Claude dans le chat : il le construit avec les artifacts, même en gratuit. Pour un site ou une application, Claude Code ou Codex écrivent le code pendant que tu décris ce que tu veux. Demande-leur toujours d'expliquer ce qu'ils ont fait et comment le tester."}},{"@type":"Question","name":"Claude Code ou Codex : quelle différence ?","acceptedAnswer":{"@type":"Answer","text":"Ce sont deux agents de code : ils lisent ton projet, modifient les fichiers et lancent des commandes. Claude Code est fait par Anthropic et demande un abonnement Claude payant. Codex est fait par OpenAI et fonctionne même avec ChatGPT gratuit, avec des limites. Les deux s'utilisent dans le terminal, dans VS Code et sur le web."}}]}]}</script>
+<link rel="preload" href="/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:'Outfit';font-style:normal;font-weight:400 800;font-display:swap;src:url(/fonts/outfit-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Outfit';font-style:normal;font-weight:400 800;font-display:swap;src:url(/fonts/outfit-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}</style>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+    --accent:#BB111C;
+    --accent-hover:#a00f18;
+    --t1:#1a1a1a;
+    --t2:#6b6b6b;
+    --t3:#6e6e6e;
+    --bg:#f5f2ef;
+    --card:#ffffff;
+    --line:#ded9d3;
+    --sans:'Outfit',system-ui,sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);font-size:15px;background:var(--bg);color:var(--t1);-webkit-font-smoothing:antialiased;line-height:1.7}
+::selection{background:rgba(187,17,28,0.12)}
+a{text-decoration:none;color:inherit}
+img{display:block;max-width:100%}
+
+/* ---- NAV ---- */
+nav{position:sticky;top:0;z-index:100;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav-inner{max-width:1280px;margin:0 auto;padding:0 48px;display:flex;align-items:center;justify-content:space-between;height:56px}
+.nav-brand{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:700}
+.nav-avatar{width:36px;height:36px;border-radius:50%;overflow:hidden;flex-shrink:0}
+.nav-avatar img{width:100%;height:100%;object-fit:cover}
+.nav-links{display:flex;align-items:center;gap:32px}
+.nav-links a{font-size:14px;color:var(--t2);font-weight:400;transition:color .15s}
+.nav-links a:hover{color:var(--t1)}
+.nav-cta{display:inline-flex;align-items:center;background:var(--accent);color:#fff;font-size:14px;font-weight:600;padding:8px 20px;border-radius:9999px;border:none;cursor:pointer;transition:background .15s}
+.nav-cta:hover{background:var(--accent-hover)}
+.hamburger{display:none;background:none;border:none;cursor:pointer;padding:12px 10px;margin-right:-10px;min-width:44px;min-height:44px;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.hamburger span{display:block;width:20px;height:1.5px;background:var(--t1);border-radius:1px}
+.mobile-overlay{display:none;position:fixed;inset:0;z-index:150;background:rgba(0,0,0,0.3)}
+.mobile-overlay.open{display:block}
+.mobile-menu{display:none;position:fixed;top:0;left:0;bottom:0;width:85%;max-width:380px;background:var(--bg);z-index:200;flex-direction:column;overflow-y:auto;box-shadow:4px 0 24px rgba(0,0,0,0.1)}
+.mobile-menu.open{display:flex}
+.mm-close{position:absolute;top:16px;right:16px;background:none;border:1px solid var(--line);border-radius:8px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;color:var(--t2)}
+.mm-profile{text-align:center;padding:64px 24px 24px;border-bottom:1px solid var(--line)}
+.mm-avatar{width:80px;height:80px;border-radius:50%;overflow:hidden;margin:0 auto 12px}
+.mm-avatar img{width:100%;height:100%;object-fit:cover}
+.mm-name{font-size:18px;font-weight:700}
+.mm-title{font-size:14px;color:var(--t3)}
+.mm-links{padding:16px 0;flex:1}
+.mm-link{display:flex;align-items:center;gap:14px;padding:14px 24px;font-size:16px;color:var(--t2);font-weight:500;transition:color .15s}
+.mm-link:hover,.mm-link.active{background:rgba(0,0,0,0.03);color:var(--accent)}
+.mm-link:hover svg,.mm-link.active svg{color:var(--accent)}
+.mm-link svg{width:20px;height:20px;flex-shrink:0;color:var(--t3)}
+.mm-bottom{padding:20px 24px;border-top:1px solid var(--line)}
+.mm-bottom p{font-size:15px;font-weight:700;margin-bottom:4px}
+.mm-bottom .mm-sub{font-size:13px;color:var(--t3);font-weight:400;margin-bottom:12px}
+.mm-bottom .mm-cta{display:block;width:100%;padding:14px;background:var(--accent);color:#fff;border-radius:9999px;font-size:15px;font-weight:600;text-align:center;border:none;cursor:pointer;font-family:var(--sans)}
+
+/* ---- BACK LINK ---- */
+.back-bar{max-width:720px;margin:0 auto;padding:24px 24px 0}
+.back-bar a{font-size:14px;color:var(--t2);font-weight:500;transition:color .15s}
+.back-bar a:hover{color:var(--t1)}
+
+/* ---- ARTICLE ---- */
+.wrap{max-width:720px;margin:0 auto;padding:32px 24px 80px}
+.meta{font-size:12px;color:var(--t2);margin-bottom:10px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.cat{color:var(--accent);font-weight:600;text-transform:uppercase;letter-spacing:1.5px}
+h1{font-size:40px;font-weight:800;line-height:1.1;margin-bottom:14px}
+.subtitle{font-size:17px;color:var(--t2);margin-bottom:40px;line-height:1.6}
+
+/* ---- TOC ---- */
+.toc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px 28px;margin-bottom:40px}
+.toc-title{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:var(--t3);margin-bottom:12px}
+.toc ul{list-style:none;margin:0;padding:0}
+.toc li{margin-bottom:8px}
+.toc a{font-size:15px;color:var(--t2);font-weight:500;transition:color .15s}
+.toc a:hover{color:var(--accent)}
+
+/* ---- CONTENT ---- */
+.content h2{font-size:22px;font-weight:700;margin:36px 0 12px;line-height:1.3}
+.content p{font-size:16px;color:#444;margin-bottom:16px;line-height:1.7}
+.content strong{color:var(--t1)}
+.content ul{margin:0 0 16px 20px;color:#444}
+.content li{margin-bottom:8px;font-size:15px;line-height:1.6}
+.content li strong{color:var(--t1)}
+
+/* ---- SUMMARY TABLE ---- */
+.summary-table{width:100%;border-collapse:collapse;margin:20px 0 28px;font-size:14px}
+.summary-table th{text-align:left;padding:12px 16px;background:var(--card);border:1px solid var(--line);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:0.5px;color:var(--t2)}
+.summary-table td{padding:12px 16px;border:1px solid var(--line);color:#444;line-height:1.5}
+.summary-table tr:nth-child(even) td{background:var(--card)}
+.summary-table .winner{color:var(--accent);font-weight:600}
+
+/* ---- PROMPT BLOCK ---- */
+.prompt-block{background:#1a1a1a;border-radius:12px;margin:20px 0 28px;overflow:hidden}
+.prompt-header{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;border-bottom:1px solid rgba(255,255,255,0.08)}
+.prompt-label{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:1.5px;color:rgba(255,255,255,0.65)}
+.prompt-copy{background:none;border:1px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.6);font-size:12px;font-weight:600;padding:4px 14px;border-radius:6px;cursor:pointer;font-family:var(--sans);transition:all .15s}
+.prompt-copy:hover{border-color:rgba(255,255,255,0.3);color:#fff}
+.prompt-text{padding:20px;font-size:14px;color:rgba(255,255,255,0.88);line-height:1.7;white-space:pre-wrap;word-wrap:break-word;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+
+/* ---- TIP BOX ---- */
+.tip-box{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:0 12px 12px 0;padding:20px 24px;margin:20px 0 28px}
+.tip-box p{font-size:15px;color:#444;line-height:1.7;margin:0}
+.tip-box strong{color:var(--t1)}
+
+/* ---- EN BREF + FAQ: the short answers search engines and AI assistants quote ---- */
+.tldr{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:0 12px 12px 0;padding:18px 22px;margin:-16px 0 36px}
+.tldr-label{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:var(--accent);margin-bottom:6px}
+.tldr p{font-size:16px;color:var(--t1);line-height:1.6;margin:0}
+.content .faq-q{font-size:17px;font-weight:700;margin:24px 0 8px;line-height:1.4}
+.related-nl{margin-top:20px;font-size:14px;color:var(--t2);line-height:1.6}
+.related-nl a{color:var(--accent);font-weight:500}
+.related-nl a:hover{text-decoration:underline}
+.content p:not(.related-nl) a:not([class]),.content li a:not([class]){color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+
+/* ---- CONTINUE A LIRE ---- */
+.related{margin-top:56px;padding-top:40px;border-top:1px solid var(--line)}
+.related h2{font-size:20px;font-weight:700;margin-bottom:20px}
+.related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.related-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;transition:border-color .15s}
+.related-card:hover{border-color:var(--accent)}
+.related-card .rc-cat{font-size:12px;font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+.related-card .rc-title{font-size:15px;font-weight:700;line-height:1.3;margin-bottom:6px}
+.related-card .rc-desc{font-size:13px;color:var(--t2);line-height:1.5}
+
+/* ---- CTA BOX ---- */
+.cta-box{margin-top:48px;padding:32px;background:var(--card);border:1px solid var(--line);border-radius:12px;text-align:center}
+.cta-box h3{font-size:20px;font-weight:700;margin-bottom:8px}
+.cta-box p{font-size:14px;color:var(--t2);margin-bottom:16px}
+.cta-box a.btn{display:inline-block;background:var(--accent);color:#fff;padding:12px 28px;border-radius:9999px;font-weight:600;font-size:14px;transition:background .15s}
+.cta-box a.btn:hover{background:var(--accent-hover)}
+.cta-box .micro{font-size:12px;color:var(--t3);margin-top:10px}
+
+/* ---- FOOTER ---- */
+footer{border-top:1px solid var(--line);padding:24px 0}
+.footer-inner{max-width:1280px;margin:0 auto;padding:0 48px;display:flex;align-items:center;justify-content:space-between}
+.footer-left{font-size:14px;color:var(--t2)}
+.footer-left a{margin-left:16px;text-decoration:underline;color:var(--t3)}
+.footer-left a:hover{color:var(--t1)}
+.footer-socials{display:flex;gap:16px}
+.footer-socials a{color:var(--t3);transition:color .15s}
+.footer-socials a:hover{color:var(--t1)}
+
+/* ---- MOBILE ---- */
+@media(max-width:768px){
+    .nav-inner{padding:0 20px}
+    .nav-links{display:none}
+    .nav-cta-desk{display:none}
+    .hamburger{display:flex}
+    h1{font-size:28px}
+    .wrap{padding:24px 20px 60px}
+    .back-bar{padding:16px 20px 0}
+    .related-grid{grid-template-columns:1fr}
+    .summary-table{font-size:13px}
+    .summary-table th,.summary-table td{padding:8px 10px}
+    .footer-inner{padding:0 20px;flex-direction:column;gap:16px;text-align:center}
+    .footer-left a{margin-left:0;display:block;margin-top:8px}
+    .prompt-text{font-size:13px;padding:16px}
+}
+
+/* Phones: 44px touch targets on small links and buttons, without moving the layout */
+@media(max-width:768px){
+.prompt-link,.about-link,.tools-more,.links a,.guides-header>a,.nl-top>a,.back,.back-bar a{display:inline-block;padding-block:11px;margin-block:-11px}
+.back-link{padding-block:11px;margin-top:13px;margin-bottom:13px}
+.prompt-copy{min-height:36px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-inner">
+        <a href="../index.html" class="nav-brand">
+            <div class="nav-avatar"><img src="../igor-avatar-sm.jpg" alt="" width="36" height="36"></div>
+            Igor Sautier
+        </a>
+        <div class="nav-links">
+            <a href="../index.html">Accueil</a>
+            <a href="index.html">Ressources</a>
+            <a href="/newsletter/">Newsletter</a>
+            <a href="../a-propos.html">&Agrave; propos</a>
+        </div>
+        <a href="https://cal.com/igor-sautier/audit-des-taches-automatisables" class="nav-cta nav-cta-desk" target="_blank" rel="noopener">R&eacute;server un appel</a>
+        <button class="hamburger" id="hamburgerBtn" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
+<div class="mobile-overlay" id="mobileOverlay"></div>
+<div class="mobile-menu" id="mobileMenu">
+    <button class="mm-close" id="mmClose" aria-label="Fermer">&times;</button>
+    <div class="mm-profile">
+        <div class="mm-avatar"><img src="../igor-avatar.jpg" alt=""></div>
+        <div class="mm-name">Igor Sautier</div>
+        <div class="mm-title">Formateur IA &amp; Automatisation</div>
+    </div>
+    <div class="mm-links">
+        <a href="../index.html" class="mm-link"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-4 0a1 1 0 01-1-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 01-1 1"/></svg> Accueil</a>
+        <a href="index.html" class="mm-link"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg> Ressources</a>
+        <a href="/newsletter/" class="mm-link"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"/></svg> Newsletter</a>
+        <a href="../a-propos.html" class="mm-link"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg> &Agrave; propos</a>
+    </div>
+    <div class="mm-bottom">
+        <p>Rejoins 1 500+ lecteurs</p>
+        <div class="mm-sub">Guides IA et automatisation. Chaque semaine.</div>
+        <a href="/newsletter/#subscribe" class="mm-cta">S'inscrire &agrave; la newsletter</a>
+    </div>
+</div>
+<div class="back-bar">
+    <a href="index.html">&#8592; Retour aux ressources</a>
+</div>
+
+<div class="wrap">
+    <div class="meta">
+        <span class="cat">COMPARATIF</span>
+        <span>9 min de lecture</span>
+        <span>Publi&eacute; le <time datetime="2026-12-08">8 d&eacute;c. 2026</time></span>
+    </div>
+    <h1>Claude ou ChatGPT pour coder : lequel choisir ?</h1>
+    <p class="subtitle">Dans le chat, dans ton terminal ou sur un gros projet : quel outil prendre selon ce que tu codes, et combien &ccedil;a co&ucirc;te.</p>
+
+    <div class="tldr" id="en-bref">
+        <div class="tldr-label">En bref</div>
+        <p>Pour coder sur un vrai projet, Claude a l'avantage : Claude Code travaille directement dans tes fichiers et Claude lit jusqu'&agrave; 1 million de tokens de contexte. ChatGPT reste tr&egrave;s bon pour un script rapide, et son agent Codex est disponible m&ecirc;me en gratuit, avec des limites. Claude Code, lui, demande un abonnement payant, &agrave; partir de Claude Pro (18&nbsp;&euro; par mois en annuel).</p>
+    </div>
+
+    <div class="toc">
+        <div class="toc-title">Sommaire</div>
+        <ul>
+            <li><a href="#reponse">La r&eacute;ponse courte</a></li>
+            <li><a href="#chat">Coder dans le chat</a></li>
+            <li><a href="#agents">Les agents : Claude Code contre Codex</a></li>
+            <li><a href="#gros-projets">Gros projets et contexte</a></li>
+            <li><a href="#debutant">Tu n'es pas d&eacute;veloppeur ?</a></li>
+            <li><a href="#abonnement">Quel abonnement pour coder</a></li>
+            <li><a href="#verdict">Verdict</a></li>
+            <li><a href="#action">Plan d'action</a></li>
+            <li><a href="#faq">Questions fr&eacute;quentes</a></li>
+        </ul>
+    </div>
+
+    <div class="content">
+
+        <h2 id="reponse">La r&eacute;ponse courte</h2>
+
+        <table class="summary-table">
+            <tr>
+                <th>Besoin</th>
+                <th>Claude</th>
+                <th>ChatGPT</th>
+            </tr>
+            <tr>
+                <td>Script rapide, petite fonction</td>
+                <td>Tr&egrave;s bon</td>
+                <td class="winner">Avantage ChatGPT</td>
+            </tr>
+            <tr>
+                <td>Gros projet, refactoring, bug difficile</td>
+                <td class="winner">Avantage Claude</td>
+                <td>Solide</td>
+            </tr>
+            <tr>
+                <td>Agent qui modifie ton code</td>
+                <td class="winner">Claude Code</td>
+                <td>Codex</td>
+            </tr>
+            <tr>
+                <td>Agent en version gratuite</td>
+                <td>Non, Claude Code est payant</td>
+                <td class="winner">Codex, avec des limites</td>
+            </tr>
+            <tr>
+                <td>Contexte maximal</td>
+                <td class="winner">Jusqu'&agrave; 1 million de tokens</td>
+                <td>256&nbsp;000 tokens sur Plus</td>
+            </tr>
+            <tr>
+                <td>Petit outil dans le chat</td>
+                <td>Artifacts, m&ecirc;me en gratuit</td>
+                <td>R&eacute;ponses interactives</td>
+            </tr>
+        </table>
+
+        <p>Si tu ne dois retenir qu'une chose : pour un bout de code ponctuel, les deux se valent. D&egrave;s que tu travailles sur un projet qui dure, Claude prend l'avantage.</p>
+
+        <h2 id="chat">Coder dans le chat</h2>
+
+        <p>Avant de parler d'agents, il y a l'usage le plus simple : tu colles ton code ou tu d&eacute;cris ce que tu veux, et l'IA te r&eacute;pond avec du code. Les deux le font bien.</p>
+
+        <p><strong>Chez Claude, il y a les artifacts.</strong> Quand tu demandes un petit outil (un calculateur, un mini-jeu, une page web), Claude le construit dans une fen&ecirc;tre &agrave; c&ocirc;t&eacute; de la conversation, et tu peux t'en servir tout de suite. C'est inclus dans la version gratuite. Il faut juste que l'ex&eacute;cution de code et la cr&eacute;ation de fichiers soient activ&eacute;es dans les param&egrave;tres.</p>
+
+        <p><strong>Chez ChatGPT, il y a l'analyse de donn&eacute;es.</strong> Tu lui envoies un tableur, il calcule, nettoie et trace des graphiques. Elle est limit&eacute;e en gratuit. ChatGPT peut aussi r&eacute;pondre avec des &eacute;l&eacute;ments interactifs directement dans la conversation.</p>
+
+        <p>Pour un script isol&eacute;, ChatGPT est souvent plus rapide &agrave; partir d'une id&eacute;e encore floue. Claude demande des consignes plus pr&eacute;cises, mais rend un code plus propre et mieux comment&eacute;. Fais le test avec ce prompt :</p>
+
+        <div class="prompt-block">
+            <div class="prompt-header">
+                <span class="prompt-label">PROMPT 1 &middot; COPIER</span>
+                <button class="prompt-copy" onclick="navigator.clipboard.writeText(this.closest('.prompt-block').querySelector('.prompt-text').textContent);var b=this;b.textContent='Copie !';setTimeout(function(){b.textContent='Copier'},1500)">Copier</button>
+            </div>
+            <div class="prompt-text">Cr&eacute;e un petit outil interactif qui calcule le prix d'une prestation.
+
+Champs :
+- Temps pass&eacute;, en heures
+- Taux horaire
+- Frais annexes
+- Marge, en pourcentage
+
+Affiche le prix HT, la TVA &agrave; 20&nbsp;% et le prix TTC, mis &agrave; jour en direct.
+Design sobre, fond blanc, une seule page.</div>
+        </div>
+
+        <p>Dans Claude, l'outil appara&icirc;t &agrave; c&ocirc;t&eacute; de la conversation et tu peux l'utiliser tout de suite. Dans ChatGPT, compare le code et la r&eacute;ponse obtenus.</p>
+
+        <h2 id="agents">Les agents : Claude Code contre Codex</h2>
+
+        <p>C'est l&agrave; que la diff&eacute;rence se joue vraiment. Un agent de code ne se contente pas de te proposer du code &agrave; copier-coller : il lit ton projet, modifie les fichiers, lance les commandes et v&eacute;rifie que &ccedil;a marche. Tu d&eacute;cris ce que tu veux, il fait le travail, tu relis.</p>
+
+        <p><strong>Claude Code</strong> est l'agent d'Anthropic. Il lit ton code, modifie les fichiers, lance des commandes et s'int&egrave;gre &agrave; tes outils de d&eacute;veloppement. Tu l'utilises dans le terminal, dans VS Code, Cursor ou JetBrains, dans l'application de bureau, sur le web (claude.ai/code) ou sur ton t&eacute;l&eacute;phone. Il est inclus dans tous les abonnements payants de Claude, pas dans le gratuit.</p>
+
+        <p><strong>Codex</strong> est l'agent d'OpenAI. Il t'aide &agrave; &eacute;crire, relire et livrer du code. Tu l'utilises en ligne de commande (Codex CLI), dans VS Code et ses d&eacute;riv&eacute;s, sur le web (chatgpt.com/codex) ou dans l'application de bureau de ChatGPT. Il est inclus dans toutes les formules, m&ecirc;me en gratuit avec des limites. Codex Cloud, qui travaille sur ton code en ligne pendant que tu fais autre chose, demande au moins ChatGPT Plus.</p>
+
+        <p>Moi, j'utilise Claude Code tous les jours. Ce site, par exemple, est maintenu avec : je d&eacute;cris la modification, il l'applique sur toutes les pages concern&eacute;es, et je relis avant de publier. C'est sur les longues t&acirc;ches qui touchent beaucoup de fichiers qu'il fait la diff&eacute;rence. C'est d'ailleurs ce qu'Anthropic met en avant pour Opus 5.5 : les gros chantiers qui touchent tout un projet, comme une migration ou un audit.</p>
+
+        <p>Pour ta premi&egrave;re session avec un agent, quel qu'il soit, commence par ce prompt :</p>
+
+        <div class="prompt-block">
+            <div class="prompt-header">
+                <span class="prompt-label">PROMPT 2 &middot; COPIER</span>
+                <button class="prompt-copy" onclick="navigator.clipboard.writeText(this.closest('.prompt-block').querySelector('.prompt-text').textContent);var b=this;b.textContent='Copie !';setTimeout(function(){b.textContent='Copier'},1500)">Copier</button>
+            </div>
+            <div class="prompt-text">Lis ce projet sans rien modifier.
+
+Puis explique-moi :
+1. &Agrave; quoi il sert, en 3 phrases
+2. Comment il est organis&eacute; (dossiers et fichiers principaux)
+3. Comment le lancer sur mon ordinateur
+4. Les 3 points qui te paraissent les plus fragiles
+
+Ne change aucun fichier tant que je ne te l'ai pas demand&eacute;.</div>
+        </div>
+
+        <div class="tip-box">
+            <p><strong>Mon conseil :</strong> avec un agent, fais-lui toujours lire et expliquer le projet avant de lui demander une modification. Tu v&eacute;rifies qu'il a compris, et ses changements seront bien plus justes.</p>
+        </div>
+
+        <h2 id="gros-projets">Gros projets et contexte</h2>
+
+        <p>Le contexte, c'est la quantit&eacute; de texte que l'IA garde en t&ecirc;te en m&ecirc;me temps : ton code, tes fichiers, la conversation. Sur un gros projet, c'est d&eacute;cisif.</p>
+
+        <p>Claude monte jusqu'&agrave; 1 million de tokens selon le mod&egrave;le, de quoi charger une grosse partie d'un projet d'un coup. ChatGPT Plus va jusqu'&agrave; 256&nbsp;000 tokens avec le mod&egrave;le de raisonnement (environ 320 pages) et 54&nbsp;000 tokens en mode rapide. ChatGPT Pro monte &agrave; 400&nbsp;000 tokens.</p>
+
+        <p>C&ocirc;t&eacute; mod&egrave;les, Anthropic recommande de commencer par Opus 5.5 pour la plupart des t&acirc;ches de code. Fable 5.2, son mod&egrave;le le plus puissant, est fait pour les chantiers techniques les plus ambitieux. Sur Claude Pro, Fable se paie en plus &agrave; l'usage. Il est inclus dans Max.</p>
+
+        <h2 id="debutant">Tu n'es pas d&eacute;veloppeur ?</h2>
+
+        <p>Bonne nouvelle : tu n'as pas besoin de savoir coder pour profiter de tout &ccedil;a.</p>
+
+        <ul>
+            <li><strong>Pour un petit outil</strong> (un calculateur, un formulaire, une page) : demande-le &agrave; Claude dans le chat. Les artifacts te le construisent sans rien installer, m&ecirc;me en gratuit.</li>
+            <li><strong>Pour un site ou une vraie application :</strong> avec un abonnement Claude Pro, Claude Code sur le web (claude.ai/code) ou dans l'application de bureau t'&eacute;vite le terminal. Tu d&eacute;cris, il construit, tu testes.</li>
+            <li><strong>Pour connecter tes outils entre eux</strong> (emails, tableurs, CRM) : tu n'as pas besoin de coder du tout. n8n le fait en reliant des blocs, et il est gratuit si tu l'installes toi-m&ecirc;me. Tout est expliqu&eacute; dans mon guide <a href="/ressources/automatiser-n8n">n8n : c'est quoi et comment automatiser tes t&acirc;ches</a>.</li>
+        </ul>
+
+        <p>Deux r&egrave;gles quand tu ne sais pas lire le code : demande toujours &agrave; l'IA de t'expliquer ce qu'elle a fait et comment le tester. Et ne mets jamais une cl&eacute; d'API ou un mot de passe directement dans ton code.</p>
+
+        <h2 id="abonnement">Quel abonnement pour coder</h2>
+
+        <table class="summary-table">
+            <tr>
+                <th>Formule</th>
+                <th>Prix en France</th>
+                <th>Pour coder</th>
+            </tr>
+            <tr>
+                <td>Claude gratuit</td>
+                <td>0&nbsp;&euro;</td>
+                <td>Chat et artifacts, pas de Claude Code</td>
+            </tr>
+            <tr>
+                <td>ChatGPT gratuit</td>
+                <td>0&nbsp;&euro;</td>
+                <td>Chat et Codex, avec des limites</td>
+            </tr>
+            <tr>
+                <td>Claude Pro</td>
+                <td>21,60&nbsp;&euro; par mois (18&nbsp;&euro; en annuel)</td>
+                <td class="winner">Claude Code inclus</td>
+            </tr>
+            <tr>
+                <td>ChatGPT Plus</td>
+                <td>23&nbsp;&euro; par mois</td>
+                <td>Codex &eacute;tendu et Codex Cloud</td>
+            </tr>
+            <tr>
+                <td>Claude Max</td>
+                <td>108&nbsp;&euro; par mois</td>
+                <td>5 fois l'usage de Pro, Fable inclus</td>
+            </tr>
+            <tr>
+                <td>ChatGPT Pro</td>
+                <td>&Agrave; partir de 103&nbsp;&euro; par mois</td>
+                <td>Sessions plus longues dans Codex</td>
+            </tr>
+        </table>
+
+        <p>Attention aux limites chez Claude : l'usage est partag&eacute; entre le chat et Claude Code. Une grosse session de code entame ce qu'il te reste pour discuter. Si tu codes plusieurs heures par jour, c'est l&agrave; que Max devient int&eacute;ressant. Pour comparer les deux abonnements au-del&agrave; du code, lis <a href="/ressources/claude-pro-ou-chatgpt-plus">Claude Pro ou ChatGPT Plus : lequel payer ?</a></p>
+
+        <h2 id="verdict">Verdict</h2>
+
+        <ul>
+            <li><strong>Tu codes sur un vrai projet, plusieurs fois par semaine :</strong> Claude Pro, pour Claude Code et le contexte.</li>
+            <li><strong>Tu veux tester un agent sans payer :</strong> Codex, avec la version gratuite de ChatGPT.</li>
+            <li><strong>Tu as besoin d'un script de temps en temps :</strong> la version gratuite de l'un ou de l'autre suffit.</li>
+            <li><strong>Tu n'es pas d&eacute;veloppeur :</strong> commence par les artifacts de Claude en gratuit, puis passe &agrave; Claude Code quand tu veux construire plus gros.</li>
+        </ul>
+
+        <h2 id="action">Plan d'action</h2>
+
+        <ul>
+            <li><strong>Aujourd'hui :</strong> demande un petit outil &agrave; Claude avec le prompt 1, en version gratuite.</li>
+            <li><strong>Cette semaine :</strong> si tu as un projet de code, teste Codex en gratuit avec le prompt 2.</li>
+            <li><strong>Si l'agent te fait gagner du temps :</strong> prends Claude Pro un mois et refais le m&ecirc;me test avec Claude Code. Garde celui qui a le mieux compris ton projet.</li>
+            <li><strong>Ensuite :</strong> passe en annuel (18&nbsp;&euro; par mois au lieu de 21,60&nbsp;&euro; pour Claude Pro), ou ajoute l'autre outil si tu en as besoin.</li>
+        </ul>
+
+        <h2 id="faq">Questions fr&eacute;quentes</h2>
+
+        <h3 class="faq-q">Claude ou ChatGPT : lequel est le meilleur pour coder ?</h3>
+        <p>Pour un projet qui dure (gros code, refactoring, bug difficile), Claude a l'avantage : il garde jusqu'&agrave; 1 million de tokens de contexte et Claude Code travaille directement dans tes fichiers. Pour un script rapide &agrave; partir d'une id&eacute;e floue, ChatGPT est tr&egrave;s efficace. Les deux ont un agent de code : Claude Code et Codex.</p>
+
+        <h3 class="faq-q">Claude Code est-il gratuit ?</h3>
+        <p>Non. Claude Code est inclus dans tous les abonnements payants de Claude, &agrave; partir de Claude Pro (21,60&nbsp;&euro; par mois, ou 18&nbsp;&euro; par mois en annuel), mais pas dans la version gratuite. En gratuit, tu peux quand m&ecirc;me coder dans le chat et cr&eacute;er de petits outils avec les artifacts.</p>
+
+        <h3 class="faq-q">Codex est-il gratuit ?</h3>
+        <p>Oui, avec des limites. Codex, l'agent de code d'OpenAI, est inclus dans toutes les formules de ChatGPT, gratuit compris. ChatGPT Plus (23&nbsp;&euro; par mois) &eacute;tend l'usage et ajoute Codex Cloud, qui travaille sur ton code en ligne.</p>
+
+        <h3 class="faq-q">Peut-on coder avec l'IA sans &ecirc;tre d&eacute;veloppeur ?</h3>
+        <p>Oui. Pour un petit outil, demande-le &agrave; Claude dans le chat : il le construit avec les artifacts, m&ecirc;me en gratuit. Pour un site ou une application, Claude Code ou Codex &eacute;crivent le code pendant que tu d&eacute;cris ce que tu veux. Demande-leur toujours d'expliquer ce qu'ils ont fait et comment le tester.</p>
+
+        <h3 class="faq-q">Claude Code ou Codex : quelle diff&eacute;rence ?</h3>
+        <p>Ce sont deux agents de code : ils lisent ton projet, modifient les fichiers et lancent des commandes. Claude Code est fait par Anthropic et demande un abonnement Claude payant. Codex est fait par OpenAI et fonctionne m&ecirc;me avec ChatGPT gratuit, avec des limites. Les deux s'utilisent dans le terminal, dans VS Code et sur le web.</p>
+
+    </div>
+
+    <!-- CONTINUE A LIRE -->
+    <div class="related">
+        <h2>Continue &agrave; lire</h2>
+        <div class="related-grid">
+            <a href="claude-vs-chatgpt.html" class="related-card">
+                <div class="rc-cat">COMPARATIF</div>
+                <div class="rc-title">Claude ou ChatGPT : lequel choisir ?</div>
+                <div class="rc-desc">Le comparatif complet : &eacute;criture, code, documents et version gratuite.</div>
+            </a>
+            <a href="claude-pro-ou-chatgpt-plus.html" class="related-card">
+                <div class="rc-cat">COMPARATIF</div>
+                <div class="rc-title">Claude Pro ou ChatGPT Plus : lequel payer ?</div>
+                <div class="rc-desc">Prix en France, ce que chaque abonnement inclut et lequel choisir.</div>
+            </a>
+            <a href="automatiser-n8n.html" class="related-card">
+                <div class="rc-cat">AUTOMATISATION</div>
+                <div class="rc-title">Automatise tes t&acirc;ches avec n8n</div>
+                <div class="rc-desc">Connecte tes outils entre eux sans &eacute;crire une ligne de code.</div>
+            </a>
+        </div>
+        <p class="related-nl">Dans la newsletter : <a href="/newsletter/tu-peux-tester-le-meilleur-modele-de-claude-sans-payer-plus/">Tu peux tester le meilleur mod&egrave;le de Claude sans payer plus</a> &middot; <a href="/newsletter/chatgpt-et-claude-gratuits-viennent-de-changer/">ChatGPT et Claude gratuits viennent de changer</a></p>
+    </div>
+
+    <!-- CTA BOX -->
+    <div class="cta-box">
+        <h3>R&eacute;serve ton audit gratuit</h3>
+        <p>30 minutes pour identifier les t&acirc;ches que tu peux automatiser dans ton business.</p>
+        <a href="https://cal.com/igor-sautier/audit-des-taches-automatisables" class="btn" target="_blank" rel="noopener">R&eacute;server mon audit gratuit &rarr;</a>
+        <p class="micro">30 min - Gratuit - Sans engagement</p>
+    </div>
+</div>
+
+<footer>
+    <div class="footer-inner">
+        <div class="footer-left">
+            &copy; 2026 Igor Sautier
+            <a href="../mentions-legales.html">Mentions l&eacute;gales</a>
+        </div>
+        <div class="footer-socials">
+            <a href="https://instagram.com/automatise_avec_igor" aria-label="Instagram" target="_blank" rel="noopener">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a href="https://tiktok.com/@automatise_avec_igor" aria-label="TikTok" target="_blank" rel="noopener">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 00-.79-.05A6.34 6.34 0 003.15 15.2a6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.34-6.34V9.48a8.27 8.27 0 004.76 1.51v-3.45a4.85 4.85 0 01-1-.85z"/></svg>
+            </a>
+            <a href="https://youtube.com/@automatise_avec_igor" aria-label="YouTube" target="_blank" rel="noopener">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.19a3.02 3.02 0 00-2.12-2.14C19.54 3.5 12 3.5 12 3.5s-7.54 0-9.38.55A3.02 3.02 0 00.5 6.19 31.6 31.6 0 000 12a31.6 31.6 0 00.5 5.81 3.02 3.02 0 002.12 2.14c1.84.55 9.38.55 9.38.55s7.54 0 9.38-.55a3.02 3.02 0 002.12-2.14A31.6 31.6 0 0024 12a31.6 31.6 0 00-.5-5.81zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"/></svg>
+            </a>
+            <a href="https://linkedin.com/in/igor-sautier" aria-label="LinkedIn" target="_blank" rel="noopener">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05a3.74 3.74 0 013.37-1.85c3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77A1.75 1.75 0 000 1.73v20.54A1.75 1.75 0 001.77 24h20.45A1.75 1.75 0 0024 22.27V1.73A1.75 1.75 0 0022.22 0z"/></svg>
+            </a>
+        </div>
+    </div>
+</footer>
+
+<script>
+(function(){
+    var btn = document.getElementById('hamburgerBtn');
+    var menu = document.getElementById('mobileMenu');
+    var overlay = document.getElementById('mobileOverlay');
+    var mmClose = document.getElementById('mmClose');
+    function openMenu(){ menu.classList.add('open'); overlay.classList.add('open'); document.body.style.overflow='hidden'; }
+    function closeMenu(){ menu.classList.remove('open'); overlay.classList.remove('open'); document.body.style.overflow=''; }
+    btn.addEventListener('click', openMenu);
+    mmClose.addEventListener('click', closeMenu);
+    overlay.addEventListener('click', closeMenu);
+    var mlinks = menu.querySelectorAll('a');
+    for(var i=0;i<mlinks.length;i++){
+        mlinks[i].addEventListener('click', closeMenu);
+    }
+})();
+</script>
+<script src="/cal.js" defer></script>
+</body>
+</html>
