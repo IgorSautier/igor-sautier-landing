@@ -55,6 +55,11 @@
   status = 301
   force = true
 [[redirects]]
+  from = "/automatisation-ia.html"
+  to = "/automatisation-ia"
+  status = 301
+  force = true
+[[redirects]]
   from = "/ressources/automatiser-son-entreprise.html"
   to = "/ressources/automatiser-son-entreprise"
   status = 301
