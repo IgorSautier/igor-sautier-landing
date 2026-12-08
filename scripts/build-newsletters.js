@@ -494,7 +494,9 @@ function staticPages() {
     const description = decode((html.match(/<meta name="description" content="([^"]*)"/i) || [])[1] || '');
     // Netlify serves pages without ".html" (and rewrites links that way), so list the clean URLs
     const clean = file === 'index.html' ? '' : file === 'ressources/index.html' ? 'ressources/' : file.replace(/\.html$/, '');
-    return { url: `${SITE}/${clean}`, file, title, description };
+    // The page's own JSON-LD date tells Google and Bing (via IndexNow) when it last changed
+    const lastmod = (html.match(/"dateModified"\s*:\s*"([^"]+)"/) || html.match(/"datePublished"\s*:\s*"([^"]+)"/) || [])[1];
+    return { url: `${SITE}/${clean}`, file, title, description, lastmod };
   });
 }
 
@@ -502,10 +504,10 @@ function writeSiteIndexes(items) {
   const pages = staticPages();
   const nlUrls = [{ url: `${SITE}/newsletter/`, lastmod: items[0] && items[0].date }]
     .concat(items.map(n => ({ url: `${SITE}/newsletter/${n.slug}/`, lastmod: n.date })));
-  const urls = pages.map(p => ({ url: p.url })).concat(nlUrls);
+  const urls = pages.map(p => ({ url: p.url, lastmod: p.lastmod })).concat(nlUrls);
   fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map(u => `  <url><loc>${u.url}</loc>${u.lastmod ? `<lastmod>${new Date(u.lastmod).toISOString().slice(0, 10)}</lastmod>` : ''}</url>`).join('\n')}
+${urls.map(u => `  <url><loc>${u.url}</loc>${u.lastmod && !isNaN(new Date(u.lastmod)) ? `<lastmod>${new Date(u.lastmod).toISOString().slice(0, 10)}</lastmod>` : ''}</url>`).join('\n')}
 </urlset>
 `);
 

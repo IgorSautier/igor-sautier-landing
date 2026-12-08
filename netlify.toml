@@ -16,6 +16,13 @@
 [functions."weekly-newsletter-rebuild"]
   schedule = "0 6 * * 3"
 
+# After each production deploy, tell Bing (IndexNow) which pages are new or changed (see netlify/plugins/indexnow)
+[[plugins]]
+  package = "/netlify/plugins/indexnow"
+  [plugins.inputs]
+    host = "nevios.fr"
+    key = "f7b5edd4f0419e9042f18052a3811116"
+
 [[headers]]
   for = "/*"
   [headers.values]

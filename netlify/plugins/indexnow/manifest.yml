@@ -1,0 +1,8 @@
+name: netlify-plugin-indexnow-local
+inputs:
+  - name: host
+    required: true
+    description: Site domain, without https://
+  - name: key
+    required: true
+    description: IndexNow key; the file <key>.txt containing it must be at the site root
