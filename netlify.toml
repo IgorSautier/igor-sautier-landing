@@ -114,3 +114,12 @@
   to = "/ressources/recherche-emploi-ia"
   status = 301
   force = true
+
+# n8n workflows offered as resources (Import from URL in n8n): downloadable, not indexed
+[[headers]]
+  for = "/workflows/*"
+  [headers.values]
+    Content-Type = "application/json; charset=utf-8"
+    Content-Disposition = "attachment"
+    Access-Control-Allow-Origin = "*"
+    X-Robots-Tag = "noindex"
