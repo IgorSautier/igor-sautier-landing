@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Lance ton équipe d'agents avec ultracode | Igor Sautier</title>
+<meta name="description" content="Tu donnes une grosse tâche à Claude Code, il la découpe, la confie à plusieurs agents en parallèle et vérifie leur travail.">
+<meta property="og:title" content="Lance ton équipe d'agents avec ultracode">
+<meta property="og:description" content="Tu donnes une grosse tâche à Claude Code, il la découpe, la confie à plusieurs agents en parallèle et vérifie leur travail.">
+<meta property="og:image" content="https://nevios.fr/og-image.jpg">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="bc9d294b-7ed0-4bb4-a810-b07bada25d07"></script>
+<style>
+@font-face{font-family:'Outfit';font-weight:400 800;font-display:swap;src:url(/fonts/outfit-latin.woff2) format('woff2')}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{color-scheme:light dark;--accent:#BB111C;--on:#fff;--t1:#1a1a1a;--t2:#4d4a48;--t3:#6b6764;--bg:#f5f2ef;--tint:#ebe6e1;--card:#fff;--line:#ded9d3}
+@media (prefers-color-scheme:dark){:root{--accent:#ff6b70;--on:#1b1918;--t1:#f4f0ee;--t2:#cfc8c4;--t3:#a39b96;--bg:#1b1918;--tint:#2f2b29;--card:#252220;--line:#3d3835}}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',system-ui,sans-serif;font-size:17px;line-height:1.65;background:var(--bg);color:var(--t2);-webkit-font-smoothing:antialiased}
+.w{max-width:760px;margin:0 auto;padding:0 20px}
+a{color:var(--accent);text-underline-offset:3px}
+strong{color:var(--t1);font-weight:600}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.top{border-bottom:1px solid var(--line)}
+.top .w{display:flex;align-items:center;justify-content:space-between;height:56px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--t1);font-weight:700;font-size:16px;text-decoration:none}
+.brand img{width:34px;height:34px;border-radius:50%}
+.top .rdv{font-size:14px;font-weight:600}
+header.h{padding:36px 0 24px}
+h1{font-size:clamp(30px,6vw,42px);font-weight:800;line-height:1.12;color:var(--t1);text-wrap:balance}
+.promesse{font-size:19px;line-height:1.5;margin-top:14px}
+.infos{margin-top:16px;font-size:15px;color:var(--t3)}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .w{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none}
+.tabs .w::-webkit-scrollbar{display:none}
+.tabs button{flex:none;font:600 15px 'Outfit',system-ui,sans-serif;color:var(--t3);background:none;border:0;border-bottom:3px solid transparent;padding:15px 0 12px;cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--t1);border-color:var(--accent)}
+section.tab{padding:30px 0 10px;scroll-margin-top:52px}
+.js section.tab[hidden]{display:none}
+h2{font-size:26px;font-weight:700;line-height:1.25;color:var(--t1);margin:0 0 14px;text-wrap:balance}
+h3{font-size:20px;font-weight:700;line-height:1.3;color:var(--t1);margin:34px 0 10px}
+p,ul,ol{margin-bottom:16px}
+ul,ol{padding-left:22px}
+li{margin-bottom:7px}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;background:var(--tint);color:var(--t1);border-radius:4px;padding:2px 5px;overflow-wrap:anywhere}
+.etape{display:flex;gap:14px;align-items:baseline;margin:40px 0 12px}
+.etape b{flex:none;color:var(--accent);font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+.etape h3{margin:0;font-size:22px}
+.copie{margin:16px 0 22px;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.copie header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 16px;border-bottom:1px solid var(--line)}
+.copie header span{font-size:15px;font-weight:600;color:var(--t1);line-height:1.35}
+.copie button{flex:none;min-height:40px;min-width:78px;font:600 14px 'Outfit',system-ui,sans-serif;color:var(--on);background:var(--accent);border:0;border-radius:7px;padding:0 14px;cursor:pointer}
+.copie pre{white-space:pre-wrap;overflow-wrap:anywhere;font:400 16px/1.6 'Outfit',system-ui,sans-serif;color:var(--t1);padding:14px 16px 16px}
+.copie.cmd pre{font:400 14.5px/1.6 ui-monospace,Menlo,Consolas,monospace}
+.note{margin:18px 0 22px;padding:14px 16px;background:var(--tint);border-radius:10px}
+.note>:last-child{margin-bottom:0}
+.note>b{display:block;color:var(--t1);font-weight:700;margin-bottom:3px}
+.note.attention>b{color:var(--accent)}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:15px 0;font-weight:600;color:var(--t1);line-height:1.4}
+details>div{padding:0 0 8px}
+.tw{overflow-x:auto;margin:0 0 20px}
+table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.45}
+th,td{text-align:left;vertical-align:top;padding:11px 14px 11px 0;border-bottom:1px solid var(--line)}
+th{color:var(--t1);font-weight:700}
+.liens{list-style:none;padding:0}
+.liens li{padding:13px 0;border-bottom:1px solid var(--line);margin:0}
+.liens a{font-weight:600}
+.liens span{display:block;font-size:16px}
+.suite{display:flex;justify-content:flex-end;padding:14px 0 34px}
+.suite button{font:600 16px 'Outfit',system-ui,sans-serif;min-height:46px;color:var(--accent);background:none;border:1.5px solid var(--accent);border-radius:9px;padding:0 18px;cursor:pointer}
+footer{border-top:1px solid var(--line);padding:26px 0 46px;font-size:16px}
+footer p{margin-bottom:10px}
+.petit{font-size:14px;color:var(--t3)}
+@media print{.tabs,.suite,.copie button,.top .rdv{display:none}.js section.tab[hidden]{display:block!important}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="top"><div class="w"><a class="brand" href="/"><img src="/igor-avatar-sm.jpg" alt="" width="34" height="34">Igor Sautier</a><a class="rdv" href="https://cal.com/igor-sautier/audit-des-taches-automatisables">Prendre rendez-vous</a></div></div>
+<header class="h"><div class="w"><h1>Lance ton équipe d'agents avec ultracode</h1><p class="promesse">Tu donnes une grosse tâche à Claude Code, il la découpe, la confie à plusieurs agents en parallèle et vérifie leur travail.</p><p class="infos">10 minutes pour ton premier lancement. Il te faut Claude Code et un abonnement Claude payant.</p></div></header>
+<nav class="tabs" aria-label="Parties du guide"><div class="w" role="tablist"><button type="button" role="tab" id="t-demarrer" data-t="demarrer" aria-controls="demarrer">Démarrer</button><button type="button" role="tab" id="t-choisir" data-t="choisir" aria-controls="choisir">Quand l'utiliser</button><button type="button" role="tab" id="t-prompts" data-t="prompts" aria-controls="prompts">Prompts</button><button type="button" role="tab" id="t-exemple" data-t="exemple" aria-controls="exemple">Exemple complet</button><button type="button" role="tab" id="t-blocages" data-t="blocages" aria-controls="blocages">Si ça bloque</button><button type="button" role="tab" id="t-ressources" data-t="ressources" aria-controls="ressources">Ressources</button></div></nav>
+<main class="w">
+<section class="tab" id="demarrer" role="tabpanel" aria-labelledby="t-demarrer">
+<h2>Démarrer</h2>
+<p>Normalement, Claude Code avance seul, une étape après l'autre. Avec ultracode, il écrit d'abord un plan sous forme de script (un « workflow »), puis lance plusieurs agents qui travaillent en même temps. Toi, tu récupères seulement le résultat final.</p>
+<p>Déjà à l'aise avec Claude Code ? Passe directement à l'étape 3.</p>
+
+<div class="etape"><b>1</b><h3>Installe Claude Code, ou mets-le à jour</h3></div>
+<p>Il faut un compte Claude Pro, Max, Ultra, Team ou Enterprise : le plan gratuit ne donne pas accès à Claude Code. Ouvre un terminal et colle la ligne de ton système.</p>
+<div class="copie cmd"><header><span>Mac et Linux</span><button type="button">Copier</button></header><pre>curl -fsSL https://claude.ai/install.sh | bash</pre></div>
+<div class="copie cmd"><header><span>Windows (PowerShell)</span><button type="button">Copier</button></header><pre>irm https://claude.ai/install.ps1 | iex</pre></div>
+<p>Déjà installé ? Mets-le à jour, parce qu'ultracode a beaucoup bougé ces derniers mois :</p>
+<div class="copie cmd"><header><span>Mise à jour</span><button type="button">Copier</button></header><pre>claude update</pre></div>
+<div class="note"><b>Ce que tu dois voir</b><p>Ferme le terminal, ouvres-en un nouveau et tape <code>claude --version</code>. Un numéro s'affiche, par exemple <code>2.1.323 (Claude Code)</code>. Il te faut au moins la 2.1.284 pour suivre ce guide à la lettre.</p></div>
+<p>Le terminal te fait peur ? L'<a href="https://code.claude.com/docs/fr/desktop-quickstart">application de bureau</a> fait la même chose avec une vraie fenêtre.</p>
+
+<div class="etape"><b>2</b><h3>Active les workflows si tu es sur Pro</h3></div>
+<p>Place-toi dans le dossier de ton projet (ou dans un dossier vide pour tester), tape <code>claude</code>, puis :</p>
+<div class="copie cmd"><header><span>Dans Claude Code</span><button type="button">Copier</button></header><pre>/config</pre></div>
+<p>Cherche la ligne <strong>Dynamic workflows</strong> et active-la. Sur les autres plans, c'est déjà fait.</p>
+<div class="note"><b>Ce que tu dois voir</b><p>Tape <code>/effort</code> : le réglage <strong>Ultracode</strong> apparaît. S'il n'y est pas, les workflows sont encore désactivés.</p></div>
+
+<div class="etape"><b>3</b><h3>Lance ta première équipe</h3></div>
+<p>Commence petit. Cette tâche fonctionne dans n'importe quel dossier de projet et ne modifie rien :</p>
+<div class="copie"><header><span>Ton premier test</span><button type="button">Copier</button></header><pre>ultracode : lis ce dossier et explique-moi à quoi sert chaque partie. Utilise 3 agents maximum, un par zone du projet. Ne modifie aucun fichier. Termine par les 5 points à améliorer en priorité, avec le fichier concerné pour chacun.</pre></div>
+<div class="note"><b>Ce que tu dois voir</b><p>Le mot « ultracode » se met en surbrillance pendant que tu tapes. Claude affiche ensuite les phases prévues et te demande ton accord : choisis <strong>Yes, run it</strong>. En mode auto, il peut démarrer sans te le demander.</p></div>
+
+<div class="etape"><b>4</b><h3>Regarde-les travailler</h3></div>
+<div class="copie cmd"><header><span>Ouvrir le suivi</span><button type="button">Copier</button></header><pre>/workflows</pre></div>
+<p>Tu vois chaque phase et ses agents. Voici les touches utiles :</p>
+<div class="tw"><table><tr><th>Touche</th><th>Ce qu'elle fait</th></tr>
+<tr><td><code>Entrée</code></td><td>Ouvre une phase, puis le détail d'un agent</td></tr>
+<tr><td><code>p</code></td><td>Met en pause ou relance</td></tr>
+<tr><td><code>x</code></td><td>Arrête l'agent choisi, ou toute l'équipe</td></tr>
+<tr><td><code>s</code></td><td>Enregistre le workflow comme une commande</td></tr></table></div>
+<p>Pendant ce temps, la conversation reste libre : tu peux continuer à parler à Claude.</p>
+
+<div class="etape"><b>5</b><h3>Garde ce qui marche</h3></div>
+<p>C'est l'étape que presque tout le monde saute. Quand une équipe a bien bossé, retourne dans <code>/workflows</code>, sélectionne-la et appuie sur <code>s</code>. Avec la touche Tab, choisis entre ce projet seulement ou tous tes projets.</p>
+<div class="note"><b>Ce que tu dois voir</b><p>La prochaine fois, tu tapes <code>/nom-du-workflow</code> et la même équipe repart, avec la même méthode.</p></div>
+<div class="suite"><button type="button" data-t="choisir">Suite : Quand l'utiliser</button></div></section>
+<section class="tab" id="choisir" role="tabpanel" aria-labelledby="t-choisir">
+<h2>Quand l'utiliser</h2>
+<p>Ultracode consomme nettement plus qu'une demande normale. Il vaut le coup quand la tâche se découpe en morceaux indépendants.</p>
+<div class="tw"><table><tr><th>Ta tâche</th><th>Ce que je te conseille</th></tr>
+<tr><td>Corriger un bug précis, changer un texte</td><td>Claude Code normal</td></tr>
+<tr><td>Faire la même vérification sur 30 fichiers</td><td>Ultracode : un agent par fichier</td></tr>
+<tr><td>Comparer 8 concurrents</td><td>Ultracode : un agent par concurrent</td></tr>
+<tr><td>Une question qui demande beaucoup de sources</td><td><code>/deep-research</code>, déjà inclus</td></tr>
+<tr><td>Une décision où tu veux valider chaque étape</td><td>Claude Code normal, ou un workflow par étape : tu ne peux pas intervenir au milieu</td></tr></table></div>
+
+<h3>Une seule tâche ou toute la session</h3>
+<ul><li><strong>Le mot « ultracode » dans ton message</strong> : pour cette tâche seulement. C'est le bon réflexe dans la plupart des cas.</li>
+<li><strong><code>/effort ultracode</code></strong> : Claude sort une équipe pour chaque grosse demande, jusqu'à la fin de la session. Tu atteins tes limites plus vite. Pour l'arrêter : <code>/effort ultracode off</code>.</li></ul>
+
+<h3>Combien d'agents demander</h3>
+<p>Par défaut, Claude vise moins de 10 agents, et moins de 5 sur Pro. Pour changer, écris le nombre dans ton message (« avec 20 agents ») ou règle la taille une fois pour toutes :</p>
+<div class="copie cmd"><header><span>Petites équipes par défaut</span><button type="button">Copier</button></header><pre>/config workflowSizeGuideline=small</pre></div>
+<p>Plus d'agents ne veut pas dire un meilleur résultat. Un agent par morceau réel (un fichier, un concurrent, une page) suffit. Et même si tu en demandes 100, 16 au maximum tournent en même temps par défaut : les autres attendent leur tour.</p>
+
+<h3>Évite de vider ton forfait</h3>
+<ul><li>Teste d'abord sur un petit morceau : un dossier, deux concurrents.</li>
+<li>Regarde <code>/usage</code> avant et après ce test. Tu sauras à peu près ce que coûtera la version complète.</li>
+<li>Demande un modèle plus léger pour les étapes simples, comme lire ou trier.</li></ul>
+<div class="suite"><button type="button" data-t="prompts">Suite : Prompts</button></div></section>
+<section class="tab" id="prompts" role="tabpanel" aria-labelledby="t-prompts">
+<h2>Prompts</h2>
+<p>Remplace ce qui est entre crochets. Ils suivent tous la même recette : un découpage clair, une vérification par un autre agent, un format de sortie. C'est cette recette qu'il faut retenir.</p>
+
+<h3>Construire</h3>
+<p>Pour une première version qui marche, pas pour un produit fini. Plus tu es précis sur les pages, moins tu corriges derrière.</p>
+<div class="copie"><header><span>Une application de A à Z</span><button type="button">Copier</button></header><pre>ultracode : construis une application web pour [à qui et pour faire quoi].
+
+Pages : [page 1], [page 2], [page 3].
+Données à enregistrer : [ex. clients, rendez-vous, montants].
+
+Commence par écrire le plan dans PLAN.md. Ensuite, un agent par page, chacun sur ses propres fichiers. À la fin, un agent qui n'a rien codé lance l'application, teste chaque page et fait corriger ce qui casse.
+
+Rends-moi : la commande pour lancer l'application, ce qui marche, et ce qui reste à faire.</pre></div>
+
+<h3>Se renseigner</h3>
+<p>Nomme les concurrents toi-même si tu les connais : le résultat sera bien plus utile.</p>
+<div class="copie"><header><span>Une étude de marché</span><button type="button">Copier</button></header><pre>ultracode : compare ces concurrents : [noms ou sites]. Mon activité : [ce que tu vends, à qui, à quel prix].
+
+Un agent par concurrent. Chacun relève : l'offre, les prix affichés, la cible, ce que les clients aiment et ce qu'ils reprochent dans les avis.
+Ensuite, un autre agent revérifie chaque prix et chaque chiffre sur la page d'origine. S'il ne le retrouve pas, il écrit « non vérifié ».
+
+Rends-moi un tableau comparatif avec les liens, puis 3 opportunités pour moi, chacune appuyée sur un constat du tableau.</pre></div>
+<div class="copie"><header><span>Une question, beaucoup de sources</span><button type="button">Copier</button></header><pre>/deep-research [ta question, avec le pays et l'année si ça compte]</pre></div>
+
+<h3>Vérifier</h3>
+<p>Demande d'abord le rapport, et les corrections seulement ensuite. Sinon, tu te retrouves avec des dizaines de changements impossibles à relire.</p>
+<div class="copie"><header><span>Auditer un projet</span><button type="button">Copier</button></header><pre>ultracode : audite ce projet sans rien modifier. Quatre agents : sécurité, bugs, performance, lisibilité.
+
+Pour chaque problème trouvé, un autre agent essaie de prouver que c'est une fausse alerte. Garde seulement ceux qui résistent.
+
+Rends-moi une liste classée par gravité : le fichier, la ligne, le risque concret, la correction proposée. Attends mon accord avant de corriger.</pre></div>
+<div class="copie"><header><span>Corriger après l'audit</span><button type="button">Copier</button></header><pre>ultracode : corrige les problèmes [numéros] de la liste, un agent par problème. Après chaque correction, relance les tests. Si deux essais de suite n'avancent plus, arrête-toi et explique-moi ce qui bloque.</pre></div>
+
+<h3>Traiter en série</h3>
+<p>Le plus simple à rentabiliser quand tu ne codes pas : des fichiers à lire un par un.</p>
+<div class="copie"><header><span>Lire un dossier de documents</span><button type="button">Copier</button></header><pre>ultracode : dans le dossier [chemin], lis tous les [factures, devis, CV, comptes rendus]. Un agent par lot de 10 fichiers.
+
+Pour chaque fichier, relève : [info 1], [info 2], [info 3]. Si une info manque, laisse la case vide, n'invente rien.
+
+Enregistre tout dans resultats.csv, avec le nom du fichier dans la première colonne. Puis un autre agent reprend 10 fichiers au hasard et compare avec le tableau. Ne modifie pas les fichiers d'origine.</pre></div>
+<div class="suite"><button type="button" data-t="exemple">Suite : Exemple complet</button></div></section>
+<section class="tab" id="exemple" role="tabpanel" aria-labelledby="t-exemple">
+<h2>Exemple complet</h2>
+<p>Prenons une coach sportive qui veut lancer une offre en ligne. Voici comment elle s'y prend, du test au workflow réutilisable.</p>
+<div class="etape"><b>1</b><h3>Elle teste sur deux concurrents</h3></div>
+<div class="copie"><header><span>Ce qu'elle colle</span><button type="button">Copier</button></header><pre>ultracode : compare ces 2 concurrents : [site 1], [site 2]. Mon activité : coaching sportif en ligne pour femmes après 40 ans, 89 € par mois.
+
+Un agent par concurrent : offre, prix affichés, cible, reproches dans les avis. Un autre agent revérifie chaque prix sur la page d'origine et écrit « non vérifié » s'il ne le retrouve pas.
+
+Rends-moi un tableau avec les liens, puis 3 opportunités.</pre></div>
+<div class="etape"><b>2</b><h3>Elle contrôle avant d'agrandir</h3></div>
+<p>Elle ouvre trois liens du tableau et vérifie que le prix est bien celui affiché. Elle regarde aussi <code>/usage</code>, pour voir ce que le test a consommé.</p>
+<div class="etape"><b>3</b><h3>Elle précise ce qui manque</h3></div>
+<p>Le tableau ne dit pas si l'essai est gratuit. Elle l'ajoute dans la demande, puis relance avec ses 8 concurrents.</p>
+<div class="etape"><b>4</b><h3>Elle enregistre le workflow</h3></div>
+<p><code>/workflows</code>, puis <code>s</code>. Tous les trois mois, elle relance la même étude avec la liste à jour, au lieu de repartir de zéro.</p>
+<div class="note attention"><b>Attention</b><p>Une équipe d'agents peut se tromper avec beaucoup d'assurance. Contrôle toujours quelques éléments toi-même avant de prendre une décision ou de publier.</p></div>
+<div class="suite"><button type="button" data-t="blocages">Suite : Si ça bloque</button></div></section>
+<section class="tab" id="blocages" role="tabpanel" aria-labelledby="t-blocages">
+<h2>Si ça bloque</h2>
+<details><summary>« claude » n'est pas reconnu après l'installation</summary><div><p>Ferme le terminal et ouvres-en un nouveau. Si l'erreur reste, suis la page officielle <a href="https://code.claude.com/docs/fr/troubleshoot-install">Dépannage de l'installation</a>, qui classe les solutions par message d'erreur.</p></div></details>
+<details><summary>Windows affiche « irm is not recognized »</summary><div><p>Tu es dans l'invite de commandes (CMD). Ouvre <strong>PowerShell</strong> et recolle la ligne.</p></div></details>
+<details><summary>J'écris « ultracode » et rien de spécial ne se passe</summary><div><p>Vérifie que <strong>Dynamic workflows</strong> est activé dans <code>/config</code>. Le mot ne marche aussi que dans un message que tu tapes toi-même : il est ignoré dans une tâche programmée ou avec <code>claude -p</code>.</p></div></details>
+<details><summary>« /effort ultracode off » affiche Invalid argument</summary><div><p>Ta version est antérieure à la 2.1.284. Quitte Claude Code, lance <code>claude update</code>, puis recommence.</p></div></details>
+<details><summary>Il me demande une autorisation toutes les deux minutes</summary><div><p>Les agents suivent tes règles de permission. Avant une longue tâche, autorise les outils dont ils ont besoin. Les différents modes sont expliqués dans <a href="https://code.claude.com/docs/fr/permission-modes">la page sur les permissions</a>.</p></div></details>
+<details><summary>J'ai atteint ma limite en plein milieu</summary><div><p>Dans le terminal, avec un abonnement et une version récente, l'équipe se met en pause et reprend après la remise à zéro, si celle-ci arrive dans les 24 heures. Laisse la session ouverte. Sinon, demande à Claude de relancer le workflow : les agents qui avaient fini rendent en général leur résultat déjà enregistré.</p></div></details>
+<details><summary>J'ai fermé Claude Code pendant que ça tournait</summary><div><p>Tape <code>claude --resume</code>, reprends ta session et demande à Claude de relancer le workflow. Dans une session toute neuve, il repartirait de zéro.</p></div></details>
+<details><summary>Je veux écrire le mot sans lancer d'équipe</summary><div><p>Mets-le entre accents graves, comme ceci : <code>`ultracode`</code>.</p></div></details>
+<div class="suite"><button type="button" data-t="ressources">Suite : Ressources</button></div></section>
+<section class="tab" id="ressources" role="tabpanel" aria-labelledby="t-ressources">
+<h2>Ressources</h2>
+<h3>Pour aller plus loin sur ultracode</h3>
+<ul class="liens">
+<li><a href="https://code.claude.com/docs/fr/workflows">La doc officielle des workflows</a><span>La référence : toutes les touches, les limites et les réglages.</span></li>
+<li><a href="https://code.claude.com/docs/fr/sub-agents">Créer tes propres agents</a><span>Quand tu veux un relecteur ou un testeur qui travaille toujours de la même façon.</span></li>
+<li><a href="https://code.claude.com/docs/fr/costs">Maîtriser sa consommation</a><span>À lire avant de passer toute une session en ultracode.</span></li>
+<li><a href="https://www.anthropic.com/engineering/multi-agent-research-system">Comment Anthropic a construit son équipe d'agents</a><span>En anglais. Pour comprendre comment bien découper une tâche.</span></li>
+</ul>
+<h3>Si tu débutes</h3>
+<ul class="liens">
+<li><a href="https://code.claude.com/docs/fr/terminal-guide">Le guide du terminal</a><span>Comment l'ouvrir et y coller une commande, sur Mac et Windows.</span></li>
+<li><a href="https://code.claude.com/docs/fr/common-workflows">Les usages courants de Claude Code</a><span>De bons exemples à essayer avant de sortir une équipe entière.</span></li>
+<li><a href="/ressources/guide-claude">Mon guide complet de Claude</a><span>Les offres, les modèles et les prompts de base.</span></li>
+</ul>
+</section>
+
+</main>
+<footer><div class="w">
+<p><strong>Tu bloques ?</strong> Réponds au mail qui t'a amené ici, je lis tout. Ou pose ta question sur <a href="https://discord.com/invite/Mvq8UNaRQf?src=guide-ultracode">le Discord</a> : j'y réponds en direct chaque samedi à 18 h.</p>
+<p><strong>Tu veux que ce soit installé chez toi ?</strong> <a href="https://cal.com/igor-sautier/audit-des-taches-automatisables">Réserve 30 minutes avec moi</a>.</p>
+<p class="petit">Guide vérifié le 18 décembre 2026. © Igor Sautier, Nevios · <a href="/mentions-legales">Mentions légales</a></p>
+</div></footer>
+<script>
+(function(){
+document.documentElement.classList.add('js');
+var b=[].slice.call(document.querySelectorAll('[role=tab]')),s=[].slice.call(document.querySelectorAll('section.tab'));
+function go(id,scroll){
+  var el=id&&document.getElementById(id),sec=el&&el.closest('section.tab');
+  if(!sec){sec=s[0];el=null}
+  s.forEach(function(x){x.hidden=x!==sec});
+  b.forEach(function(x){var on=x.dataset.t===sec.id;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;
+    if(on){var p=x.parentNode;p.scrollLeft=x.offsetLeft-p.offsetLeft-20}});
+  if(scroll){(el||sec).scrollIntoView()}
+}
+function open(id){history.pushState(null,'','#'+id);go(id,true)}
+b.forEach(function(x,i){x.onclick=function(){open(x.dataset.t)};
+  x.onkeydown=function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){var n=b[(i+d+b.length)%b.length];n.focus();open(n.dataset.t)}}});
+[].forEach.call(document.querySelectorAll('.suite button'),function(x){x.onclick=function(){open(x.dataset.t)}});
+window.addEventListener('popstate',function(){go(location.hash.slice(1),true)});
+window.addEventListener('hashchange',function(){go(location.hash.slice(1),true)});
+go(location.hash.slice(1),!!location.hash);
+[].forEach.call(document.querySelectorAll('.copie button'),function(x){x.onclick=function(){
+  var pre=x.closest('.copie').querySelector('pre'),t=pre.textContent;
+  function ok(){x.textContent='Copié';setTimeout(function(){x.textContent='Copier'},1600)}
+  function sel(){var r=document.createRange();r.selectNodeContents(pre);var g=getSelection();g.removeAllRanges();g.addRange(r);try{document.execCommand('copy')?ok():0}catch(e){}}
+  navigator.clipboard?navigator.clipboard.writeText(t).then(ok,sel):sel();
+}});
+})();
+</script>
+</body>
+</html>
