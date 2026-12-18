@@ -113,11 +113,14 @@
         .guides-header a{font-size:14px;color:var(--accent);font-weight:500}
         .guides-header a:hover{text-decoration:underline}
         .guides-line{border:none;border-top:1px solid var(--line);margin-bottom:0}
-        .guides-grid{display:grid;grid-template-columns:1fr 1fr}
+        .guides-grid{display:grid;grid-template-columns:repeat(3,1fr)}
         .guide-item{padding:24px 24px 24px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-start;gap:16px;transition:background .15s}
         .guide-item:hover{background:rgba(0,0,0,0.02)}
         .guide-item:hover .guide-title{color:var(--accent)}
-        .guide-item:nth-child(even){padding-left:24px;border-left:1px solid var(--line)}
+        .guide-item:not(:first-child){padding-left:24px;border-left:1px solid var(--line)}
+        .guides-more{margin-top:28px;text-align:center}
+        .guides-more a{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border:1px solid var(--accent);border-radius:9999px;font-size:15px;font-weight:600;color:var(--accent);transition:background .15s,color .15s}
+        .guides-more a:hover{background:var(--accent);color:#fff}
         .guide-title{font-size:16px;font-weight:600;margin-bottom:4px}
         .guide-desc{font-size:14px;color:var(--t2);line-height:1.5}
         .guide-arrow{flex-shrink:0;font-size:18px;color:var(--t3);margin-top:2px}
@@ -291,7 +294,7 @@
             .hero-small{text-align:center}
             .hero-photo-wrap{display:none}
             .guides-grid{grid-template-columns:1fr}
-            .guide-item:nth-child(even){padding-left:0;border-left:none}
+            .guide-item:not(:first-child){padding-left:0;border-left:none}
             .guide-item{padding:20px 0}
             .prompt-tabs{grid-template-columns:repeat(3,1fr);gap:6px}
             .prompt-tab{padding:10px 6px}
@@ -427,7 +430,6 @@
     <div class="w">
         <div class="guides-header">
             <h2>Commence par un guide gratuit.</h2>
-            <a href="ressources/index.html">Voir toutes les ressources &rarr;</a>
         </div>
         <hr class="guides-line">
         <div class="guides-grid">
@@ -452,42 +454,8 @@
                 </div>
                 <span class="guide-arrow">&nearr;</span>
             </a>
-            <a href="ressources/codes-secrets-chatgpt.html" class="guide-item">
-                <div>
-                    <div class="guide-title">Les codes secrets de ChatGPT</div>
-                    <div class="guide-desc">15 techniques avanc&eacute;es &agrave; tester dans ton prochain chat.</div>
-                </div>
-                <span class="guide-arrow">&nearr;</span>
-            </a>
-            <a href="ressources/automatiser-n8n.html" class="guide-item">
-                <div>
-                    <div class="guide-title">Automatise tes t&acirc;ches avec n8n</div>
-                    <div class="guide-desc">Connecte tes outils et gagne des heures chaque semaine.</div>
-                </div>
-                <span class="guide-arrow">&nearr;</span>
-            </a>
-            <a href="ressources/recherche-emploi-ia.html" class="guide-item">
-                <div>
-                    <div class="guide-title">Guide de recherche d'emploi IA</div>
-                    <div class="guide-desc">Am&eacute;liore ton CV et pr&eacute;pare tes entretiens avec l'IA.</div>
-                </div>
-                <span class="guide-arrow">&nearr;</span>
-            </a>
-            <a href="ressources/premier-workflow-ia.html" class="guide-item">
-                <div>
-                    <div class="guide-title">Cr&eacute;e ton premier workflow IA</div>
-                    <div class="guide-desc">Le setup, les outils et les prompts pour d&eacute;marrer.</div>
-                </div>
-                <span class="guide-arrow">&nearr;</span>
-            </a>
-            <a href="ressources/claude-vs-chatgpt.html" class="guide-item">
-                <div>
-                    <div class="guide-title">Claude ou ChatGPT : lequel choisir ?</div>
-                    <div class="guide-desc">Le comparatif honn&ecirc;te, usage par usage.</div>
-                </div>
-                <span class="guide-arrow">&nearr;</span>
-            </a>
         </div>
+        <div class="guides-more"><a href="ressources/index.html">Voir toutes les ressources &rarr;</a></div>
     </div>
 </section>
 
