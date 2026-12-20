@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Transforme Claude en machine à pub Google Ads | Igor Sautier</title>
+<meta name="description" content="Tu donnes ton site, Claude lit les annonces de tes concurrents, choisit tes mots-clés et écrit des annonces prêtes à importer.">
+<meta property="og:title" content="Transforme Claude en machine à pub Google Ads">
+<meta property="og:description" content="Tu donnes ton site, Claude lit les annonces de tes concurrents, choisit tes mots-clés et écrit des annonces prêtes à importer.">
+<meta property="og:image" content="https://nevios.fr/og-image.jpg">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="bc9d294b-7ed0-4bb4-a810-b07bada25d07"></script>
+<style>
+@font-face{font-family:'Outfit';font-weight:400 800;font-display:swap;src:url(/fonts/outfit-latin.woff2) format('woff2')}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{color-scheme:light dark;--accent:#BB111C;--on:#fff;--t1:#1a1a1a;--t2:#4d4a48;--t3:#6b6764;--bg:#f5f2ef;--tint:#ebe6e1;--card:#fff;--line:#ded9d3}
+@media (prefers-color-scheme:dark){:root{--accent:#ff6b70;--on:#1b1918;--t1:#f4f0ee;--t2:#cfc8c4;--t3:#a39b96;--bg:#1b1918;--tint:#2f2b29;--card:#252220;--line:#3d3835}}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',system-ui,sans-serif;font-size:17px;line-height:1.65;background:var(--bg);color:var(--t2);-webkit-font-smoothing:antialiased}
+.w{max-width:760px;margin:0 auto;padding:0 20px}
+a{color:var(--accent);text-underline-offset:3px}
+strong{color:var(--t1);font-weight:600}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.top{border-bottom:1px solid var(--line)}
+.top .w{display:flex;align-items:center;justify-content:space-between;height:56px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--t1);font-weight:700;font-size:16px;text-decoration:none}
+.brand img{width:34px;height:34px;border-radius:50%}
+.top .rdv{font-size:14px;font-weight:600}
+header.h{padding:36px 0 24px}
+h1{font-size:clamp(30px,6vw,42px);font-weight:800;line-height:1.12;color:var(--t1);text-wrap:balance}
+.promesse{font-size:19px;line-height:1.5;margin-top:14px}
+.infos{margin-top:16px;font-size:15px;color:var(--t3)}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .w{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none}
+.tabs .w::-webkit-scrollbar{display:none}
+.tabs button{flex:none;font:600 15px 'Outfit',system-ui,sans-serif;color:var(--t3);background:none;border:0;border-bottom:3px solid transparent;padding:15px 0 12px;cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--t1);border-color:var(--accent)}
+section.tab{padding:30px 0 10px;scroll-margin-top:52px}
+.js section.tab[hidden]{display:none}
+h2{font-size:26px;font-weight:700;line-height:1.25;color:var(--t1);margin:0 0 14px;text-wrap:balance}
+h3{font-size:20px;font-weight:700;line-height:1.3;color:var(--t1);margin:34px 0 10px}
+p,ul,ol{margin-bottom:16px}
+ul,ol{padding-left:22px}
+li{margin-bottom:7px}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;background:var(--tint);color:var(--t1);border-radius:4px;padding:2px 5px;overflow-wrap:anywhere}
+.etape{display:flex;gap:14px;align-items:baseline;margin:40px 0 12px}
+.etape b{flex:none;color:var(--accent);font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+.etape h3{margin:0;font-size:22px}
+.copie{margin:16px 0 22px;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.copie header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 16px;border-bottom:1px solid var(--line)}
+.copie header span{font-size:15px;font-weight:600;color:var(--t1);line-height:1.35}
+.copie button{flex:none;min-height:40px;min-width:78px;font:600 14px 'Outfit',system-ui,sans-serif;color:var(--on);background:var(--accent);border:0;border-radius:7px;padding:0 14px;cursor:pointer}
+.copie pre{white-space:pre-wrap;overflow-wrap:anywhere;font:400 16px/1.6 'Outfit',system-ui,sans-serif;color:var(--t1);padding:14px 16px 16px}
+.copie.cmd pre{font:400 14.5px/1.6 ui-monospace,Menlo,Consolas,monospace}
+.note{margin:18px 0 22px;padding:14px 16px;background:var(--tint);border-radius:10px}
+.note>:last-child{margin-bottom:0}
+.note>b{display:block;color:var(--t1);font-weight:700;margin-bottom:3px}
+.note.attention>b{color:var(--accent)}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:15px 0;font-weight:600;color:var(--t1);line-height:1.4}
+details>div{padding:0 0 8px}
+.tw{overflow-x:auto;margin:0 0 20px}
+table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.45}
+th,td{text-align:left;vertical-align:top;padding:11px 14px 11px 0;border-bottom:1px solid var(--line)}
+th{color:var(--t1);font-weight:700}
+.liens{list-style:none;padding:0}
+.liens li{padding:13px 0;border-bottom:1px solid var(--line);margin:0}
+.liens a{font-weight:600}
+.liens span{display:block;font-size:16px}
+.suite{display:flex;justify-content:flex-end;padding:14px 0 34px}
+.suite button{font:600 16px 'Outfit',system-ui,sans-serif;min-height:46px;color:var(--accent);background:none;border:1.5px solid var(--accent);border-radius:9px;padding:0 18px;cursor:pointer}
+footer{border-top:1px solid var(--line);padding:26px 0 46px;font-size:16px}
+footer p{margin-bottom:10px}
+.petit{font-size:14px;color:var(--t3)}
+@media print{.tabs,.suite,.copie button,.top .rdv{display:none}.js section.tab[hidden]{display:block!important}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="top"><div class="w"><a class="brand" href="/"><img src="/igor-avatar-sm.jpg" alt="" width="34" height="34">Igor Sautier</a><a class="rdv" href="https://cal.com/igor-sautier/audit-des-taches-automatisables">Prendre rendez-vous</a></div></div>
+<header class="h"><div class="w"><h1>Transforme Claude en machine à pub Google Ads</h1><p class="promesse">Tu donnes ton site, Claude lit les annonces de tes concurrents, choisit tes mots-clés et écrit des annonces prêtes à importer.</p><p class="infos">30 minutes pour tes premières annonces. Le skill est gratuit et marche dans l'application Claude et dans Claude Code. Les clics, eux, se paient à Google.</p></div></header>
+<nav class="tabs" aria-label="Parties du guide"><div class="w" role="tablist"><button type="button" role="tab" id="t-demarrer" data-t="demarrer" aria-controls="demarrer">Démarrer</button><button type="button" role="tab" id="t-lire" data-t="lire" aria-controls="lire">Lire les pubs</button><button type="button" role="tab" id="t-budget" data-t="budget" aria-controls="budget">Budget</button><button type="button" role="tab" id="t-prompts" data-t="prompts" aria-controls="prompts">Prompts</button><button type="button" role="tab" id="t-exemple" data-t="exemple" aria-controls="exemple">Exemple complet</button><button type="button" role="tab" id="t-blocages" data-t="blocages" aria-controls="blocages">Si ça bloque</button><button type="button" role="tab" id="t-ressources" data-t="ressources" aria-controls="ressources">Ressources</button></div></nav>
+<main class="w">
+<section class="tab" id="demarrer" role="tabpanel" aria-labelledby="t-demarrer">
+<h2>Démarrer</h2>
+<p>Google publie les annonces de ses clients dans le <a href="https://adstransparency.google.com/?region=FR">Centre de transparence publicitaire</a>. C'est gratuit, sans compte, et presque personne ne va voir. Le skill <strong>google-ads</strong> s'en sert pour écrire les tiennes.</p>
+<div class="note attention"><b>Attention</b><p>Ce site montre les annonces, mais <strong>pas</strong> les mots-clés achetés, ni le budget, ni les clics. Aucun outil ne peut les lire là. Claude les déduit, puis tu les vérifies avec l'outil de Google : c'est l'étape 4.</p></div>
+
+<div class="etape"><b>1</b><h3>Installe le skill google-ads</h3></div>
+<p>Un <strong>skill</strong> est un fichier d'instructions que Claude suit quand tu l'appelles.</p>
+<h3>Dans l'application Claude ou sur claude.ai</h3>
+<ul><li><a href="/guides/fichiers/google/skill-google-ads.zip">Télécharge skill-google-ads.zip</a> et ne le décompresse pas.</li>
+<li>Ouvre <a href="https://claude.ai/plugins">claude.ai/plugins</a> (ou Plugins dans le menu), clique sur <strong>Add</strong>, puis <strong>Upload plugin</strong>, et choisis le ZIP.</li>
+<li>Ton menu affiche encore « Customize » ? Passe par Customize, Skills, le bouton +, puis <strong>Upload a skill</strong>.</li></ul>
+<h3>Dans Claude Code</h3>
+<div class="copie cmd"><header><span>Windows (PowerShell)</span><button type="button">Copier</button></header><pre>$z = "$env:TEMP\skill-google-ads.zip"
+Invoke-WebRequest https://nevios.fr/guides/fichiers/google/skill-google-ads.zip -OutFile $z
+Expand-Archive $z "$env:USERPROFILE\.claude\skills" -Force</pre></div>
+<div class="copie cmd"><header><span>Mac et Linux</span><button type="button">Copier</button></header><pre>mkdir -p ~/.claude/skills
+curl -fsSL https://nevios.fr/guides/fichiers/google/skill-google-ads.zip -o /tmp/skill-google-ads.zip
+unzip -o /tmp/skill-google-ads.zip -d ~/.claude/skills</pre></div>
+
+<div class="note"><b>Ce que tu dois voir</b><p>Dans l'application, <strong>google-ads</strong> est dans ta liste de skills, activé. Dans Claude Code, il apparaît quand tu tapes <code>/skills</code>.</p></div>
+
+<div class="etape"><b>2</b><h3>Donne-lui ton site</h3></div>
+<p>Active la recherche web dans la conversation, puis :</p>
+<div class="copie cmd"><header><span>Dans Claude Code</span><button type="button">Copier</button></header><pre>/google-ads https://ton-site.fr</pre></div>
+<div class="copie"><header><span>Dans l'application Claude</span><button type="button">Copier</button></header><pre>Utilise le skill google-ads sur https://ton-site.fr</pre></div>
+<div class="note"><b>Ce que tu dois voir</b><p>Claude résume ton offre en 5 lignes et demande le service à vendre, ta zone, ce que vaut un client et 2 ou 3 concurrents. Puis il te propose sa liste de concurrents à valider.</p></div>
+
+<div class="etape"><b>3</b><h3>Montre-lui les annonces</h3></div>
+<p>Le site de Google se charge avec du code : Claude ne peut pas le lire comme une page normale. Deux façons de faire :</p>
+<ul><li><strong>Avec <a href="https://claude.com/chrome">Claude in Chrome</a></strong> : il ouvre les liens et lit les annonces lui-même.</li>
+<li><strong>Sans rien installer</strong> : il te donne un lien par concurrent. Tu ouvres, tu fais une capture, tu la déposes dans la conversation.</li></ul>
+<p>Le lien a toujours cette forme. Remplace seulement le domaine :</p>
+<div class="copie cmd"><header><span>Les annonces d'un concurrent, en France</span><button type="button">Copier</button></header><pre>https://adstransparency.google.com/?region=FR&amp;domain=concurrent.fr</pre></div>
+<div class="note"><b>Ce que tu dois voir</b><p>Des annonces s'affichent. Dans le menu « Tous les formats », choisis Texte. Clique sur une annonce : tu vois « Première diffusion », « Dernière diffusion » et « Nombre de diffusions ». Garde ces trois lignes dans ta capture, elles servent à repérer les annonces qui durent.</p></div>
+
+<div class="etape"><b>4</b><h3>Vérifie les mots-clés</h3></div>
+<p>Claude te donne une liste marquée « déduit ». Dans Google Ads, ouvre <strong>Outils</strong>, puis <strong>Outil de planification des mots-clés</strong>, colle la liste et télécharge le résultat. Donne le fichier à Claude : il garde ceux qui ont une vraie demande, à un prix que tu peux payer.</p>
+
+<div class="etape"><b>5</b><h3>Récupère tes annonces</h3></div>
+<div class="note"><b>Ce que tu dois voir</b><p>Pour chaque groupe : jusqu'à 15 titres de 30 caractères, 4 descriptions de 90, et un contrôle automatique qui signale ce qui dépasse. Tu obtiens un fichier <code>annonces.csv</code> à recopier dans Google Ads.</p></div>
+<p>Crée la campagne <strong>en pause</strong>, relis, puis active-la avec un petit budget par jour. Pas avant d'avoir lu l'onglet <a href="#budget">Budget</a>.</p>
+<div class="suite"><button type="button" data-t="lire">Suite : Lire les pubs</button></div></section>
+<section class="tab" id="lire" role="tabpanel" aria-labelledby="t-lire">
+<h2>Lire les pubs</h2>
+<h3>Ce que Google montre, et ce qu'il cache</h3>
+<div class="tw"><table><tr><th>Tu peux voir</th><th>Tu ne peux pas voir</th></tr>
+<tr><td>Le texte, l'image ou la vidéo de l'annonce</td><td>Les mots-clés achetés</td></tr>
+<tr><td>Le nom de l'annonceur et son pays</td><td>Le budget et le prix au clic</td></tr>
+<tr><td>La première et la dernière date de diffusion</td><td>Les clics et les ventes</td></tr>
+<tr><td>Une fourchette d'affichages, publiée avec environ 3 mois de retard</td><td>L'adresse exacte de la page d'arrivée</td></tr></table></div>
+<p>Pour la page d'arrivée, regarde l'adresse affichée au-dessus du titre, par exemple <code>site.fr/formation/paris</code>. Elle est souvent proche de la vraie page, mais l'annonceur peut y écrire ce qu'il veut. Vérifie sur son site.</p>
+
+<h3>Reconnaître une annonce qui marche</h3>
+<p>Tu n'auras jamais de preuve, seulement des indices. Cumule-les :</p>
+<ul><li>Elle tourne depuis <strong>plusieurs mois</strong>. Peu de gens paient longtemps pour une annonce inutile.</li>
+<li>Elle existe en <strong>plusieurs versions</strong> autour de la même promesse.</li>
+<li><strong>Plusieurs concurrents</strong> disent la même chose. C'est un besoin réel, mais aussi une raison de te différencier.</li></ul>
+<p>L'inverse est vrai : une grosse marque peut laisser tourner une mauvaise annonce pendant un an.</p>
+
+<h3>S'inspirer sans copier</h3>
+<div class="tw"><table><tr><th>Tu reprends</th><th>Tu ne reprends pas</th></tr>
+<tr><td>L'angle : « prix annoncé d'avance »</td><td>La phrase mot pour mot</td></tr>
+<tr><td>Le type de preuve : un délai, un nombre de chantiers</td><td>Leur chiffre, leur note, leur label</td></tr>
+<tr><td>L'appel à l'action : « voir les prix »</td><td>Leur nom de marque dans ton annonce</td></tr></table></div>
+<div class="suite"><button type="button" data-t="budget">Suite : Budget</button></div></section>
+<section class="tab" id="budget" role="tabpanel" aria-labelledby="t-budget">
+<h2>Budget</h2>
+<h3>Est-ce que Google Ads est fait pour toi ?</h3>
+<div class="tw"><table><tr><th>Ta situation</th><th>Mon avis</th></tr>
+<tr><td>Les gens cherchent déjà ton service (plombier, avocat, formation)</td><td>Oui, commence par le Réseau de Recherche</td></tr>
+<tr><td>Ton produit est nouveau, personne ne le cherche</td><td>Pas tout de suite : du contenu ou Meta d'abord</td></tr>
+<tr><td>Un client te rapporte 30 €</td><td>Difficile : quelques clics mangent la marge</td></tr>
+<tr><td>Ta page n'a ni prix, ni preuve, ni bouton clair</td><td>Corrige la page avant de payer des clics</td></tr>
+<tr><td>Tu as déjà une campagne</td><td>Regarde d'abord les termes de recherche inutiles</td></tr></table></div>
+
+<h3>Le calcul à faire avant de payer</h3>
+<p>Prends le prix au clic donné par Google, pas une moyenne trouvée sur Internet. Voici la logique, avec des chiffres d'exemple :</p>
+<div class="tw"><table><tr><th>Étape</th><th>Exemple</th></tr>
+<tr><td>Budget du mois ÷ prix du clic</td><td>300 € ÷ 3 € = 100 clics</td></tr>
+<tr><td>× part des visiteurs qui te contactent</td><td>100 × 5 % = 5 contacts</td></tr>
+<tr><td>× part des contacts qui achètent</td><td>5 × 20 % = 1 client</td></tr>
+<tr><td>Budget ÷ clients</td><td>1 client coûte 300 €</td></tr></table></div>
+<p>Si un client te rapporte moins que ça, change l'offre, la page ou les mots-clés. Augmenter le budget ne corrigera rien.</p>
+
+<h3>Connecter ton compte Google Ads</h3>
+<div class="tw"><table><tr><th>Méthode</th><th>Ce qu'elle permet</th><th>Pour qui</th></tr>
+<tr><td>Exporter des fichiers CSV</td><td>Tout analyser, sans rien modifier</td><td>Tout le monde, pour commencer</td></tr>
+<tr><td><a href="https://developers.google.com/google-ads/api/docs/developer-toolkit/mcp-server">Connecteur officiel de Google</a></td><td>Lire le compte, ajouter des mots-clés à exclure. Pas de changement d'annonces, de budget ni d'enchères</td><td>À l'aise avec Google Cloud et Python</td></tr>
+<tr><td><a href="https://github.com/FranciscoContreras/google-ads-skill">google-ads-skill</a>, gratuit, non officiel</td><td>Modifier aussi les campagnes, après une simulation et ton accord</td><td>Pareil, et après avoir lu son code</td></tr></table></div>
+<p>Pour les deux derniers, il faut un projet Google Cloud et un accès accordé par Google. Les exports suffisent largement au début : 5 minutes contre une demi-journée.</p>
+<div class="note attention"><b>Attention</b><p>Donne à une IA le droit de lire avant le droit de modifier. Et garde une limite de dépense dans Google Ads, quoi que dise l'outil.</p></div>
+<div class="suite"><button type="button" data-t="prompts">Suite : Prompts</button></div></section>
+<section class="tab" id="prompts" role="tabpanel" aria-labelledby="t-prompts">
+<h2>Prompts</h2>
+<p>À utiliser avec le skill, dans la même conversation. Remplace ce qui est entre crochets.</p>
+<h3>1. Lire les concurrents</h3>
+<p>Quand tu as déjà les captures.</p>
+<div class="copie"><header><span>Ce que disent leurs annonces</span><button type="button">Copier</button></header><pre>Utilise le skill google-ads. Voici les annonces de [concurrent 1], [concurrent 2] et [concurrent 3] : [captures].
+
+Fais un tableau : titre, promesse, preuve, appel à l'action, première date de diffusion. Note « illisible » si tu doutes.
+Ensuite : les 3 promesses que tout le monde fait, et 2 que personne ne fait alors que je peux les prouver. Pour chacune des deux, dis-moi quelle preuve je dois fournir. Ne conclus rien sur leurs mots-clés ni leur budget.</pre></div>
+<p>L'annonce promet, la page perd le client. C'est souvent là que tu peux gagner.</p>
+<div class="copie"><header><span>Comparer les pages</span><button type="button">Copier</button></header><pre>Voici la page de [concurrent] : [adresse]. Voici la mienne : [adresse].
+
+Un visiteur vient de cliquer sur une annonce qui promet « [promesse] ». Pour les deux pages : retrouve-t-il cette promesse sans défiler ? Voit-il le prix, une preuve, le bouton ? Cite les phrases exactes. Termine par les 3 changements à faire sur ma page avant d'acheter un seul clic.</pre></div>
+<h3>2. Les mots-clés</h3>
+<p>Après avoir téléchargé le fichier de l'Outil de planification.</p>
+<div class="copie"><header><span>Trier les mots-clés</span><button type="button">Copier</button></header><pre>Voici l'export de l'Outil de planification : [fichier]. Je vends [offre] à [zone], un client me rapporte [montant] de marge.
+
+Garde les recherches de quelqu'un prêt à acheter. Fais 2 à 4 groupes, une intention par groupe, avec la page d'arrivée. Calcule combien je peux payer un clic au maximum si [x] % des visiteurs me contactent et [y] % achètent : montre la formule. Écarte ce qui dépasse ce prix et dis-le-moi si presque tout dépasse.</pre></div>
+<p>Ce qui fait gagner de l'argent le plus vite sur une campagne existante.</p>
+<div class="copie"><header><span>Où part mon argent</span><button type="button">Copier</button></header><pre>Voici mon rapport « Termes de recherche » des 60 derniers jours : [fichier].
+
+Classe les termes : utile, à exclure, à surveiller. Pour « à exclure », donne la dépense et la raison. Vérifie qu'aucune exclusion ne bloque un mot-clé qui m'amène des contacts. Additionne la dépense concernée. Je veux une liste à copier, avec le type de correspondance, et je l'ajoute moi-même.</pre></div>
+<h3>3. Les annonces</h3>
+<p>Pour une première campagne.</p>
+<div class="copie"><header><span>Écrire une annonce complète</span><button type="button">Copier</button></header><pre>Écris une annonce responsive pour le groupe « [groupe] ». Page : [adresse].
+
+Mes preuves réelles : [délai, années, nombre de clients, garantie, prix]. Mes limites : [ce que je ne fais pas].
+15 titres de 30 caractères maximum, 4 descriptions de 90. Chaque titre doit fonctionner seul et à côté de n'importe quel autre. Aucun superlatif, aucune marque concurrente. Contrôle les longueurs avec le script du skill et montre-moi le résultat du contrôle.</pre></div>
+<p>Quand tes annonces tournent déjà.</p>
+<div class="copie"><header><span>Réécrire ce qui ne marche pas</span><button type="button">Copier</button></header><pre>Voici mes annonces et leurs chiffres sur 90 jours : [fichier]. Voici ce que font mes concurrents : [tableau de tout à l'heure].
+
+Dis d'abord si j'ai assez de clics et de contacts pour juger. Si non, arrête-toi là et dis combien il en manque. Si oui : garde ce qui fonctionne, remplace seulement les titres faibles, et explique en une ligne l'idée testée par chaque nouveau titre.</pre></div>
+<h3>4. Chaque mois</h3>
+<p>Le rendez-vous qui t'évite de payer pour rien.</p>
+<div class="copie"><header><span>Le point du mois</span><button type="button">Copier</button></header><pre>Voici mes exports de ce mois et du mois dernier : campagnes, termes de recherche, annonces. Objectif : [x] contacts à moins de [y] €.
+
+1. Le suivi des contacts semble-t-il fiable ? Si un chiffre est étrange, commence par là.
+2. Qu'est-ce qui a coûté sans rien rapporter ?
+3. Une seule proposition sur le budget, avec le calcul, le risque et la date où on vérifie.
+Ne me propose pas d'augmenter le budget si l'objectif n'est pas tenu.</pre></div>
+<div class="suite"><button type="button" data-t="exemple">Suite : Exemple complet</button></div></section>
+<section class="tab" id="exemple" role="tabpanel" aria-labelledby="t-exemple">
+<h2>Exemple complet</h2>
+<p>Une société qui nettoie des bureaux à Lyon veut ses premiers contacts. C'est un exemple pour te montrer le déroulé, pas un cas client.</p>
+<div class="etape"><b>1</b><h3>Elle lance le skill</h3></div>
+<div class="copie cmd"><header><span>Ce qu'elle tape</span><button type="button">Copier</button></header><pre>/google-ads https://nettoyage-exemple.fr</pre></div>
+<p>Elle précise : bureaux de 50 à 500 m², Lyon et Villeurbanne, contrat à l'année, pas de particuliers.</p>
+<div class="etape"><b>2</b><h3>Elle regarde 4 concurrents</h3></div>
+<p>Elle ouvre les 4 liens et envoie ses captures. Tous promettent un « devis gratuit ». Aucun ne dit quand l'équipe passe, ni qui appeler en cas de problème. Elle, elle a un responsable par client : voilà son angle.</p>
+<div class="etape"><b>3</b><h3>Elle vérifie les mots-clés</h3></div>
+<p>Claude déduit « nettoyage bureaux lyon » et « entreprise nettoyage bureaux ». Elle passe par l'Outil de planification, puis exclut « emploi », « salaire », « auto-entrepreneur » et « particulier ».</p>
+<div class="etape"><b>4</b><h3>Elle obtient ses annonces</h3></div>
+<div class="tw"><table><tr><th>Titre</th><th>Longueur</th></tr>
+<tr><td>Nettoyage de bureaux à Lyon</td><td>27 / 30</td></tr>
+<tr><td>Un responsable par client</td><td>25 / 30</td></tr>
+<tr><td>Passage avant 8 h ou après 19 h</td><td>31 / 30 : refusé</td></tr>
+<tr><td>Passage avant 8 h</td><td>17 / 30</td></tr></table></div>
+<p>Le script refuse un titre trop long d'un seul caractère. À l'œil, elle ne l'aurait pas vu.</p>
+<div class="etape"><b>5</b><h3>Elle décide avec les chiffres</h3></div>
+<div class="copie"><header><span>Sa question avant de payer</span><button type="button">Copier</button></header><pre>Le planificateur annonce [prix] par clic. J'ai [budget] par mois. Un contrat me rapporte [marge] par an. Refais le calcul avec trois hypothèses : 2 %, 5 % et 8 % des visiteurs me contactent. Dis-moi à partir de laquelle je perds de l'argent.</pre></div>
+<p>Elle crée la campagne en pause, fait un faux appel depuis sa page pour vérifier que le contact est compté, puis l'active.</p>
+<div class="suite"><button type="button" data-t="blocages">Suite : Si ça bloque</button></div></section>
+<section class="tab" id="blocages" role="tabpanel" aria-labelledby="t-blocages">
+<h2>Si ça bloque</h2>
+<details><summary>Claude dit qu'il ne peut pas lire le Centre de transparence</summary><div><p>C'est normal sans navigateur. Envoie des captures, ou utilise Claude in Chrome. S'il te sort quand même des annonces sans avoir rien ouvert, arrête-le et demande le lien de chacune.</p></div></details>
+<details><summary>Mon concurrent n'a aucune annonce</summary><div><p>Cherche par domaine plutôt que par nom : la société peut porter un autre nom. Vérifie que la région est la France. Une annonce met aussi 2 à 3 jours à apparaître. Sinon, il n'en fait peut-être pas.</p></div></details>
+<details><summary>/google-ads ouvre un autre skill</summary><div><p>Un plugin du même nom est peut-être installé. Tape <code>/skills</code> pour voir la liste, ou écris « utilise mon skill google-ads, celui d'Igor ».</p></div></details>
+<details><summary>Le ZIP est refusé</summary><div><p>Envoie le fichier d'origine, sans le décompresser ni le renommer. Vérifie que <strong>Code execution and file creation</strong> est actif dans Settings, Capabilities.</p></div></details>
+<details><summary>Le contrôle des annonces ne se lance pas</summary><div><p>Sur Windows, il faut Python : <code>winget install --id Python.Python.3.12 --exact</code>, puis rouvre Claude Code. Dans l'application, rien à installer.</p></div></details>
+<details><summary>L'Outil de planification me montre de grosses fourchettes</summary><div><p>Google donne moins de détails aux comptes qui dépensent peu. Garde les fourchettes, compare les mots-clés entre eux et utilise le prix haut dans ton calcul.</p></div></details>
+<details><summary>Google refuse mon annonce</summary><div><p>Lis le motif exact dans la colonne État, puis donne-le à Claude avec l'annonce. Les causes fréquentes : ponctuation, marque d'un concurrent, promesse absente de la page.</p></div></details>
+<details><summary>J'ai des clics mais aucun contact</summary><div><p>Coupe la campagne le temps de vérifier trois choses : le contact est-il bien compté, la page tient-elle la promesse de l'annonce, les termes de recherche sont-ils les bons ?</p></div></details>
+<div class="suite"><button type="button" data-t="ressources">Suite : Ressources</button></div></section>
+<section class="tab" id="ressources" role="tabpanel" aria-labelledby="t-ressources">
+<h2>Ressources</h2>
+<h3>Les outils</h3>
+<ul class="liens">
+<li><a href="/guides/fichiers/google/skill-google-ads.zip">skill-google-ads.zip</a><span>Le skill de la vidéo, avec le contrôle des annonces.</span></li>
+<li><a href="https://adstransparency.google.com/?region=FR">Centre de transparence publicitaire</a><span>Les annonces de n'importe quel annonceur. Gratuit, sans compte.</span></li>
+<li><a href="https://github.com/FranciscoContreras/google-ads-skill">google-ads-skill</a><span>En anglais. Pour agir sur ton compte, avec simulation avant chaque changement.</span></li>
+</ul>
+<h3>Pour comprendre</h3>
+<ul class="liens">
+<li><a href="https://support.google.com/google-ads/answer/6167122?hl=fr">Google : réussir ses annonces responsives</a><span>En français. Les conseils officiels pour les titres et les descriptions.</span></li>
+<li><a href="https://support.google.com/adspolicy/answer/13733850?hl=fr">Google : ce que montre la transparence</a><span>La liste officielle des informations publiées.</span></li>
+<li><a href="https://developers.google.com/google-ads/api/docs/developer-toolkit/mcp-server">Le connecteur officiel Google Ads</a><span>En anglais. L'installation, et ce qu'il n'a pas le droit de modifier.</span></li>
+<li><a href="/guides/seo">Mon guide SEO</a><span>Pour venir sur les mêmes recherches sans payer chaque clic.</span></li>
+<li><a href="/guides/visible">Mon guide Visible</a><span>Pour les avis, la fiche Google et les réponses de l'IA.</span></li>
+</ul>
+</section>
+
+</main>
+<footer><div class="w">
+<p><strong>Tu bloques ?</strong> Réponds au mail qui t'a amené ici, je lis tout. Ou pose ta question sur <a href="https://discord.com/invite/Mvq8UNaRQf?src=guide-google">le Discord</a> : j'y réponds en direct chaque samedi à 18 h.</p>
+<p><strong>Tu veux que ce soit installé chez toi ?</strong> <a href="https://cal.com/igor-sautier/audit-des-taches-automatisables">Réserve 30 minutes avec moi</a>.</p>
+<p class="petit">Guide vérifié le 20 décembre 2026. © Igor Sautier, Nevios · <a href="/mentions-legales">Mentions légales</a></p>
+</div></footer>
+<script>
+(function(){
+document.documentElement.classList.add('js');
+var b=[].slice.call(document.querySelectorAll('[role=tab]')),s=[].slice.call(document.querySelectorAll('section.tab'));
+function go(id,scroll){
+  var el=id&&document.getElementById(id),sec=el&&el.closest('section.tab');
+  if(!sec){sec=s[0];el=null}
+  s.forEach(function(x){x.hidden=x!==sec});
+  b.forEach(function(x){var on=x.dataset.t===sec.id;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;
+    if(on){var p=x.parentNode;p.scrollLeft=x.offsetLeft-p.offsetLeft-20}});
+  if(scroll){(el||sec).scrollIntoView()}
+}
+function open(id){history.pushState(null,'','#'+id);go(id,true)}
+b.forEach(function(x,i){x.onclick=function(){open(x.dataset.t)};
+  x.onkeydown=function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){var n=b[(i+d+b.length)%b.length];n.focus();open(n.dataset.t)}}});
+[].forEach.call(document.querySelectorAll('.suite button'),function(x){x.onclick=function(){open(x.dataset.t)}});
+window.addEventListener('popstate',function(){go(location.hash.slice(1),true)});
+window.addEventListener('hashchange',function(){go(location.hash.slice(1),true)});
+go(location.hash.slice(1),!!location.hash);
+[].forEach.call(document.querySelectorAll('.copie button'),function(x){x.onclick=function(){
+  var pre=x.closest('.copie').querySelector('pre'),t=pre.textContent;
+  function ok(){x.textContent='Copié';setTimeout(function(){x.textContent='Copier'},1600)}
+  function sel(){var r=document.createRange();r.selectNodeContents(pre);var g=getSelection();g.removeAllRanges();g.addRange(r);try{document.execCommand('copy')?ok():0}catch(e){}}
+  navigator.clipboard?navigator.clipboard.writeText(t).then(ok,sel):sel();
+}});
+})();
+</script>
+</body>
+</html>
