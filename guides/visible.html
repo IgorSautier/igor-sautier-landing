@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Deviens visible dans les réponses de l'IA de Google | Igor Sautier</title>
+<meta name="description" content="Tu donnes ton site à Claude, il lance 12 vérifications, te montre pourquoi ton concurrent ressort à ta place, puis prépare les corrections.">
+<meta property="og:title" content="Deviens visible dans les réponses de l'IA de Google">
+<meta property="og:description" content="Tu donnes ton site à Claude, il lance 12 vérifications, te montre pourquoi ton concurrent ressort à ta place, puis prépare les corrections.">
+<meta property="og:image" content="https://nevios.fr/og-image.jpg">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="bc9d294b-7ed0-4bb4-a810-b07bada25d07"></script>
+<style>
+@font-face{font-family:'Outfit';font-weight:400 800;font-display:swap;src:url(/fonts/outfit-latin.woff2) format('woff2')}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{color-scheme:light dark;--accent:#BB111C;--on:#fff;--t1:#1a1a1a;--t2:#4d4a48;--t3:#6b6764;--bg:#f5f2ef;--tint:#ebe6e1;--card:#fff;--line:#ded9d3}
+@media (prefers-color-scheme:dark){:root{--accent:#ff6b70;--on:#1b1918;--t1:#f4f0ee;--t2:#cfc8c4;--t3:#a39b96;--bg:#1b1918;--tint:#2f2b29;--card:#252220;--line:#3d3835}}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',system-ui,sans-serif;font-size:17px;line-height:1.65;background:var(--bg);color:var(--t2);-webkit-font-smoothing:antialiased}
+.w{max-width:760px;margin:0 auto;padding:0 20px}
+a{color:var(--accent);text-underline-offset:3px}
+strong{color:var(--t1);font-weight:600}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.top{border-bottom:1px solid var(--line)}
+.top .w{display:flex;align-items:center;justify-content:space-between;height:56px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--t1);font-weight:700;font-size:16px;text-decoration:none}
+.brand img{width:34px;height:34px;border-radius:50%}
+.top .rdv{font-size:14px;font-weight:600}
+header.h{padding:36px 0 24px}
+h1{font-size:clamp(30px,6vw,42px);font-weight:800;line-height:1.12;color:var(--t1);text-wrap:balance}
+.promesse{font-size:19px;line-height:1.5;margin-top:14px}
+.infos{margin-top:16px;font-size:15px;color:var(--t3)}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .w{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none}
+.tabs .w::-webkit-scrollbar{display:none}
+.tabs button{flex:none;font:600 15px 'Outfit',system-ui,sans-serif;color:var(--t3);background:none;border:0;border-bottom:3px solid transparent;padding:15px 0 12px;cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--t1);border-color:var(--accent)}
+section.tab{padding:30px 0 10px;scroll-margin-top:52px}
+.js section.tab[hidden]{display:none}
+h2{font-size:26px;font-weight:700;line-height:1.25;color:var(--t1);margin:0 0 14px;text-wrap:balance}
+h3{font-size:20px;font-weight:700;line-height:1.3;color:var(--t1);margin:34px 0 10px}
+p,ul,ol{margin-bottom:16px}
+ul,ol{padding-left:22px}
+li{margin-bottom:7px}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;background:var(--tint);color:var(--t1);border-radius:4px;padding:2px 5px;overflow-wrap:anywhere}
+.etape{display:flex;gap:14px;align-items:baseline;margin:40px 0 12px}
+.etape b{flex:none;color:var(--accent);font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+.etape h3{margin:0;font-size:22px}
+.copie{margin:16px 0 22px;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.copie header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 16px;border-bottom:1px solid var(--line)}
+.copie header span{font-size:15px;font-weight:600;color:var(--t1);line-height:1.35}
+.copie button{flex:none;min-height:40px;min-width:78px;font:600 14px 'Outfit',system-ui,sans-serif;color:var(--on);background:var(--accent);border:0;border-radius:7px;padding:0 14px;cursor:pointer}
+.copie pre{white-space:pre-wrap;overflow-wrap:anywhere;font:400 16px/1.6 'Outfit',system-ui,sans-serif;color:var(--t1);padding:14px 16px 16px}
+.copie.cmd pre{font:400 14.5px/1.6 ui-monospace,Menlo,Consolas,monospace}
+.note{margin:18px 0 22px;padding:14px 16px;background:var(--tint);border-radius:10px}
+.note>:last-child{margin-bottom:0}
+.note>b{display:block;color:var(--t1);font-weight:700;margin-bottom:3px}
+.note.attention>b{color:var(--accent)}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:15px 0;font-weight:600;color:var(--t1);line-height:1.4}
+details>div{padding:0 0 8px}
+.tw{overflow-x:auto;margin:0 0 20px}
+table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.45}
+th,td{text-align:left;vertical-align:top;padding:11px 14px 11px 0;border-bottom:1px solid var(--line)}
+th{color:var(--t1);font-weight:700}
+.liens{list-style:none;padding:0}
+.liens li{padding:13px 0;border-bottom:1px solid var(--line);margin:0}
+.liens a{font-weight:600}
+.liens span{display:block;font-size:16px}
+.suite{display:flex;justify-content:flex-end;padding:14px 0 34px}
+.suite button{font:600 16px 'Outfit',system-ui,sans-serif;min-height:46px;color:var(--accent);background:none;border:1.5px solid var(--accent);border-radius:9px;padding:0 18px;cursor:pointer}
+footer{border-top:1px solid var(--line);padding:26px 0 46px;font-size:16px}
+footer p{margin-bottom:10px}
+.petit{font-size:14px;color:var(--t3)}
+@media print{.tabs,.suite,.copie button,.top .rdv{display:none}.js section.tab[hidden]{display:block!important}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="top"><div class="w"><a class="brand" href="/"><img src="/igor-avatar-sm.jpg" alt="" width="34" height="34">Igor Sautier</a><a class="rdv" href="https://cal.com/igor-sautier/audit-des-taches-automatisables">Prendre rendez-vous</a></div></div>
+<header class="h"><div class="w"><h1>Deviens visible dans les réponses de l'IA de Google</h1><p class="promesse">Tu donnes ton site à Claude, il lance 12 vérifications, te montre pourquoi ton concurrent ressort à ta place, puis prépare les corrections.</p><p class="infos">20 minutes pour ton premier constat. Le skill est gratuit et marche dans l'application Claude comme dans Claude Code.</p></div></header>
+<nav class="tabs" aria-label="Parties du guide"><div class="w" role="tablist"><button type="button" role="tab" id="t-demarrer" data-t="demarrer" aria-controls="demarrer">Démarrer</button><button type="button" role="tab" id="t-comprendre" data-t="comprendre" aria-controls="comprendre">Ce qui compte</button><button type="button" role="tab" id="t-prompts" data-t="prompts" aria-controls="prompts">Prompts</button><button type="button" role="tab" id="t-exemple" data-t="exemple" aria-controls="exemple">Exemple complet</button><button type="button" role="tab" id="t-blocages" data-t="blocages" aria-controls="blocages">Si ça bloque</button><button type="button" role="tab" id="t-ressources" data-t="ressources" aria-controls="ressources">Ressources</button></div></nav>
+<main class="w">
+<section class="tab" id="demarrer" role="tabpanel" aria-labelledby="t-demarrer">
+<h2>Démarrer</h2>
+<p>Depuis le 22 juillet 2026, Google affiche en France des <a href="https://blog.google/intl/fr-fr/nouveautes-produits/explorez-obtenez-des-reponses/recherche-ia-apercus-mode/">Aperçus IA</a> : une réponse rédigée, au-dessus des liens habituels. Si cette réponse cite ton concurrent, beaucoup de gens s'arrêtent là.</p>
+<div class="note attention"><b>Attention</b><p>Personne ne peut <strong>forcer</strong> Google à te mettre en premier, et personne ne peut te le garantir. Ce que tu peux faire : supprimer ce qui t'empêche d'être choisi. C'est le travail de ce skill.</p></div>
+
+<div class="etape"><b>1</b><h3>Installe le skill search</h3></div>
+<p>Un <strong>skill</strong> est un fichier d'instructions que Claude suit quand tu en as besoin.</p>
+<h3>Dans l'application Claude ou sur claude.ai</h3>
+<ul><li><a href="/guides/fichiers/visible/skill-search.zip">Télécharge skill-search.zip</a> et ne le décompresse pas.</li>
+<li>Ouvre <a href="https://claude.ai/plugins">claude.ai/plugins</a> (ou Plugins dans le menu), clique sur <strong>Add</strong>, puis <strong>Upload plugin</strong>, et choisis le ZIP.</li>
+<li>Ton menu affiche encore « Customize » ? Passe par Customize, Skills, le bouton +, puis <strong>Upload a skill</strong>.</li></ul>
+<h3>Dans Claude Code</h3>
+<div class="copie cmd"><header><span>Windows (PowerShell)</span><button type="button">Copier</button></header><pre>$z = "$env:TEMP\skill-search.zip"
+Invoke-WebRequest https://nevios.fr/guides/fichiers/visible/skill-search.zip -OutFile $z
+Expand-Archive $z "$env:USERPROFILE\.claude\skills" -Force</pre></div>
+<div class="copie cmd"><header><span>Mac et Linux</span><button type="button">Copier</button></header><pre>mkdir -p ~/.claude/skills
+curl -fsSL https://nevios.fr/guides/fichiers/visible/skill-search.zip -o /tmp/skill-search.zip
+unzip -o /tmp/skill-search.zip -d ~/.claude/skills</pre></div>
+
+<div class="note"><b>Ce que tu dois voir</b><p>Dans l'application, <strong>search</strong> est dans ta liste de skills, activé. Dans Claude Code, il apparaît quand tu tapes <code>/skills</code>.</p></div>
+
+<div class="etape"><b>2</b><h3>Donne-lui ton site</h3></div>
+<p>Active la recherche web dans la conversation, puis colle ta demande.</p>
+<div class="copie cmd"><header><span>Dans Claude Code</span><button type="button">Copier</button></header><pre>/search https://ton-site.fr</pre></div>
+<div class="copie"><header><span>Dans l'application Claude</span><button type="button">Copier</button></header><pre>Utilise le skill search sur https://ton-site.fr</pre></div>
+<div class="note"><b>Ce que tu dois voir</b><p>Claude résume ton activité, tes villes et tes services en 5 lignes, puis te pose 3 questions. Corrige-le tout de suite s'il se trompe : tout le reste en dépend.</p></div>
+
+<div class="etape"><b>3</b><h3>Fais 3 recherches toi-même</h3></div>
+<p>Claude ne peut pas voir l'Aperçu IA de Google à ta place. Il te donne donc 3 questions de clients à taper dans Google, en navigation privée. Fais une capture de la réponse et donne-la-lui.</p>
+<p>Pas d'Aperçu IA ? C'est une information aussi : Google ne l'affiche que quand il le juge utile. Dis-le à Claude et continue.</p>
+
+<div class="etape"><b>4</b><h3>Laisse tourner les 12 vérifications</h3></div>
+<p>Dans Claude Code, il peut confier chaque vérification à un agent, en parallèle. Dans l'application, il les fait l'une après l'autre : c'est plus long, la liste est la même.</p>
+<div class="note"><b>Ce que tu dois voir</b><p>Un tableau de 8 questions de clients, avec « ton site y répond : oui, partiellement, non », et les 5 corrections à faire d'abord, chacune avec sa preuve.</p></div>
+
+<div class="etape"><b>5</b><h3>Fais la première correction</h3></div>
+<p>Réponds « commence par la 1 ». Claude te montre l'avant et l'après, et n'écrit rien sur ton site sans ton accord. Pas d'accès au site ? Il te donne le texte à coller et te dit où.</p>
+<div class="suite"><button type="button" data-t="comprendre">Suite : Ce qui compte</button></div></section>
+<section class="tab" id="comprendre" role="tabpanel" aria-labelledby="t-comprendre">
+<h2>Ce qui compte</h2>
+<p>Google l'écrit dans <a href="https://developers.google.com/search/docs/appearance/ai-features?hl=fr">sa documentation</a> : pour apparaître dans ses réponses IA, les règles du référencement normal s'appliquent. Ta page doit être indexée et pouvoir afficher un extrait. Il n'y a pas de balise secrète.</p>
+<h3>Par où commencer selon ton cas</h3>
+<div class="tw"><table><tr><th>Ta situation</th><th>Commence par</th></tr>
+<tr><td>Artisan, commerce, cabinet avec une zone</td><td>La fiche Google et les avis, puis une page par service</td></tr>
+<tr><td>Coach, freelance, formateur</td><td>Les questions avant achat : prix, déroulé, pour qui, pour qui ce n'est pas</td></tr>
+<tr><td>Boutique en ligne</td><td>Les pages catégorie et les infos produit complètes</td></tr>
+<tr><td>Pas encore de site</td><td>La fiche Google d'abord, elle est gratuite</td></tr>
+<tr><td>Site tout neuf</td><td>Vérifie l'indexation avant d'écrire quoi que ce soit</td></tr></table></div>
+
+<h3>Les trois manques les plus courants à regarder</h3>
+<ul><li><strong>Les avis.</strong> Envoie le même message à tous tes clients, sans cadeau en échange : Google <a href="https://support.google.com/business/answer/10515606?hl=fr">l'interdit</a>. Réponds à chaque avis, même court.</li>
+<li><strong>Les pages de service.</strong> « Nos prestations » avec 8 lignes ne répond à personne. Une page par service important, avec le déroulé, ce qui fait varier le prix et la zone.</li>
+<li><strong>Les réponses.</strong> « Combien ça coûte », « combien de temps », « est-ce que vous venez à... ». Réponds en 2 phrases dès le début, détaille après.</li></ul>
+
+<h3>Ce qui ne sert à rien</h3>
+<ul><li>50 pages identiques où seule la ville change : Google traite le contenu produit en masse comme un abus.</li>
+<li>Un fichier <code>llms.txt</code> pour Google : sa recherche ne s'en sert pas.</li>
+<li>Payer quelqu'un qui « garantit » la première place. Google précise qu'on ne peut <a href="https://support.google.com/business/answer/7091?hl=fr">ni payer ni demander</a> un meilleur classement local.</li></ul>
+
+<h3>Combien de temps ça prend</h3>
+<p>Google doit repasser sur tes pages, et ses réponses changent d'une recherche à l'autre. Refais les mêmes 8 questions toutes les 4 semaines et compare. Une seule recherche ne prouve rien, ni dans un sens ni dans l'autre.</p>
+<div class="suite"><button type="button" data-t="prompts">Suite : Prompts</button></div></section>
+<section class="tab" id="prompts" role="tabpanel" aria-labelledby="t-prompts">
+<h2>Prompts</h2>
+<p>À utiliser après le premier constat, dans la même conversation. Remplace ce qui est entre crochets.</p>
+<h3>Voir comme un client</h3>
+<p>À faire en premier si tu ne sais pas sur quelles questions te battre.</p>
+<div class="copie"><header><span>Les vraies questions de mes clients</span><button type="button">Copier</button></header><pre>Voici 10 messages reçus avant un achat : [colle mails, SMS ou DM, sans les noms].
+
+Sors les questions que ces personnes se posent vraiment, avec leurs mots. Classe-les : choix du prestataire, prix, délai, peur, comparaison. Pour chacune, dis si mon site [adresse] y répond, sur quelle page, et cite la phrase. Si la réponse n'y est pas, écris « absente ».</pre></div>
+<p>Quand une capture montre un concurrent et pas toi.</p>
+<div class="copie"><header><span>Pourquoi lui et pas moi</span><button type="button">Copier</button></header><pre>Voici la réponse de Google à « [question] » : [capture]. Elle cite [concurrent].
+
+Ouvre les pages citées et les miennes : [adresse]. Compare seulement ce qui est visible : réponse directe, prix, zone, preuves, avis, date. Fais un tableau avec la citation exacte des deux côtés. Termine par les 3 écarts que je peux combler avec de vraies informations, et les questions à me poser pour les combler.</pre></div>
+<h3>Corriger</h3>
+<p>Le plus rentable si tu as plusieurs prestations sur une seule page.</p>
+<div class="copie"><header><span>La page de service qui me manque</span><button type="button">Copier</button></header><pre>Écris la page « [service] à [ville] » de mon site.
+
+Pose-moi d'abord 5 questions : déroulé réel, ce qui fait varier le prix, délai, zone, cas déjà traité. N'invente rien ; marque [À COMPLÉTER] ce que je n'ai pas donné.
+
+Premier paragraphe : la réponse complète en 3 phrases. Ensuite : pour qui, déroulé, prix, limites, 4 questions fréquentes, contact. Donne aussi le titre et la description pour Google.</pre></div>
+<p>Pour ta fiche Google, à relire avant de la coller.</p>
+<div class="copie"><header><span>Ma fiche Google</span><button type="button">Copier</button></header><pre>Voici ma fiche : [colle la description, les catégories, les services et les horaires]. Voici mon site : [adresse].
+
+Liste les incohérences entre les deux, les services absents de la fiche et les informations périmées. Puis réécris la description avec les mots que mes clients utilisent, sans superlatif ni promesse. Dis-moi quelles 5 photos réelles prendre cette semaine.</pre></div>
+<h3>Les avis</h3>
+<p>Le même message pour tous : c'est la règle.</p>
+<div class="copie"><header><span>Demander un avis</span><button type="button">Copier</button></header><pre>Écris le SMS que j'envoie à chaque client après [prestation]. Moins de 300 caractères, vouvoiement, avec mon lien : [lien d'avis].
+
+Aucune récompense, aucune demande de 5 étoiles, aucun tri entre clients contents et mécontents. Invite la personne à dire ce qui a été fait et où, seulement si elle le veut. Ajoute une relance unique, 5 jours plus tard.</pre></div>
+<p>Pour rattraper un retard de réponses.</p>
+<div class="copie"><header><span>Répondre aux avis</span><button type="button">Copier</button></header><pre>Voici mes avis sans réponse : [colle].
+
+Écris une réponse courte et différente pour chacun. Reprends un détail réel de l'avis. Pour un avis négatif : reconnais le point précis, dis ce qui a été fait ou propose un échange en privé, sans te justifier sur trois lignes. Ne révèle aucune information sur le client. Signale-moi ceux que je dois traiter moi-même.</pre></div>
+<h3>Suivre</h3>
+<p>À garder dans un fichier et à relancer chaque mois.</p>
+<div class="copie"><header><span>Le contrôle du mois</span><button type="button">Copier</button></header><pre>Voici mon relevé du mois dernier : [colle]. Voici mes captures d'aujourd'hui pour les mêmes 8 questions : [captures].
+
+Fais un tableau : question, avant, maintenant, page citée. Ne conclus pas à un progrès sur une seule question. Relie chaque changement aux corrections faites seulement si la page citée est celle que j'ai modifiée. Propose une seule action pour le mois prochain.</pre></div>
+<div class="suite"><button type="button" data-t="exemple">Suite : Exemple complet</button></div></section>
+<section class="tab" id="exemple" role="tabpanel" aria-labelledby="t-exemple">
+<h2>Exemple complet</h2>
+<p>Prenons un plombier à Versailles. C'est un exemple pour te montrer le déroulé, pas un cas client.</p>
+<div class="etape"><b>1</b><h3>Il lance le skill</h3></div>
+<div class="copie cmd"><header><span>Ce qu'il tape</span><button type="button">Copier</button></header><pre>/search https://plombier-exemple.fr</pre></div>
+<p>Claude comprend « dépannage, salle de bain, chauffage ». Le plombier corrige : il veut surtout vendre des rénovations de salle de bain.</p>
+<div class="etape"><b>2</b><h3>Il cherche comme un client</h3></div>
+<p>Il tape « quel plombier pour refaire une petite salle de bain à Versailles » et « combien coûte une rénovation de salle de bain de 5 m² ». Il envoie les deux captures.</p>
+<div class="etape"><b>3</b><h3>Il lit le constat</h3></div>
+<div class="tw"><table><tr><th>Constat</th><th>Preuve à demander</th><th>Correction</th></tr>
+<tr><td>Aucune page salle de bain</td><td>Une ligne sur l'accueil</td><td>Créer la page</td></tr>
+<tr><td>Aucun repère de prix</td><td>Le mot « devis » seul</td><td>Dire ce qui fait varier le prix</td></tr>
+<tr><td>Avis anciens</td><td>Date du dernier avis</td><td>Un SMS après chaque chantier</td></tr></table></div>
+<div class="etape"><b>4</b><h3>Il fournit la matière</h3></div>
+<div class="copie"><header><span>Sa réponse à Claude</span><button type="button">Copier</button></header><pre>On commence par la page salle de bain. Je fais entre 3 et 8 m², à Versailles, Le Chesnay et Viroflay. Compte 2 à 3 semaines de chantier. Le prix dépend surtout du carrelage, de la douche à l'italienne et de l'état des arrivées d'eau. Je ne fais pas l'électricité : je travaille avec un électricien. Demande-moi ma fourchette de prix avant d'en écrire une.</pre></div>
+<p>Aucun concurrent ne peut copier cette page : elle ne contient que ses vraies conditions.</p>
+<div class="etape"><b>5</b><h3>Il revient 4 semaines plus tard</h3></div>
+<p>Mêmes questions, mêmes captures. Si la nouvelle page n'est pas indexée, c'est le premier point à régler, avant d'écrire autre chose.</p>
+<div class="suite"><button type="button" data-t="blocages">Suite : Si ça bloque</button></div></section>
+<section class="tab" id="blocages" role="tabpanel" aria-labelledby="t-blocages">
+<h2>Si ça bloque</h2>
+<details><summary>/search ne fait rien ou ouvre autre chose</summary><div><p>Écris « utilise le skill search sur [ton site] ». Dans Claude Code, vérifie avec <code>/skills</code>, puis tape <code>/reload-skills</code>. Dans l'application, appelle toujours le skill par une phrase.</p></div></details>
+<details><summary>Le ZIP est refusé</summary><div><p>Envoie le fichier d'origine, sans le décompresser ni le renommer : le dossier à l'intérieur doit s'appeler <code>search</code>. Sur Mac, Safari décompresse parfois tout seul : télécharge avec un autre navigateur.</p></div></details>
+<details><summary>La page Skills est grisée</summary><div><p>Dans Settings, Capabilities, active <strong>Code execution and file creation</strong>. Sur un compte d'entreprise, c'est l'administrateur qui décide.</p></div></details>
+<details><summary>Claude dit qu'il ne peut pas ouvrir mon site</summary><div><p>Vérifie que la recherche web est active. Si le site bloque les robots, colle le texte des pages importantes, ou ouvre le dossier du site dans Claude Code. Note ce blocage : il peut aussi gêner d'autres outils.</p></div></details>
+<details><summary>Google n'affiche aucun Aperçu IA</summary><div><p>C'est normal pour une partie des recherches. Essaie une question complète (« comment choisir... », « combien coûte... ») et le Mode IA. Sinon, concentre-toi sur la fiche Google et les résultats classiques.</p></div></details>
+<details><summary>Ma page n'apparaît nulle part</summary><div><p>Ouvre <a href="https://search.google.com/search-console">Search Console</a>, l'outil gratuit de Google, et inspecte l'adresse de la page. Si elle n'est pas indexée, corrige la raison affichée avant de toucher au texte.</p></div></details>
+<details><summary>Claude invente un avis ou un prix</summary><div><p>Arrête-le et demande la source de chaque chiffre. Le skill l'interdit, mais relis toujours avant de publier : c'est ton nom sur la page.</p></div></details>
+<div class="suite"><button type="button" data-t="ressources">Suite : Ressources</button></div></section>
+<section class="tab" id="ressources" role="tabpanel" aria-labelledby="t-ressources">
+<h2>Ressources</h2>
+<h3>Pour agir</h3>
+<ul class="liens">
+<li><a href="/guides/fichiers/visible/skill-search.zip">skill-search.zip</a><span>Le skill de la vidéo, à installer ou à modifier.</span></li>
+<li><a href="https://search.google.com/search-console">Google Search Console</a><span>Gratuit. Pour savoir si tes pages sont indexées et sur quelles recherches elles sortent.</span></li>
+<li><a href="https://support.google.com/business/answer/10515606?hl=fr">Remplir ta fiche Google</a><span>Le lien d'avis, les photos, les services, et ce qui est interdit.</span></li>
+</ul>
+<h3>Pour comprendre</h3>
+<ul class="liens">
+<li><a href="https://developers.google.com/search/docs/appearance/ai-features?hl=fr">Google : les fonctionnalités IA et ton site</a><span>La source officielle. À lire avant d'acheter une prestation « IA ».</span></li>
+<li><a href="https://support.google.com/business/answer/7091?hl=fr">Google : le classement local</a><span>Les trois critères : pertinence, distance, popularité.</span></li>
+<li><a href="https://github.com/AgriciDaniel/claude-seo">claude-seo</a><span>En anglais, gratuit. Pour aller plus loin sur la technique, avec <code>/seo local</code> et <code>/seo geo</code>.</span></li>
+<li><a href="/guides/seo">Mon guide SEO</a><span>Pour l'audit complet de toutes tes pages et la recherche de mots-clés.</span></li>
+</ul>
+</section>
+
+</main>
+<footer><div class="w">
+<p><strong>Tu bloques ?</strong> Réponds au mail qui t'a amené ici, je lis tout. Ou pose ta question sur <a href="https://discord.com/invite/Mvq8UNaRQf?src=guide-visible">le Discord</a> : j'y réponds en direct chaque samedi à 18 h.</p>
+<p><strong>Tu veux que ce soit installé chez toi ?</strong> <a href="https://cal.com/igor-sautier/audit-des-taches-automatisables">Réserve 30 minutes avec moi</a>.</p>
+<p class="petit">Guide vérifié le 20 décembre 2026. © Igor Sautier, Nevios · <a href="/mentions-legales">Mentions légales</a></p>
+</div></footer>
+<script>
+(function(){
+document.documentElement.classList.add('js');
+var b=[].slice.call(document.querySelectorAll('[role=tab]')),s=[].slice.call(document.querySelectorAll('section.tab'));
+function go(id,scroll){
+  var el=id&&document.getElementById(id),sec=el&&el.closest('section.tab');
+  if(!sec){sec=s[0];el=null}
+  s.forEach(function(x){x.hidden=x!==sec});
+  b.forEach(function(x){var on=x.dataset.t===sec.id;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;
+    if(on){var p=x.parentNode;p.scrollLeft=x.offsetLeft-p.offsetLeft-20}});
+  if(scroll){(el||sec).scrollIntoView()}
+}
+function open(id){history.pushState(null,'','#'+id);go(id,true)}
+b.forEach(function(x,i){x.onclick=function(){open(x.dataset.t)};
+  x.onkeydown=function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){var n=b[(i+d+b.length)%b.length];n.focus();open(n.dataset.t)}}});
+[].forEach.call(document.querySelectorAll('.suite button'),function(x){x.onclick=function(){open(x.dataset.t)}});
+window.addEventListener('popstate',function(){go(location.hash.slice(1),true)});
+window.addEventListener('hashchange',function(){go(location.hash.slice(1),true)});
+go(location.hash.slice(1),!!location.hash);
+[].forEach.call(document.querySelectorAll('.copie button'),function(x){x.onclick=function(){
+  var pre=x.closest('.copie').querySelector('pre'),t=pre.textContent;
+  function ok(){x.textContent='Copié';setTimeout(function(){x.textContent='Copier'},1600)}
+  function sel(){var r=document.createRange();r.selectNodeContents(pre);var g=getSelection();g.removeAllRanges();g.addRange(r);try{document.execCommand('copy')?ok():0}catch(e){}}
+  navigator.clipboard?navigator.clipboard.writeText(t).then(ok,sel):sel();
+}});
+})();
+</script>
+</body>
+</html>

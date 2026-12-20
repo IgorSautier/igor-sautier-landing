@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Décris le résultat, Claude s'occupe du reste | Igor Sautier</title>
+<meta name="description" content="Un skill qui te pose les bonnes questions avant de construire, et la méthode pour obtenir le bon résultat presque du premier coup.">
+<meta property="og:title" content="Décris le résultat, Claude s'occupe du reste">
+<meta property="og:description" content="Un skill qui te pose les bonnes questions avant de construire, et la méthode pour obtenir le bon résultat presque du premier coup.">
+<meta property="og:image" content="https://nevios.fr/og-image.jpg">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="bc9d294b-7ed0-4bb4-a810-b07bada25d07"></script>
+<style>
+@font-face{font-family:'Outfit';font-weight:400 800;font-display:swap;src:url(/fonts/outfit-latin.woff2) format('woff2')}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{color-scheme:light dark;--accent:#BB111C;--on:#fff;--t1:#1a1a1a;--t2:#4d4a48;--t3:#6b6764;--bg:#f5f2ef;--tint:#ebe6e1;--card:#fff;--line:#ded9d3}
+@media (prefers-color-scheme:dark){:root{--accent:#ff6b70;--on:#1b1918;--t1:#f4f0ee;--t2:#cfc8c4;--t3:#a39b96;--bg:#1b1918;--tint:#2f2b29;--card:#252220;--line:#3d3835}}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',system-ui,sans-serif;font-size:17px;line-height:1.65;background:var(--bg);color:var(--t2);-webkit-font-smoothing:antialiased}
+.w{max-width:760px;margin:0 auto;padding:0 20px}
+a{color:var(--accent);text-underline-offset:3px}
+strong{color:var(--t1);font-weight:600}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.top{border-bottom:1px solid var(--line)}
+.top .w{display:flex;align-items:center;justify-content:space-between;height:56px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--t1);font-weight:700;font-size:16px;text-decoration:none}
+.brand img{width:34px;height:34px;border-radius:50%}
+.top .rdv{font-size:14px;font-weight:600}
+header.h{padding:36px 0 24px}
+h1{font-size:clamp(30px,6vw,42px);font-weight:800;line-height:1.12;color:var(--t1);text-wrap:balance}
+.promesse{font-size:19px;line-height:1.5;margin-top:14px}
+.infos{margin-top:16px;font-size:15px;color:var(--t3)}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .w{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none}
+.tabs .w::-webkit-scrollbar{display:none}
+.tabs button{flex:none;font:600 15px 'Outfit',system-ui,sans-serif;color:var(--t3);background:none;border:0;border-bottom:3px solid transparent;padding:15px 0 12px;cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--t1);border-color:var(--accent)}
+section.tab{padding:30px 0 10px;scroll-margin-top:52px}
+.js section.tab[hidden]{display:none}
+h2{font-size:26px;font-weight:700;line-height:1.25;color:var(--t1);margin:0 0 14px;text-wrap:balance}
+h3{font-size:20px;font-weight:700;line-height:1.3;color:var(--t1);margin:34px 0 10px}
+p,ul,ol{margin-bottom:16px}
+ul,ol{padding-left:22px}
+li{margin-bottom:7px}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;background:var(--tint);color:var(--t1);border-radius:4px;padding:2px 5px;overflow-wrap:anywhere}
+.etape{display:flex;gap:14px;align-items:baseline;margin:40px 0 12px}
+.etape b{flex:none;color:var(--accent);font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+.etape h3{margin:0;font-size:22px}
+.copie{margin:16px 0 22px;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.copie header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 16px;border-bottom:1px solid var(--line)}
+.copie header span{font-size:15px;font-weight:600;color:var(--t1);line-height:1.35}
+.copie button{flex:none;min-height:40px;min-width:78px;font:600 14px 'Outfit',system-ui,sans-serif;color:var(--on);background:var(--accent);border:0;border-radius:7px;padding:0 14px;cursor:pointer}
+.copie pre{white-space:pre-wrap;overflow-wrap:anywhere;font:400 16px/1.6 'Outfit',system-ui,sans-serif;color:var(--t1);padding:14px 16px 16px}
+.copie.cmd pre{font:400 14.5px/1.6 ui-monospace,Menlo,Consolas,monospace}
+.note{margin:18px 0 22px;padding:14px 16px;background:var(--tint);border-radius:10px}
+.note>:last-child{margin-bottom:0}
+.note>b{display:block;color:var(--t1);font-weight:700;margin-bottom:3px}
+.note.attention>b{color:var(--accent)}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:15px 0;font-weight:600;color:var(--t1);line-height:1.4}
+details>div{padding:0 0 8px}
+.tw{overflow-x:auto;margin:0 0 20px}
+table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.45}
+th,td{text-align:left;vertical-align:top;padding:11px 14px 11px 0;border-bottom:1px solid var(--line)}
+th{color:var(--t1);font-weight:700}
+.liens{list-style:none;padding:0}
+.liens li{padding:13px 0;border-bottom:1px solid var(--line);margin:0}
+.liens a{font-weight:600}
+.liens span{display:block;font-size:16px}
+.suite{display:flex;justify-content:flex-end;padding:14px 0 34px}
+.suite button{font:600 16px 'Outfit',system-ui,sans-serif;min-height:46px;color:var(--accent);background:none;border:1.5px solid var(--accent);border-radius:9px;padding:0 18px;cursor:pointer}
+footer{border-top:1px solid var(--line);padding:26px 0 46px;font-size:16px}
+footer p{margin-bottom:10px}
+.petit{font-size:14px;color:var(--t3)}
+@media print{.tabs,.suite,.copie button,.top .rdv{display:none}.js section.tab[hidden]{display:block!important}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="top"><div class="w"><a class="brand" href="/"><img src="/igor-avatar-sm.jpg" alt="" width="34" height="34">Igor Sautier</a><a class="rdv" href="https://cal.com/igor-sautier/audit-des-taches-automatisables">Prendre rendez-vous</a></div></div>
+<header class="h"><div class="w"><h1>Décris le résultat, Claude s'occupe du reste</h1><p class="promesse">Un skill qui te pose les bonnes questions avant de construire, et la méthode pour obtenir le bon résultat presque du premier coup.</p><p class="infos">5 minutes à installer. Ça marche avec l'offre gratuite de Claude, dans l'application comme dans Claude Code.</p></div></header>
+<nav class="tabs" aria-label="Parties du guide"><div class="w" role="tablist"><button type="button" role="tab" id="t-demarrer" data-t="demarrer" aria-controls="demarrer">Démarrer</button><button type="button" role="tab" id="t-methode" data-t="methode" aria-controls="methode">La méthode</button><button type="button" role="tab" id="t-prompts" data-t="prompts" aria-controls="prompts">Prompts</button><button type="button" role="tab" id="t-exemple" data-t="exemple" aria-controls="exemple">Exemple complet</button><button type="button" role="tab" id="t-blocages" data-t="blocages" aria-controls="blocages">Si ça bloque</button><button type="button" role="tab" id="t-ressources" data-t="ressources" aria-controls="ressources">Ressources</button></div></nav>
+<main class="w">
+<section class="tab" id="demarrer" role="tabpanel" aria-labelledby="t-demarrer">
+<h2>Démarrer</h2>
+<p>Quand tu écris « fais-moi une page de vente », Claude doit deviner la cible, le ton, la longueur, l'offre et ce que tu détestes. Chaque supposition peut te coûter une correction. L'<strong>Outcome First Prompting</strong> retourne le problème : tu décris le résultat en détail, et tu le laisses choisir la méthode.</p>
+<p>Le skill <strong>brief</strong> fait la moitié du travail : il trouve ce que tu as oublié de dire et te le demande avant de commencer.</p>
+
+<div class="etape"><b>1</b><h3>Installe le skill brief</h3></div>
+<h3>Dans l'application Claude ou sur claude.ai</h3>
+<ul><li><a href="/guides/fichiers/prompt/skill-brief.zip">Télécharge skill-brief.zip</a> et ne le décompresse pas.</li>
+<li>Ouvre <a href="https://claude.ai/plugins">claude.ai/plugins</a> (ou Plugins dans le menu), clique sur <strong>Add</strong>, puis <strong>Upload plugin</strong>, et choisis le ZIP.</li>
+<li>Ton menu affiche encore « Customize » ? Passe par Customize, Skills, le bouton +, puis <strong>Upload a skill</strong>.</li></ul>
+<h3>Dans Claude Code</h3>
+<div class="copie cmd"><header><span>Windows (PowerShell)</span><button type="button">Copier</button></header><pre>$z = "$env:TEMP\skill-brief.zip"
+Invoke-WebRequest https://nevios.fr/guides/fichiers/prompt/skill-brief.zip -OutFile $z
+Expand-Archive $z "$env:USERPROFILE\.claude\skills" -Force</pre></div>
+<div class="copie cmd"><header><span>Mac et Linux</span><button type="button">Copier</button></header><pre>mkdir -p ~/.claude/skills
+curl -fsSL https://nevios.fr/guides/fichiers/prompt/skill-brief.zip -o /tmp/skill-brief.zip
+unzip -o /tmp/skill-brief.zip -d ~/.claude/skills</pre></div>
+
+<div class="note"><b>Ce que tu dois voir</b><p>Dans l'application, <strong>brief</strong> est dans ta liste de skills, activé. Dans Claude Code, il apparaît quand tu tapes <code>/skills</code>.</p></div>
+
+<div class="etape"><b>2</b><h3>Donne-lui une demande floue, exprès</h3></div>
+<p>Prends un vrai besoin de cette semaine.</p>
+<div class="copie cmd"><header><span>Dans Claude Code</span><button type="button">Copier</button></header><pre>/brief Je veux une page pour présenter ma nouvelle offre.</pre></div>
+<div class="copie"><header><span>Dans l'application Claude</span><button type="button">Copier</button></header><pre>Utilise le skill brief : je veux une page pour présenter ma nouvelle offre.</pre></div>
+<div class="note"><b>Ce que tu dois voir</b><p>Claude ne construit rien. Il pose 5 questions au maximum, avec des réponses proposées et celle qu'il prendrait à ta place.</p></div>
+
+<div class="etape"><b>3</b><h3>Réponds vite</h3></div>
+<p>Une ligne par question suffit : « 1B, 2 choisis, 3 des artisans de plus de 50 ans ». « Choisis » veut dire : prends ton option et note-la comme hypothèse.</p>
+
+<div class="etape"><b>4</b><h3>Relis le brief, surtout la fin</h3></div>
+<p>Regarde deux lignes avant tout : <strong>C'est réussi si</strong> et <strong>Mes hypothèses</strong>. C'est là que se cachent les malentendus. Corrige, puis réponds « lance ».</p>
+<div class="note"><b>Ce que tu dois voir</b><p>Claude construit, puis contrôle son travail point par point avec les critères que tu as validés.</p></div>
+
+<h3>Sans rien installer</h3>
+<p>Sur ton téléphone, ou dans un autre outil d'IA, ce prompt fait l'essentiel :</p>
+<div class="copie"><header><span>La version à coller</span><button type="button">Copier</button></header><pre>Je veux [ce que tu veux obtenir].
+
+Avant de commencer, trouve ce qui manque pour que le résultat soit bon du premier coup. Pose-moi 5 questions maximum, seulement celles qui changeraient vraiment le résultat : usage, destinataire, forme, contenu obligatoire, limites. Propose 2 ou 3 réponses pour chacune et dis laquelle tu choisirais.
+
+Ensuite, décris en une demi-page le résultat final et 3 à 5 vérifications par oui ou non. Attends mon accord avant de construire.</pre></div>
+<div class="suite"><button type="button" data-t="methode">Suite : La méthode</button></div></section>
+<section class="tab" id="methode" role="tabpanel" aria-labelledby="t-methode">
+<h2>La méthode</h2>
+<h3>Une ligne sur la méthode, une page sur le résultat</h3>
+<div class="tw"><table><tr><th>À l'envers</th><th>Dans le bon sens</th></tr>
+<tr><td>« Commence par une accroche, puis 3 arguments, puis un bouton »</td><td>« Un artisan pressé comprend en 10 secondes ce que je vends, combien ça coûte et comment me joindre »</td></tr>
+<tr><td>« Utilise un tableau croisé dynamique »</td><td>« Je veux voir chaque lundi les 5 clients qui ont le plus baissé »</td></tr>
+<tr><td>« Sois professionnel et percutant »</td><td>« Comme un mail à un client que je connais : court, direct, sans superlatif »</td></tr>
+<tr><td>« Fais un truc moderne »</td><td>« Proche de [exemple], mais sans l'animation ni le fond noir »</td></tr></table></div>
+
+<h3>Les 8 choses à décrire</h3>
+<ul><li><strong>L'usage</strong> : où et quand ça va servir.</li>
+<li><strong>Le destinataire</strong> : ce qu'il sait déjà, ce qui l'agace.</li>
+<li><strong>L'action</strong> : ce qu'il doit faire après.</li>
+<li><strong>La forme</strong> : format, longueur, langue, ton.</li>
+<li><strong>Le contenu obligatoire</strong> : tes chiffres, tes textes, tes fichiers.</li>
+<li><strong>Les limites</strong> : ce qu'il ne doit ni faire, ni dire, ni toucher.</li>
+<li><strong>Une référence</strong> : un exemple que tu aimes, et pourquoi.</li>
+<li><strong>La réussite</strong> : comment tu sauras que c'est bon.</li></ul>
+<p>Donne aussi la raison de tes limites. « Pas de jargon, parce que mes clients ont entre 60 et 75 ans » aide Claude bien plus que « pas de jargon ».</p>
+
+<h3>Quand il faut quand même donner les étapes</h3>
+<p>« Le prompting ne sert plus à rien », c'est un raccourci. La <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices">documentation d'Anthropic</a>, l'entreprise derrière Claude, conseille des consignes générales plutôt qu'une méthode détaillée. Elle garde pourtant les étapes numérotées quand l'ordre compte ou que rien ne doit être oublié.</p>
+<div class="tw"><table><tr><th>Ta demande</th><th>Ce que je te conseille</th></tr>
+<tr><td>Une page, un texte, un visuel, une petite appli</td><td>Le résultat, sans la méthode</td></tr>
+<tr><td>Une règle légale, une procédure interne</td><td>Les étapes exactes, dans l'ordre</td></tr>
+<tr><td>Un outil ou un format imposé</td><td>Le résultat, plus cette contrainte et sa raison</td></tr>
+<tr><td>Corriger une phrase, calculer un total</td><td>Demande directement, pas besoin de brief</td></tr>
+<tr><td>Tu ne sais pas encore ce que tu veux</td><td>Demande 3 directions très différentes, puis fais le brief sur celle que tu préfères</td></tr></table></div>
+
+<h3>Le test en 10 secondes</h3>
+<p>Imagine que tu donnes ta demande à quelqu'un qui arrive aujourd'hui dans ton entreprise. S'il doit deviner, Claude devinera aussi.</p>
+<div class="suite"><button type="button" data-t="prompts">Suite : Prompts</button></div></section>
+<section class="tab" id="prompts" role="tabpanel" aria-labelledby="t-prompts">
+<h2>Prompts</h2>
+<p>Tous décrivent un résultat. Remplis les crochets, ou laisse-les vides avec <code>/brief</code> devant : le skill te posera les questions.</p>
+<h3>Vendre et écrire</h3>
+<p>Quand la page doit faire une seule chose.</p>
+<div class="copie"><header><span>Une page de vente</span><button type="button">Copier</button></header><pre>Résultat : une page qui permet à [type de client] de décider s'il me contacte pour [offre], sans m'appeler pour poser des questions de base.
+
+Il arrive depuis [Instagram, Google, une recommandation]. Il connaît [ce qu'il sait] et il a peur de [objection].
+À la fin, il sait : ce qu'il reçoit, en combien de temps, à quel prix, et pour qui ce n'est pas fait.
+Contenu réel : [colle ton offre, tes prix, tes preuves]. N'ajoute aucun avis ni chiffre.
+Limites : moins de [600] mots, tutoiement, aucune urgence artificielle.
+Réussi si : le prix est trouvable en 5 secondes ; un seul bouton ; chaque promesse est prouvée ou retirée.</pre></div>
+<p>Pour un mail délicat : retard, hausse de prix, refus.</p>
+<div class="copie"><header><span>Un mail difficile</span><button type="button">Copier</button></header><pre>Résultat : [client] comprend que [la nouvelle], sait ce qui change pour lui et n'a pas besoin de me rappeler pour des précisions.
+
+Notre relation : [ancienneté, ton habituel]. Ce qu'il risque de mal prendre : [point].
+Je peux proposer : [option]. Je ne peux pas proposer : [limite].
+Forme : 120 mots maximum, la nouvelle dans les deux premières phrases, aucune excuse répétée.
+Réussi si : il peut répondre par oui, non ou une date.</pre></div>
+<h3>Construire un outil</h3>
+<p>Tu ne parles jamais de technique. Claude choisit, puis t'explique.</p>
+<div class="copie"><header><span>Une petite appli</span><button type="button">Copier</button></header><pre>Résultat : un outil que [qui] ouvre sur [téléphone, ordinateur] pour [tâche], en moins de [durée].
+
+Voici une utilisation réelle, du début à la fin : [raconte].
+Il enregistre [quoi] et affiche d'abord [quoi].
+Nombre d'utilisateurs : [x]. Données sensibles : [oui ou non, lesquelles].
+Pas dans cette version : [ce qui peut attendre].
+Réussi si : quelqu'un qui ne l'a jamais vu réussit [tâche] sans explication ; une saisie vide ne casse rien ; je retrouve une fiche en moins de 10 secondes.
+
+Dis-moi en 5 lignes ce que tu vas construire et ce que ça coûtera à faire tourner, puis attends mon accord.</pre></div>
+<p>Décris le déclencheur, la fin, et surtout ce qui doit se passer quand ça rate.</p>
+<div class="copie"><header><span>Une automatisation</span><button type="button">Copier</button></header><pre>Résultat : quand [événement], [ce qui doit exister à la fin] est prêt dans [outil], sans que j'intervienne.
+
+Volume : [x] par semaine. Exemple réel d'entrée : [colle]. Exemple de sortie parfaite : [colle].
+Jamais sans mon accord : [envoyer, payer, supprimer].
+Si une information manque : ne devine pas, préviens-moi sur [canal] avec le lien.
+Réussi si : un même événement n'est jamais traité deux fois ; je vois en une ligne ce qui a été fait.</pre></div>
+<h3>Analyser et décider</h3>
+<p>Le résultat n'est pas un tableau, c'est la décision qu'il permet.</p>
+<div class="copie"><header><span>Lire mes chiffres</span><button type="button">Copier</button></header><pre>Résultat : je sais en 2 minutes quoi changer ce mois-ci dans [activité].
+
+Fichier joint : [nom]. Colonnes importantes : [explique]. Période : [dates]. Ce que je soupçonne : [hypothèse], et tu as le droit de me contredire.
+Forme : 3 constats, chacun avec le calcul et les lignes concernées, puis une seule action conseillée.
+Limites : si une donnée est douteuse, dis-le avant de conclure. Ne confonds pas « arrive en même temps » et « est la cause ».
+Réussi si : je peux vérifier chaque chiffre dans mon fichier.</pre></div>
+<h3>Améliorer ta façon de demander</h3>
+<p>Colle une vraie demande qui a mal tourné. C'est l'exercice qui fait progresser le plus vite.</p>
+<div class="copie"><header><span>Autopsie d'un prompt raté</span><button type="button">Copier</button></header><pre>Voici ma demande : [colle]. Voici ce que j'ai reçu : [colle]. Voici ce que je voulais : [explique].
+
+Liste chaque supposition que l'IA a dû faire, et la phrase qui l'aurait évitée. Réécris ma demande en décrivant seulement le résultat. Termine par les 3 informations que j'oublie et que je devrais toujours donner.</pre></div>
+<p>À faire une fois, puis à coller au début de tes demandes ou dans les instructions d'un projet.</p>
+<div class="copie"><header><span>Ma fiche de contexte</span><button type="button">Copier</button></header><pre>Pose-moi 8 questions, une par une, pour écrire ma fiche de contexte : activité, clients, offre, ton, mots interdits, exemples aimés, limites, ce que je corrige toujours.
+
+Ensuite, écris-la en moins de 250 mots, sous forme de faits et de règles avec leur raison. Retire tout ce qui serait vrai pour n'importe quelle entreprise.</pre></div>
+<div class="suite"><button type="button" data-t="exemple">Suite : Exemple complet</button></div></section>
+<section class="tab" id="exemple" role="tabpanel" aria-labelledby="t-exemple">
+<h2>Exemple complet</h2>
+<p>Une coach sportive veut un document d'accueil pour ses nouveaux clients. C'est un exemple pour te montrer le déroulé, pas un cas client.</p>
+<div class="etape"><b>1</b><h3>Sa demande de départ</h3></div>
+<div class="copie"><header><span>Trop vague</span><button type="button">Copier</button></header><pre>Fais un PDF de bienvenue moderne et motivant. Commence par une introduction, puis ma méthode, puis des conseils nutrition.</pre></div>
+<p>Elle dicte un plan, mais ne dit ni pour qui, ni pour quoi faire.</p>
+<div class="etape"><b>2</b><h3>Les questions du skill</h3></div>
+<p>Avec <code>/brief</code>, Claude demande par exemple : quand le client reçoit-il le document ? Que doit-il avoir fait avant la première séance ? Quelles questions reviennent toujours ?</p>
+<div class="etape"><b>3</b><h3>Ses réponses</h3></div>
+<div class="copie"><header><span>Ce qu'elle écrit</span><button type="button">Copier</button></header><pre>1. Juste après le paiement, sur son téléphone.
+2. Remplir le questionnaire santé, préparer une tenue, repérer l'adresse.
+3. « Je mange quoi avant ? », « Et si je dois annuler ? »
+4. Choisis.
+5. Pas de conseil médical ni de régime : je ne suis pas diététicienne.</pre></div>
+<div class="etape"><b>4</b><h3>Le brief validé</h3></div>
+<div class="copie"><header><span>Ce que Claude lui montre</span><button type="button">Copier</button></header><pre>Résultat : une page lisible sur téléphone, qui met le client en état d'arriver prêt à la première séance.
+Contenu obligatoire : 3 choses à faire avant, adresse, règle d'annulation, réponse aux 2 questions fréquentes.
+Limites : aucun conseil médical, aucun régime.
+C'est réussi si : le client sait quoi faire en 30 secondes ; la règle d'annulation est visible sans défiler longtemps ; le lien du questionnaire fonctionne.
+Mes hypothèses : une seule page, tutoiement, ta photo en haut.</pre></div>
+<p>Le « PDF motivant » est devenu une page utile de 30 secondes. La nutrition a disparu : elle n'aidait pas le client à arriver prêt.</p>
+<div class="etape"><b>5</b><h3>Elle garde la leçon</h3></div>
+<p>Elle corrige une hypothèse (vouvoiement), lance, puis demande à Claude d'ajouter cette règle à sa fiche de contexte.</p>
+<div class="suite"><button type="button" data-t="blocages">Suite : Si ça bloque</button></div></section>
+<section class="tab" id="blocages" role="tabpanel" aria-labelledby="t-blocages">
+<h2>Si ça bloque</h2>
+<details><summary>Claude commence sans poser de questions</summary><div><p>Appelle le skill par son nom : <code>/brief</code> dans Claude Code, « utilise le skill brief » dans l'application. Vérifie aussi qu'il est activé dans ta liste.</p></div></details>
+<details><summary>Il pose trop de questions</summary><div><p>Réponds « garde les 3 qui changent le plus le résultat, choisis pour le reste ». Pour une petite demande, n'utilise pas le skill.</p></div></details>
+<details><summary>Le ZIP est refusé</summary><div><p>Envoie le fichier d'origine, sans le décompresser ni le renommer. Sur Mac, Safari décompresse parfois tout seul : télécharge avec un autre navigateur.</p></div></details>
+<details><summary>La page Skills est grisée</summary><div><p>Dans Settings, Capabilities, active <strong>Code execution and file creation</strong>. Sur un compte d'entreprise, c'est l'administrateur qui décide. En attendant, utilise la version à coller de l'onglet Démarrer.</p></div></details>
+<details><summary>Le résultat est bon, mais pas à mon goût</summary><div><p>Il manque une référence. Donne un exemple que tu aimes et un que tu détestes, avec une raison pour chacun. « J'aime parce qu'il y a peu de texte » suffit.</p></div></details>
+<details><summary>Je corrige toujours la même chose</summary><div><p>Cette correction n'a rien à faire dans la conversation : mets-la dans ta fiche de contexte, dans les instructions du projet, ou dans le skill.</p></div></details>
+<details><summary>La conversation part dans tous les sens</summary><div><p>Demande « réécris le brief avec tout ce qu'on a décidé », copie-le, ouvre une nouvelle conversation et recommence avec lui seul.</p></div></details>
+<div class="suite"><button type="button" data-t="ressources">Suite : Ressources</button></div></section>
+<section class="tab" id="ressources" role="tabpanel" aria-labelledby="t-ressources">
+<h2>Ressources</h2>
+<h3>Le skill</h3>
+<ul class="liens">
+<li><a href="/guides/fichiers/prompt/skill-brief.zip">skill-brief.zip</a><span>Le skill de la vidéo, à installer ou à modifier.</span></li>
+<li><a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude">Utiliser les skills dans Claude</a><span>En anglais. L'aide officielle, si un menu a changé de place.</span></li>
+</ul>
+<h3>Pour aller plus loin</h3>
+<ul class="liens">
+<li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices">Les conseils d'Anthropic</a><span>En anglais. La source : clarté, contexte, exemples, et quand donner les étapes.</span></li>
+<li><a href="/guides/apprendre">Mon guide Apprendre</a><span>Pour que Claude tire une méthode d'une vidéo YouTube.</span></li>
+<li><a href="/guides/ultracode">Mon guide Ultracode</a><span>Une fois le brief clair, pour confier une grosse tâche à plusieurs agents.</span></li>
+<li><a href="/ressources/guide-claude">Mon guide complet de Claude</a><span>Les offres, les modèles et les bases.</span></li>
+</ul>
+</section>
+
+</main>
+<footer><div class="w">
+<p><strong>Tu bloques ?</strong> Réponds au mail qui t'a amené ici, je lis tout. Ou pose ta question sur <a href="https://discord.com/invite/Mvq8UNaRQf?src=guide-prompt">le Discord</a> : j'y réponds en direct chaque samedi à 18 h.</p>
+<p><strong>Tu veux que ce soit installé chez toi ?</strong> <a href="https://cal.com/igor-sautier/audit-des-taches-automatisables">Réserve 30 minutes avec moi</a>.</p>
+<p class="petit">Guide vérifié le 20 décembre 2026. © Igor Sautier, Nevios · <a href="/mentions-legales">Mentions légales</a></p>
+</div></footer>
+<script>
+(function(){
+document.documentElement.classList.add('js');
+var b=[].slice.call(document.querySelectorAll('[role=tab]')),s=[].slice.call(document.querySelectorAll('section.tab'));
+function go(id,scroll){
+  var el=id&&document.getElementById(id),sec=el&&el.closest('section.tab');
+  if(!sec){sec=s[0];el=null}
+  s.forEach(function(x){x.hidden=x!==sec});
+  b.forEach(function(x){var on=x.dataset.t===sec.id;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;
+    if(on){var p=x.parentNode;p.scrollLeft=x.offsetLeft-p.offsetLeft-20}});
+  if(scroll){(el||sec).scrollIntoView()}
+}
+function open(id){history.pushState(null,'','#'+id);go(id,true)}
+b.forEach(function(x,i){x.onclick=function(){open(x.dataset.t)};
+  x.onkeydown=function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){var n=b[(i+d+b.length)%b.length];n.focus();open(n.dataset.t)}}});
+[].forEach.call(document.querySelectorAll('.suite button'),function(x){x.onclick=function(){open(x.dataset.t)}});
+window.addEventListener('popstate',function(){go(location.hash.slice(1),true)});
+window.addEventListener('hashchange',function(){go(location.hash.slice(1),true)});
+go(location.hash.slice(1),!!location.hash);
+[].forEach.call(document.querySelectorAll('.copie button'),function(x){x.onclick=function(){
+  var pre=x.closest('.copie').querySelector('pre'),t=pre.textContent;
+  function ok(){x.textContent='Copié';setTimeout(function(){x.textContent='Copier'},1600)}
+  function sel(){var r=document.createRange();r.selectNodeContents(pre);var g=getSelection();g.removeAllRanges();g.addRange(r);try{document.execCommand('copy')?ok():0}catch(e){}}
+  navigator.clipboard?navigator.clipboard.writeText(t).then(ok,sel):sel();
+}});
+})();
+</script>
+</body>
+</html>

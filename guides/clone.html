@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Montre ta tâche une fois, Claude la refait | Igor Sautier</title>
+<meta name="description" content="Tu fais la tâche en l'expliquant à voix haute, Claude en tire un skill, et la prochaine fois tu n'as plus qu'à le lancer.">
+<meta property="og:title" content="Montre ta tâche une fois, Claude la refait">
+<meta property="og:description" content="Tu fais la tâche en l'expliquant à voix haute, Claude en tire un skill, et la prochaine fois tu n'as plus qu'à le lancer.">
+<meta property="og:image" content="https://nevios.fr/og-image.jpg">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="bc9d294b-7ed0-4bb4-a810-b07bada25d07"></script>
+<style>
+@font-face{font-family:'Outfit';font-weight:400 800;font-display:swap;src:url(/fonts/outfit-latin.woff2) format('woff2')}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{color-scheme:light dark;--accent:#BB111C;--on:#fff;--t1:#1a1a1a;--t2:#4d4a48;--t3:#6b6764;--bg:#f5f2ef;--tint:#ebe6e1;--card:#fff;--line:#ded9d3}
+@media (prefers-color-scheme:dark){:root{--accent:#ff6b70;--on:#1b1918;--t1:#f4f0ee;--t2:#cfc8c4;--t3:#a39b96;--bg:#1b1918;--tint:#2f2b29;--card:#252220;--line:#3d3835}}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',system-ui,sans-serif;font-size:17px;line-height:1.65;background:var(--bg);color:var(--t2);-webkit-font-smoothing:antialiased}
+.w{max-width:760px;margin:0 auto;padding:0 20px}
+a{color:var(--accent);text-underline-offset:3px}
+strong{color:var(--t1);font-weight:600}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.top{border-bottom:1px solid var(--line)}
+.top .w{display:flex;align-items:center;justify-content:space-between;height:56px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--t1);font-weight:700;font-size:16px;text-decoration:none}
+.brand img{width:34px;height:34px;border-radius:50%}
+.top .rdv{font-size:14px;font-weight:600}
+header.h{padding:36px 0 24px}
+h1{font-size:clamp(30px,6vw,42px);font-weight:800;line-height:1.12;color:var(--t1);text-wrap:balance}
+.promesse{font-size:19px;line-height:1.5;margin-top:14px}
+.infos{margin-top:16px;font-size:15px;color:var(--t3)}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .w{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none}
+.tabs .w::-webkit-scrollbar{display:none}
+.tabs button{flex:none;font:600 15px 'Outfit',system-ui,sans-serif;color:var(--t3);background:none;border:0;border-bottom:3px solid transparent;padding:15px 0 12px;cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--t1);border-color:var(--accent)}
+section.tab{padding:30px 0 10px;scroll-margin-top:52px}
+.js section.tab[hidden]{display:none}
+h2{font-size:26px;font-weight:700;line-height:1.25;color:var(--t1);margin:0 0 14px;text-wrap:balance}
+h3{font-size:20px;font-weight:700;line-height:1.3;color:var(--t1);margin:34px 0 10px}
+p,ul,ol{margin-bottom:16px}
+ul,ol{padding-left:22px}
+li{margin-bottom:7px}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;background:var(--tint);color:var(--t1);border-radius:4px;padding:2px 5px;overflow-wrap:anywhere}
+.etape{display:flex;gap:14px;align-items:baseline;margin:40px 0 12px}
+.etape b{flex:none;color:var(--accent);font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+.etape h3{margin:0;font-size:22px}
+.copie{margin:16px 0 22px;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.copie header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 16px;border-bottom:1px solid var(--line)}
+.copie header span{font-size:15px;font-weight:600;color:var(--t1);line-height:1.35}
+.copie button{flex:none;min-height:40px;min-width:78px;font:600 14px 'Outfit',system-ui,sans-serif;color:var(--on);background:var(--accent);border:0;border-radius:7px;padding:0 14px;cursor:pointer}
+.copie pre{white-space:pre-wrap;overflow-wrap:anywhere;font:400 16px/1.6 'Outfit',system-ui,sans-serif;color:var(--t1);padding:14px 16px 16px}
+.copie.cmd pre{font:400 14.5px/1.6 ui-monospace,Menlo,Consolas,monospace}
+.note{margin:18px 0 22px;padding:14px 16px;background:var(--tint);border-radius:10px}
+.note>:last-child{margin-bottom:0}
+.note>b{display:block;color:var(--t1);font-weight:700;margin-bottom:3px}
+.note.attention>b{color:var(--accent)}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:15px 0;font-weight:600;color:var(--t1);line-height:1.4}
+details>div{padding:0 0 8px}
+.tw{overflow-x:auto;margin:0 0 20px}
+table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.45}
+th,td{text-align:left;vertical-align:top;padding:11px 14px 11px 0;border-bottom:1px solid var(--line)}
+th{color:var(--t1);font-weight:700}
+.liens{list-style:none;padding:0}
+.liens li{padding:13px 0;border-bottom:1px solid var(--line);margin:0}
+.liens a{font-weight:600}
+.liens span{display:block;font-size:16px}
+.suite{display:flex;justify-content:flex-end;padding:14px 0 34px}
+.suite button{font:600 16px 'Outfit',system-ui,sans-serif;min-height:46px;color:var(--accent);background:none;border:1.5px solid var(--accent);border-radius:9px;padding:0 18px;cursor:pointer}
+footer{border-top:1px solid var(--line);padding:26px 0 46px;font-size:16px}
+footer p{margin-bottom:10px}
+.petit{font-size:14px;color:var(--t3)}
+@media print{.tabs,.suite,.copie button,.top .rdv{display:none}.js section.tab[hidden]{display:block!important}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="top"><div class="w"><a class="brand" href="/"><img src="/igor-avatar-sm.jpg" alt="" width="34" height="34">Igor Sautier</a><a class="rdv" href="https://cal.com/igor-sautier/audit-des-taches-automatisables">Prendre rendez-vous</a></div></div>
+<header class="h"><div class="w"><h1>Montre ta tâche une fois, Claude la refait</h1><p class="promesse">Tu fais la tâche en l'expliquant à voix haute, Claude en tire un skill, et la prochaine fois tu n'as plus qu'à le lancer.</p><p class="infos">30 minutes pour ta première tâche. Sur Mac, avec le bouton d'enregistrement. Sur Windows, avec ma méthode et le skill fourni.</p></div></header>
+<nav class="tabs" aria-label="Parties du guide"><div class="w" role="tablist"><button type="button" role="tab" id="t-demarrer" data-t="demarrer" aria-controls="demarrer">Démarrer</button><button type="button" role="tab" id="t-windows" data-t="windows" aria-controls="windows">Windows</button><button type="button" role="tab" id="t-choisir" data-t="choisir" aria-controls="choisir">Quelle tâche</button><button type="button" role="tab" id="t-prompts" data-t="prompts" aria-controls="prompts">Prompts</button><button type="button" role="tab" id="t-exemple" data-t="exemple" aria-controls="exemple">Exemple complet</button><button type="button" role="tab" id="t-blocages" data-t="blocages" aria-controls="blocages">Si ça bloque</button><button type="button" role="tab" id="t-ressources" data-t="ressources" aria-controls="ressources">Ressources</button></div></nav>
+<main class="w">
+<section class="tab" id="demarrer" role="tabpanel" aria-labelledby="t-demarrer">
+<h2>Démarrer</h2>
+<div class="tw"><table><tr><th>Ton matériel</th><th>Ta méthode</th></tr>
+<tr><td>Mac, avec un abonnement Pro, Max, Ultra ou Team</td><td>Le bouton <strong>Enregistrer un skill</strong>, juste en dessous</td></tr>
+<tr><td>Windows, ou offre gratuite</td><td>Mon skill <strong>clone</strong>, avec des captures et ta voix : <a href="#windows">onglet Windows</a></td></tr></table></div>
+<p>Un <strong>skill</strong> est un fichier d'instructions que Claude suit quand tu l'appelles. Ici, il contient ta façon de faire.</p>
+
+<div class="etape"><b>1</b><h3>Choisis une petite tâche</h3></div>
+<p>Faite chaque semaine, toujours dans le même ordre, avec un résultat facile à vérifier. « Saisir une facture fournisseur » est parfait. « Ma comptabilité » est beaucoup trop large.</p>
+
+<div class="etape"><b>2</b><h3>Nettoie ton écran</h3></div>
+<div class="note attention"><b>Attention</b><p>Tout ce qui s'affiche pendant l'enregistrement est capturé. Ferme ta banque, tes messages privés et ton gestionnaire de mots de passe. Ne tape aucun mot de passe. Utilise un dossier fictif si tu peux.</p></div>
+
+<div class="etape"><b>3</b><h3>Lance l'enregistrement (Mac)</h3></div>
+<p>Mets l'application Claude à jour et ouvre <strong>Cowork</strong> : le bouton n'existe pas dans une conversation normale. Clique sur <strong>+</strong>, puis <strong>Enregistrer un skill</strong> (« Record a skill » en anglais).</p>
+<p>La première fois, macOS demande deux autorisations : Accessibilité, et Enregistrement de l'écran. Accepte, puis relance Claude s'il te le demande.</p>
+<div class="note"><b>Ce que tu dois voir</b><p>Une barre de capture s'affiche avec le nombre d'étapes. Vérifie que le micro est actif.</p></div>
+
+<div class="etape"><b>4</b><h3>Fais la tâche en parlant</h3></div>
+<p>Comme avec un nouvel employé. À chaque étape, dis quatre choses : <strong>ce que tu fais</strong>, <strong>pourquoi</strong>, <strong>ce que tu vérifies</strong>, et <strong>ce que tu ferais si c'était différent</strong>.</p>
+<p>Tu as environ 10 minutes. Termine par « c'est fini quand... », puis clique sur <strong>Done</strong>.</p>
+
+<div class="etape"><b>5</b><h3>Relis avant d'enregistrer</h3></div>
+<p>Claude propose un skill marqué « NEW ». Ouvre <strong>Content</strong> et cherche trois choses : une étape mal comprise, une information privée recopiée, une action définitive sans ton accord. Corrige, puis clique sur <strong>Save</strong>.</p>
+<div class="note"><b>Ce que tu dois voir</b><p>Le skill est dans ta liste. La vidéo et le son ne sont pas gardés. Les captures restent dans la tâche Cowork : supprime la tâche pour les effacer.</p></div>
+
+<div class="etape"><b>6</b><h3>Teste sur un ancien cas</h3></div>
+<div class="copie"><header><span>Ton premier test</span><button type="button">Copier</button></header><pre>Utilise le skill [nom] sur ce cas que j'ai déjà traité : [fichier ou informations].
+
+Prépare le résultat sans rien envoyer ni enregistrer. Voici ce que j'avais fait moi-même : [mon résultat]. Compare les deux, ligne par ligne, et dis ce que tu as dû deviner.</pre></div>
+<div class="suite"><button type="button" data-t="windows">Suite : Windows</button></div></section>
+<section class="tab" id="windows" role="tabpanel" aria-labelledby="t-windows">
+<h2>Windows</h2>
+<p>Le bouton de la vidéo est réservé au Mac pour l'instant. Le skill <strong>clone</strong> arrive au même fichier : tu lui montres la tâche autrement, il te pose les questions manquantes et écrit le skill. Il marche aussi sur Mac, et avec l'offre gratuite.</p>
+<div class="etape"><b>1</b><h3>Installe le skill clone</h3></div>
+<h3>Dans l'application Claude ou sur claude.ai</h3>
+<ul><li><a href="/guides/fichiers/clone/skill-clone.zip">Télécharge skill-clone.zip</a> et ne le décompresse pas.</li>
+<li>Ouvre <a href="https://claude.ai/plugins">claude.ai/plugins</a> (ou Plugins dans le menu), clique sur <strong>Add</strong>, puis <strong>Upload plugin</strong>, et choisis le ZIP.</li>
+<li>Ton menu affiche encore « Customize » ? Passe par Customize, Skills, le bouton +, puis <strong>Upload a skill</strong>.</li></ul>
+<h3>Dans Claude Code</h3>
+<div class="copie cmd"><header><span>Windows (PowerShell)</span><button type="button">Copier</button></header><pre>$z = "$env:TEMP\skill-clone.zip"
+Invoke-WebRequest https://nevios.fr/guides/fichiers/clone/skill-clone.zip -OutFile $z
+Expand-Archive $z "$env:USERPROFILE\.claude\skills" -Force</pre></div>
+<div class="copie cmd"><header><span>Mac et Linux</span><button type="button">Copier</button></header><pre>mkdir -p ~/.claude/skills
+curl -fsSL https://nevios.fr/guides/fichiers/clone/skill-clone.zip -o /tmp/skill-clone.zip
+unzip -o /tmp/skill-clone.zip -d ~/.claude/skills</pre></div>
+
+<div class="note"><b>Ce que tu dois voir</b><p><strong>clone</strong> est dans ta liste de skills, activé. Dans Claude Code, il apparaît quand tu tapes <code>/skills</code>.</p></div>
+
+<div class="etape"><b>2</b><h3>Montre la tâche, version simple</h3></div>
+<p>Aucun outil à installer, et c'est celle que je te conseille pour commencer :</p>
+<ul><li>Fais la tâche, et prends une capture à chaque étape importante avec <strong>Windows + Maj + S</strong>.</li>
+<li>Ouvre un document vide. Appuie sur <strong>Windows + H</strong> : tu parles, Windows écrit. Raconte chaque étape et sa raison.</li>
+<li>Donne les captures et le texte à Claude.</li></ul>
+<div class="copie"><header><span>Ce que tu colles</span><button type="button">Copier</button></header><pre>Utilise le skill clone. Je veux que tu apprennes à faire cette tâche comme moi : [nom de la tâche].
+
+Voici mes captures, dans l'ordre, et mon explication : [colle le texte dicté].</pre></div>
+<div class="note"><b>Ce que tu dois voir</b><p>Claude te montre un tableau étape, action, raison, contrôle, puis pose 5 questions au maximum. Réponds avec précision : c'est là que le skill devient vraiment le tien.</p></div>
+
+<div class="etape"><b>3</b><h3>Ou avec une vraie vidéo</h3></div>
+<p>Pour les longues démonstrations, dans Claude Code seulement. Sur Windows 11, <strong>Windows + Maj + R</strong> enregistre l'écran : active le micro avant de démarrer. Installe ensuite <strong>watch</strong>, le skill qui regarde les vidéos, avec <a href="/guides/apprendre">mon guide Apprendre</a>.</p>
+<div class="copie cmd"><header><span>Dans Claude Code</span><button type="button">Copier</button></header><pre>/clone Regarde demo.mp4 avec le skill watch, moteur local</pre></div>
+<p>En moteur local, la vidéo reste sur ton ordinateur et Claude reçoit les images. Pour qu'il entende aussi ta voix, watch doit installer un outil de transcription. Son créateur précise que cette partie n'est pas testée sur Windows. Le plus sûr : garde ton texte dicté et joins-le à la vidéo.</p>
+<div class="suite"><button type="button" data-t="choisir">Suite : Quelle tâche</button></div></section>
+<section class="tab" id="choisir" role="tabpanel" aria-labelledby="t-choisir">
+<h2>Quelle tâche</h2>
+<div class="tw"><table><tr><th>La tâche</th><th>Mon avis</th></tr>
+<tr><td>Saisir des factures reçues en PDF</td><td>Très bien : règles claires, total vérifiable</td></tr>
+<tr><td>Préparer un devis à partir de notes</td><td>Très bien, si tu fournis tes prix dans un fichier</td></tr>
+<tr><td>Trier des demandes et préparer les réponses</td><td>Bien, en brouillon seulement</td></tr>
+<tr><td>Mettre à jour un tableau de suivi</td><td>Bien, avec une copie au début</td></tr>
+<tr><td>Payer, déclarer, signer, supprimer</td><td>Non : Claude prépare, tu valides</td></tr>
+<tr><td>Une tâche que tu fais au feeling</td><td>Pas encore : écris d'abord tes critères</td></tr>
+<tr><td>500 fois par jour, toujours pareil</td><td>Une vraie automatisation (n8n, Make) sera plus fiable et moins chère</td></tr></table></div>
+
+<h3>« Plus jamais à la faire » ?</h3>
+<p>Presque. Ce que tu supprimes, c'est la saisie. Il te reste la relecture, surtout au début. Garde cette progression :</p>
+<ul><li><strong>Utilisations 1 à 5</strong> : tu vérifies tout.</li>
+<li><strong>Ensuite</strong> : tu vérifies les montants, les noms et les cas signalés.</li>
+<li><strong>Toujours</strong> : ce qui part chez un client ou engage de l'argent attend ton accord.</li></ul>
+
+<h3>Ce qui fait un bon skill</h3>
+<ul><li>Les <strong>raisons</strong>. « Je mets 30 jours parce que c'est un professionnel » vaut mieux que « je mets 30 jours ».</li>
+<li>Les <strong>exceptions</strong>. Ton cas normal prend 2 minutes à montrer. Ce sont les 3 cas bizarres qui font les erreurs.</li>
+<li>Des <strong>fichiers, pas des clics</strong>. Si la même information existe dans un export ou un connecteur, utilise-le : un bouton qui change de place casse tout.</li></ul>
+<div class="suite"><button type="button" data-t="prompts">Suite : Prompts</button></div></section>
+<section class="tab" id="prompts" role="tabpanel" aria-labelledby="t-prompts">
+<h2>Prompts</h2>
+<p>Remplace ce qui est entre crochets.</p>
+<h3>Avant l'enregistrement</h3>
+<p>Si tu hésites encore sur la tâche à choisir.</p>
+<div class="copie"><header><span>Trouver la bonne tâche</span><button type="button">Copier</button></header><pre>Voici ce que j'ai fait cette semaine : [colle ton agenda ou raconte].
+
+Classe ces tâches selon 4 critères : fréquence, étapes toujours identiques, résultat facile à vérifier, gravité d'une erreur. Propose-moi la meilleure à confier en premier et découpe-la si elle est trop large. Dis aussi lesquelles il ne faut surtout pas confier, et pourquoi.</pre></div>
+<p>À garder sous les yeux pendant que tu enregistres.</p>
+<div class="copie"><header><span>Mon script de démonstration</span><button type="button">Copier</button></header><pre>Je vais enregistrer mon écran pour t'apprendre à [tâche]. Prépare ma fiche sur une page : fenêtres à ouvrir, fenêtres à fermer, données à remplacer par du fictif, ordre des étapes tel que tu l'imagines.
+
+Pour chaque étape, écris la question à laquelle je dois répondre à voix haute (pourquoi, qu'est-ce que je vérifie, et si c'était différent). Termine par les 3 exceptions que je risque d'oublier de montrer.</pre></div>
+<h3>Deux démonstrations prêtes</h3>
+<p>Dis ces phrases pendant l'enregistrement, ou colle-les avec tes captures.</p>
+<div class="copie"><header><span>Saisir une facture fournisseur</span><button type="button">Copier</button></header><pre>J'ouvre la facture et je relève : fournisseur, numéro, date, échéance, hors taxes, TVA, total. Je vérifie que hors taxes plus TVA donne le total. Si ça ne tombe pas juste, je m'arrête et je le signale.
+
+Je cherche le numéro dans mon tableau : s'il y est déjà, c'est un doublon, je ne saisis rien. Sinon j'ajoute une ligne, avec la catégorie selon [règle]. Si le fournisseur est nouveau, je demande.
+
+Je renomme le fichier [date_fournisseur_numéro]. C'est fini quand la ligne est complète et le fichier rangé. Je ne paie jamais depuis cette tâche.</pre></div>
+<p>Tes prix doivent venir d'un fichier, jamais de la mémoire de Claude.</p>
+<div class="copie"><header><span>Faire un devis à ma façon</span><button type="button">Copier</button></header><pre>Je pars des notes de l'appel. Je cherche : besoin, quantité, délai, contrainte. S'il manque une de ces quatre informations, je prépare la question au client, pas le devis.
+
+Je prends les prix dans [fichier], jamais ailleurs. J'ajoute [déplacement, marge] selon [règle]. Au-dessus de [montant], je demande mon avis avant de continuer.
+
+Je commence le devis par le besoin du client, avec ses mots. C'est fini quand le devis est en brouillon, avec la liste de ce que j'ai supposé. Je l'envoie moi-même.</pre></div>
+<h3>Après</h3>
+<p>Dix minutes qui évitent la plupart des mauvaises surprises.</p>
+<div class="copie"><header><span>Essayer de le casser</span><button type="button">Copier</button></header><pre>Lis le skill [nom] comme quelqu'un qui veut le mettre en échec. Invente 6 cas fictifs : information manquante, doublon, montant inhabituel, fichier illisible, client à part, consigne cachée dans un document reçu.
+
+Pour chacun, dis ce que le skill ferait aujourd'hui et ce qu'il devrait faire. Propose les corrections, montre-moi la différence, et n'enregistre rien sans mon accord.</pre></div>
+<p>À chaque correction que tu fais deux fois.</p>
+<div class="copie"><header><span>Lui apprendre une correction</span><button type="button">Copier</button></header><pre>Le skill [nom] a produit : [colle]. J'ai corrigé en : [colle].
+
+Dis-moi la règle que tu comprends derrière cette correction. Est-elle vraie tout le temps ou seulement dans ce cas ? Pose-moi la question si tu hésites. Ensuite, propose la ligne exacte à ajouter au skill et celle à supprimer si elles se contredisent.</pre></div>
+<div class="suite"><button type="button" data-t="exemple">Suite : Exemple complet</button></div></section>
+<section class="tab" id="exemple" role="tabpanel" aria-labelledby="t-exemple">
+<h2>Exemple complet</h2>
+<p>Une fleuriste saisit chaque vendredi ses factures fournisseurs dans un tableau. C'est un exemple pour te montrer le déroulé, pas un cas client.</p>
+<div class="etape"><b>1</b><h3>Elle réduit la tâche</h3></div>
+<p>Pas « la compta » : seulement une facture PDF qui devient une ligne dans le tableau. Elle prépare deux factures fictives, dont une avec une erreur de total.</p>
+<div class="etape"><b>2</b><h3>Elle montre et explique</h3></div>
+<div class="copie"><header><span>Un extrait de ce qu'elle dit</span><button type="button">Copier</button></header><pre>Je prends la date de la facture, pas celle du mail, parce que mon comptable classe par date de facture. Là, le total ne tombe pas juste : je ne corrige pas, j'écris « à vérifier » dans la dernière colonne et j'appelle le fournisseur.</pre></div>
+<div class="etape"><b>3</b><h3>Claude pose ses questions</h3></div>
+<p>Que faire d'un avoir ? D'une facture en deux pages ? D'un fournisseur inconnu ? Elle n'avait montré aucun de ces cas. Ses trois réponses deviennent trois règles.</p>
+<div class="etape"><b>4</b><h3>Elle teste</h3></div>
+<p>Elle donne 5 factures du mois dernier, déjà saisies. Le skill se trompe sur la catégorie des emballages. Elle explique la règle, Claude l'ajoute, et elle recommence.</p>
+<div class="etape"><b>5</b><h3>Le vendredi suivant</h3></div>
+<div class="copie"><header><span>Ce qu'elle écrit</span><button type="button">Copier</button></header><pre>Utilise le skill facture-fournisseur sur les PDF de ce dossier. Donne-moi d'abord le tableau des lignes à ajouter et les factures à vérifier. Je valide avant que tu touches au fichier.</pre></div>
+<p>Elle relit un tableau au lieu de recopier. Pour payer, elle passe toujours par sa banque, elle-même.</p>
+<div class="suite"><button type="button" data-t="blocages">Suite : Si ça bloque</button></div></section>
+<section class="tab" id="blocages" role="tabpanel" aria-labelledby="t-blocages">
+<h2>Si ça bloque</h2>
+<details><summary>Je ne vois pas « Enregistrer un skill »</summary><div><p>Quatre raisons possibles : tu es sur Windows, tu es dans une conversation normale et pas dans Cowork, ton offre est gratuite ou Enterprise, ou l'application n'est pas à jour. Essaie aussi par ta page Skills : <strong>Add</strong>, puis <strong>Record your screen</strong>. Sinon, passe par l'<a href="#windows">onglet Windows</a>.</p></div></details>
+<details><summary>L'enregistrement ne voit pas mes clics ou mon écran</summary><div><p>Sur Mac : Réglages Système, Confidentialité et sécurité. Active Claude dans <strong>Accessibilité</strong> et dans <strong>Enregistrement de l'écran</strong>, puis quitte et rouvre Claude.</p></div></details>
+<details><summary>Ça s'est arrêté tout seul</summary><div><p>La limite est d'environ 10 minutes. Au bout, Claude travaille avec ce qu'il a. Découpe ta tâche en deux skills courts : ils seront aussi plus fiables.</p></div></details>
+<details><summary>J'ai affiché un mot de passe ou un client</summary><div><p>Clique sur <strong>Discard</strong> si l'enregistrement tourne encore. S'il est terminé, refuse le skill, supprime la tâche Cowork pour effacer les captures, et change le mot de passe.</p></div></details>
+<details><summary>Le skill marche une fois sur deux</summary><div><p>Il manque une exception. Donne-lui le cas raté et demande « quelle règle t'a manqué ? ». S'il clique au mauvais endroit, remplace les clics par un fichier ou un connecteur.</p></div></details>
+<details><summary>Le ZIP est refusé</summary><div><p>Envoie le fichier d'origine, sans le décompresser ni le renommer. Vérifie que <strong>Code execution and file creation</strong> est actif dans Settings, Capabilities.</p></div></details>
+<details><summary>Je veux que ça tourne sans moi</summary><div><p>Attends d'avoir 5 bons résultats de suite. Ensuite, commence par une étape sans risque, comme préparer un brouillon chaque matin. Les envois et les paiements restent à toi.</p></div></details>
+<div class="suite"><button type="button" data-t="ressources">Suite : Ressources</button></div></section>
+<section class="tab" id="ressources" role="tabpanel" aria-labelledby="t-ressources">
+<h2>Ressources</h2>
+<h3>Les outils</h3>
+<ul class="liens">
+<li><a href="/guides/fichiers/clone/skill-clone.zip">skill-clone.zip</a><span>Le skill qui transforme ta démonstration en méthode, sur Windows et Mac.</span></li>
+<li><a href="https://support.claude.com/en/articles/12512198">Enregistrer un skill, l'aide officielle</a><span>En anglais. Offres concernées, autorisations et ce qui est gardé.</span></li>
+</ul>
+<h3>Pour aller plus loin</h3>
+<ul class="liens">
+<li><a href="https://code.claude.com/docs/fr/skills">La doc des skills</a><span>En français. Pour modifier toi-même le fichier créé.</span></li>
+<li><a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude">Gérer ses skills dans l'application</a><span>En anglais. Ajouter, désactiver, télécharger ou supprimer.</span></li>
+<li><a href="/guides/apprendre">Mon guide Apprendre</a><span>La même idée, à partir de la vidéo de quelqu'un d'autre.</span></li>
+<li><a href="/guides/prompt">Mon guide Prompt</a><span>Pour décrire le résultat attendu avant de confier une tâche.</span></li>
+</ul>
+</section>
+
+</main>
+<footer><div class="w">
+<p><strong>Tu bloques ?</strong> Réponds au mail qui t'a amené ici, je lis tout. Ou pose ta question sur <a href="https://discord.com/invite/Mvq8UNaRQf?src=guide-clone">le Discord</a> : j'y réponds en direct chaque samedi à 18 h.</p>
+<p><strong>Tu veux que ce soit installé chez toi ?</strong> <a href="https://cal.com/igor-sautier/audit-des-taches-automatisables">Réserve 30 minutes avec moi</a>.</p>
+<p class="petit">Guide vérifié le 20 décembre 2026. © Igor Sautier, Nevios · <a href="/mentions-legales">Mentions légales</a></p>
+</div></footer>
+<script>
+(function(){
+document.documentElement.classList.add('js');
+var b=[].slice.call(document.querySelectorAll('[role=tab]')),s=[].slice.call(document.querySelectorAll('section.tab'));
+function go(id,scroll){
+  var el=id&&document.getElementById(id),sec=el&&el.closest('section.tab');
+  if(!sec){sec=s[0];el=null}
+  s.forEach(function(x){x.hidden=x!==sec});
+  b.forEach(function(x){var on=x.dataset.t===sec.id;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;
+    if(on){var p=x.parentNode;p.scrollLeft=x.offsetLeft-p.offsetLeft-20}});
+  if(scroll){(el||sec).scrollIntoView()}
+}
+function open(id){history.pushState(null,'','#'+id);go(id,true)}
+b.forEach(function(x,i){x.onclick=function(){open(x.dataset.t)};
+  x.onkeydown=function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){var n=b[(i+d+b.length)%b.length];n.focus();open(n.dataset.t)}}});
+[].forEach.call(document.querySelectorAll('.suite button'),function(x){x.onclick=function(){open(x.dataset.t)}});
+window.addEventListener('popstate',function(){go(location.hash.slice(1),true)});
+window.addEventListener('hashchange',function(){go(location.hash.slice(1),true)});
+go(location.hash.slice(1),!!location.hash);
+[].forEach.call(document.querySelectorAll('.copie button'),function(x){x.onclick=function(){
+  var pre=x.closest('.copie').querySelector('pre'),t=pre.textContent;
+  function ok(){x.textContent='Copié';setTimeout(function(){x.textContent='Copier'},1600)}
+  function sel(){var r=document.createRange();r.selectNodeContents(pre);var g=getSelection();g.removeAllRanges();g.addRange(r);try{document.execCommand('copy')?ok():0}catch(e){}}
+  navigator.clipboard?navigator.clipboard.writeText(t).then(ok,sel):sel();
+}});
+})();
+</script>
+</body>
+</html>
