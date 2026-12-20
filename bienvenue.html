@@ -24,6 +24,13 @@ p{font-size:17px;color:var(--t2);max-width:460px;line-height:1.6;margin-bottom:2
 .links{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-top:28px;font-size:14px}
 .links a{color:var(--t2);transition:color .15s}
 .links a:hover{color:var(--accent)}
+.choix{display:none}
+.ressource .choix{display:block;width:100%;max-width:420px}
+.ressource .news{display:none}
+.choix h2{font-size:20px;font-weight:700;margin-bottom:14px}
+.choix .btn{display:block;width:100%;padding:15px 20px;font-size:16px}
+.choix .btn2{background:transparent;color:var(--t1);border:1.5px solid #cfc8c1;margin-top:18px}
+.choix .btn2:hover{background:#fff}
 @media(max-width:768px){h1{font-size:30px}}
 
 /* Phones: 44px touch targets on small links and buttons, without moving the layout */
@@ -37,15 +44,39 @@ p{font-size:17px;color:var(--t2);max-width:460px;line-height:1.6;margin-bottom:2
 <body>
 <img src="/igor-avatar.jpg" alt="Igor Sautier" class="avatar" width="88" height="88">
 <div class="check"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3 3 7-7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-<h1>Bienvenue !</h1>
-<p>Ton inscription est bien prise en compte. Ton premier email arrive tr&egrave;s bient&ocirc;t dans ta bo&icirc;te mail. Pense &agrave; v&eacute;rifier tes promotions ou tes spams.</p>
+<h1 id="titre">Bienvenue !</h1>
+<p id="texte">Ton inscription est bien prise en compte. Ton premier email arrive tr&egrave;s bient&ocirc;t dans ta bo&icirc;te mail. Pense &agrave; v&eacute;rifier tes promotions ou tes spams.</p>
+<div class="news">
 <a href="https://cal.com/igor-sautier/audit-des-taches-automatisables" class="btn" target="_blank" rel="noopener">R&eacute;server mon audit gratuit &rarr;</a>
 <div class="micro">30 min - Gratuit - Sans engagement</div>
+</div>
+<div class="choix">
+  <h2>Et toi, tu veux quoi avec l'IA ?</h2>
+  <a href="https://discord.com/invite/Mvq8UNaRQf?src=merci" class="btn" target="_blank" rel="noopener" data-choix="apprendre">Je veux apprendre</a>
+  <div class="micro">Rejoins mon Discord, c'est gratuit</div>
+  <a href="https://cal.com/igor-sautier/audit-des-taches-automatisables" class="btn btn2" target="_blank" rel="noopener" data-choix="entreprise">Je veux que ce soit fait pour mon entreprise</a>
+  <div class="micro">Audit offert de 30 min, sans engagement</div>
+</div>
 <div class="links">
   <a href="/">Retour &agrave; l'accueil</a>
   <a href="/ressources/index.html">Les guides gratuits</a>
   <a href="/newsletter/">Les anciennes newsletters</a>
 </div>
+<script>
+// Arrivee depuis un formulaire de ressource Brevo : /bienvenue?mot=code (le mot-cle du post)
+(function () {
+  var mot = (new URLSearchParams(location.search).get('mot') || '').toLowerCase();
+  if (!/^[a-z0-9-]{1,30}$/.test(mot)) return;
+  document.body.classList.add('ressource');
+  document.getElementById('titre').textContent = "C'est envoy\u00e9 !";
+  document.getElementById('texte').textContent = "Ta ressource arrive dans ta bo\u00eete mail d'ici quelques minutes. Si tu ne la vois pas, regarde dans tes spams et dans l'onglet Promotions.";
+  document.querySelectorAll('[data-choix]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      if (window.umami) umami.track('Merci ressource', { mot: mot, choix: a.dataset.choix });
+    });
+  });
+})();
+</script>
 <script src="/cal.js" defer></script>
 </body>
 </html>
