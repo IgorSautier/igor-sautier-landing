@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Fais apprendre une vidéo YouTube à Claude | Igor Sautier</title>
+<meta name="description" content="Tu donnes un lien, Claude regarde la vidéo, en tire la méthode et la range dans un skill que tu réutilises quand tu veux.">
+<meta property="og:title" content="Fais apprendre une vidéo YouTube à Claude">
+<meta property="og:description" content="Tu donnes un lien, Claude regarde la vidéo, en tire la méthode et la range dans un skill que tu réutilises quand tu veux.">
+<meta property="og:image" content="https://nevios.fr/og-image.jpg">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="bc9d294b-7ed0-4bb4-a810-b07bada25d07"></script>
+<style>
+@font-face{font-family:'Outfit';font-weight:400 800;font-display:swap;src:url(/fonts/outfit-latin.woff2) format('woff2')}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{color-scheme:light dark;--accent:#BB111C;--on:#fff;--t1:#1a1a1a;--t2:#4d4a48;--t3:#6b6764;--bg:#f5f2ef;--tint:#ebe6e1;--card:#fff;--line:#ded9d3}
+@media (prefers-color-scheme:dark){:root{--accent:#ff6b70;--on:#1b1918;--t1:#f4f0ee;--t2:#cfc8c4;--t3:#a39b96;--bg:#1b1918;--tint:#2f2b29;--card:#252220;--line:#3d3835}}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',system-ui,sans-serif;font-size:17px;line-height:1.65;background:var(--bg);color:var(--t2);-webkit-font-smoothing:antialiased}
+.w{max-width:760px;margin:0 auto;padding:0 20px}
+a{color:var(--accent);text-underline-offset:3px}
+strong{color:var(--t1);font-weight:600}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.top{border-bottom:1px solid var(--line)}
+.top .w{display:flex;align-items:center;justify-content:space-between;height:56px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--t1);font-weight:700;font-size:16px;text-decoration:none}
+.brand img{width:34px;height:34px;border-radius:50%}
+.top .rdv{font-size:14px;font-weight:600}
+header.h{padding:36px 0 24px}
+h1{font-size:clamp(30px,6vw,42px);font-weight:800;line-height:1.12;color:var(--t1);text-wrap:balance}
+.promesse{font-size:19px;line-height:1.5;margin-top:14px}
+.infos{margin-top:16px;font-size:15px;color:var(--t3)}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .w{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none}
+.tabs .w::-webkit-scrollbar{display:none}
+.tabs button{flex:none;font:600 15px 'Outfit',system-ui,sans-serif;color:var(--t3);background:none;border:0;border-bottom:3px solid transparent;padding:15px 0 12px;cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--t1);border-color:var(--accent)}
+section.tab{padding:30px 0 10px;scroll-margin-top:52px}
+.js section.tab[hidden]{display:none}
+h2{font-size:26px;font-weight:700;line-height:1.25;color:var(--t1);margin:0 0 14px;text-wrap:balance}
+h3{font-size:20px;font-weight:700;line-height:1.3;color:var(--t1);margin:34px 0 10px}
+p,ul,ol{margin-bottom:16px}
+ul,ol{padding-left:22px}
+li{margin-bottom:7px}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;background:var(--tint);color:var(--t1);border-radius:4px;padding:2px 5px;overflow-wrap:anywhere}
+.etape{display:flex;gap:14px;align-items:baseline;margin:40px 0 12px}
+.etape b{flex:none;color:var(--accent);font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+.etape h3{margin:0;font-size:22px}
+.copie{margin:16px 0 22px;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.copie header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 16px;border-bottom:1px solid var(--line)}
+.copie header span{font-size:15px;font-weight:600;color:var(--t1);line-height:1.35}
+.copie button{flex:none;min-height:40px;min-width:78px;font:600 14px 'Outfit',system-ui,sans-serif;color:var(--on);background:var(--accent);border:0;border-radius:7px;padding:0 14px;cursor:pointer}
+.copie pre{white-space:pre-wrap;overflow-wrap:anywhere;font:400 16px/1.6 'Outfit',system-ui,sans-serif;color:var(--t1);padding:14px 16px 16px}
+.copie.cmd pre{font:400 14.5px/1.6 ui-monospace,Menlo,Consolas,monospace}
+.note{margin:18px 0 22px;padding:14px 16px;background:var(--tint);border-radius:10px}
+.note>:last-child{margin-bottom:0}
+.note>b{display:block;color:var(--t1);font-weight:700;margin-bottom:3px}
+.note.attention>b{color:var(--accent)}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:15px 0;font-weight:600;color:var(--t1);line-height:1.4}
+details>div{padding:0 0 8px}
+.tw{overflow-x:auto;margin:0 0 20px}
+table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.45}
+th,td{text-align:left;vertical-align:top;padding:11px 14px 11px 0;border-bottom:1px solid var(--line)}
+th{color:var(--t1);font-weight:700}
+.liens{list-style:none;padding:0}
+.liens li{padding:13px 0;border-bottom:1px solid var(--line);margin:0}
+.liens a{font-weight:600}
+.liens span{display:block;font-size:16px}
+.suite{display:flex;justify-content:flex-end;padding:14px 0 34px}
+.suite button{font:600 16px 'Outfit',system-ui,sans-serif;min-height:46px;color:var(--accent);background:none;border:1.5px solid var(--accent);border-radius:9px;padding:0 18px;cursor:pointer}
+footer{border-top:1px solid var(--line);padding:26px 0 46px;font-size:16px}
+footer p{margin-bottom:10px}
+.petit{font-size:14px;color:var(--t3)}
+@media print{.tabs,.suite,.copie button,.top .rdv{display:none}.js section.tab[hidden]{display:block!important}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="top"><div class="w"><a class="brand" href="/"><img src="/igor-avatar-sm.jpg" alt="" width="34" height="34">Igor Sautier</a><a class="rdv" href="https://cal.com/igor-sautier/audit-des-taches-automatisables">Prendre rendez-vous</a></div></div>
+<header class="h"><div class="w"><h1>Fais apprendre une vidéo YouTube à Claude</h1><p class="promesse">Tu donnes un lien, Claude regarde la vidéo, en tire la méthode et la range dans un skill que tu réutilises quand tu veux.</p><p class="infos">15 minutes pour ton premier skill. Il te faut Claude Code, donc un abonnement Claude payant. Les deux outils ajoutés sont gratuits.</p></div></header>
+<nav class="tabs" aria-label="Parties du guide"><div class="w" role="tablist"><button type="button" role="tab" id="t-demarrer" data-t="demarrer" aria-controls="demarrer">Démarrer</button><button type="button" role="tab" id="t-choisir" data-t="choisir" aria-controls="choisir">Bien choisir</button><button type="button" role="tab" id="t-prompts" data-t="prompts" aria-controls="prompts">Prompts</button><button type="button" role="tab" id="t-exemple" data-t="exemple" aria-controls="exemple">Exemple complet</button><button type="button" role="tab" id="t-blocages" data-t="blocages" aria-controls="blocages">Si ça bloque</button><button type="button" role="tab" id="t-ressources" data-t="ressources" aria-controls="ressources">Ressources</button></div></nav>
+<main class="w">
+<section class="tab" id="demarrer" role="tabpanel" aria-labelledby="t-demarrer">
+<h2>Démarrer</h2>
+<div class="note attention"><b>Attention</b><p>Ça marche dans <strong>Claude Code</strong> : l'onglet Code de l'application de bureau, VS Code ou le terminal. Pas dans le chat Claude classique, ni dans Cowork : le créateur de l'outil le précise lui-même.</p></div>
+<p>Un <strong>skill</strong> est un fichier d'instructions que Claude relit chaque fois qu'il en a besoin. Tu vas en installer deux : <strong>watch</strong>, qui regarde la vidéo, et <strong>apprendre</strong>, le mien, qui transforme ce qu'elle enseigne en skill.</p>
+
+<div class="etape"><b>1</b><h3>Ouvre Claude Code</h3></div>
+<p>Le plus simple : l'<a href="https://code.claude.com/docs/fr/desktop-quickstart">application de bureau</a>, onglet <strong>Code</strong>. Tu préfères le terminal ? Suis l'<a href="/guides/ultracode">étape 1 de mon guide Ultracode</a>.</p>
+<p>Il te faut aussi Python 3.10 ou plus récent. Pour l'installer :</p>
+<div class="copie cmd"><header><span>Windows (PowerShell)</span><button type="button">Copier</button></header><pre>winget install --id Python.Python.3.12 --exact</pre></div>
+<div class="copie cmd"><header><span>Mac (avec Homebrew)</span><button type="button">Copier</button></header><pre>brew install python</pre></div>
+
+<div class="etape"><b>2</b><h3>Installe watch, le skill qui regarde</h3></div>
+<p><strong>Dans l'application de bureau :</strong> Customize, puis Plugins, Add, Add marketplace, Add from a repository. Colle cette adresse, clique sur Sync, puis installe <strong>Watch</strong> dans la liste.</p>
+<div class="copie cmd"><header><span>Adresse à coller</span><button type="button">Copier</button></header><pre>https://github.com/bradautomates/claude-video</pre></div>
+<p><strong>Dans le terminal :</strong> tape <code>claude</code>, puis ces deux lignes, l'une après l'autre.</p>
+<div class="copie cmd"><header><span>Ligne 1</span><button type="button">Copier</button></header><pre>/plugin marketplace add bradautomates/claude-video</pre></div>
+<div class="copie cmd"><header><span>Ligne 2</span><button type="button">Copier</button></header><pre>/plugin install watch@claude-video</pre></div>
+<div class="note"><b>Ce que tu dois voir</b><p>Ouvre une nouvelle session et tape <code>/watch</code> : <code>/watch:watch</code> apparaît dans les suggestions.</p></div>
+
+<div class="etape"><b>3</b><h3>Installe apprendre, le skill qui retient</h3></div>
+<div class="copie cmd"><header><span>Windows (PowerShell)</span><button type="button">Copier</button></header><pre>$z = "$env:TEMP\skill-apprendre.zip"
+Invoke-WebRequest https://nevios.fr/guides/fichiers/apprendre/skill-apprendre.zip -OutFile $z
+Expand-Archive $z "$env:USERPROFILE\.claude\skills" -Force</pre></div>
+<div class="copie cmd"><header><span>Mac et Linux</span><button type="button">Copier</button></header><pre>mkdir -p ~/.claude/skills
+curl -fsSL https://nevios.fr/guides/fichiers/apprendre/skill-apprendre.zip -o /tmp/skill-apprendre.zip
+unzip -o /tmp/skill-apprendre.zip -d ~/.claude/skills</pre></div>
+<p>À la main : <a href="/guides/fichiers/apprendre/skill-apprendre.zip">télécharge le ZIP</a>, décompresse-le et glisse le dossier <code>apprendre</code> dans <code>.claude/skills</code>, dans ton dossier utilisateur.</p>
+<div class="note"><b>Ce que tu dois voir</b><p>Tape <code>/skills</code> : <strong>apprendre</strong> est dans la liste. Sinon, tape <code>/reload-skills</code>.</p></div>
+
+<div class="etape"><b>4</b><h3>Choisis qui regarde la vidéo</h3></div>
+<p>Au premier lancement, watch te demande un « moteur ». Pour YouTube, prends <strong>gemini</strong> : il n'a rien d'autre à installer. Il te faut une clé gratuite, à créer sur <a href="https://aistudio.google.com/apikey">Google AI Studio</a>.</p>
+<p>Quand Claude te la demande, réponds « ouvre le fichier de configuration » et colle la clé toi-même après <code>GEMINI_API_KEY=</code>. Comme ça, elle ne traîne pas dans la conversation.</p>
+<p>Tu ne veux rien envoyer à Google ? Choisis <strong>local</strong>. La différence est expliquée dans l'onglet <a href="#choisir">Bien choisir</a>.</p>
+
+<div class="etape"><b>5</b><h3>Donne-lui ta première vidéo</h3></div>
+<p>Prends une vidéo de moins de 10 minutes qui enseigne <strong>une</strong> méthode précise. Le prompt de la vidéo :</p>
+<div class="copie"><header><span>Le prompt exact</span><button type="button">Copier</button></header><pre>Regarde ça, apprends ce que ça enseigne et transforme-le en skill que je pourrais utiliser pour toujours : [lien YouTube]</pre></div>
+<p>La même chose avec mon skill, en disant à quoi ça doit servir. Le résultat est bien plus utile :</p>
+<div class="copie"><header><span>Avec le skill apprendre</span><button type="button">Copier</button></header><pre>/apprendre [lien YouTube] Ça doit me servir à [écrire mes relances commerciales].</pre></div>
+<div class="note"><b>Ce que tu dois voir</b><p>Claude te montre les règles qu'il a retenues et attend ton accord. Ensuite, il crée le skill et te donne son nom. Tu l'appelles avec <code>/son-nom</code>, dans n'importe quel projet de ton ordinateur.</p></div>
+<div class="suite"><button type="button" data-t="choisir">Suite : Bien choisir</button></div></section>
+<section class="tab" id="choisir" role="tabpanel" aria-labelledby="t-choisir">
+<h2>Bien choisir</h2>
+<h3>Gemini ou local</h3>
+<p>Claude ne lit pas une vidéo comme toi. Soit Gemini, l'IA de Google, la regarde et lui raconte. Soit ton ordinateur la découpe en images et en texte, que Claude lit ensuite.</p>
+<div class="tw"><table><tr><th></th><th>Gemini</th><th>Local</th></tr>
+<tr><td>À installer</td><td>Rien de plus pour YouTube</td><td>FFmpeg, yt-dlp et Deno</td></tr>
+<tr><td>Clé</td><td>Oui, gratuite</td><td>Non</td></tr>
+<tr><td>Vidéos</td><td>Publiques, 8 heures de YouTube par jour en gratuit</td><td>Publiques, et tes fichiers privés</td></tr>
+<tr><td>Où va la vidéo</td><td>Chez Google</td><td>Elle reste sur ton ordinateur, Claude reçoit les images et le texte</td></tr>
+<tr><td>Je le conseille pour</td><td>Commencer, les vidéos YouTube</td><td>Un appel client, une formation payée, une vidéo interne</td></tr></table></div>
+<p>Pour changer sur une seule vidéo, ajoute « avec le moteur local » à ta demande.</p>
+
+<h3>Quelle vidéo lui donner</h3>
+<div class="tw"><table><tr><th>La vidéo</th><th>Ce que ça donne</th></tr>
+<tr><td>Un tuto qui montre une méthode pas à pas</td><td>Le meilleur cas : chaque étape devient une consigne</td></tr>
+<tr><td>Une formation de 3 heures</td><td>Découpe : un chapitre, un skill. Un skill « vente » trop large ne sert à rien de précis</td></tr>
+<tr><td>Un podcast</td><td>Oui, avec sa version YouTube. Demande les idées applicables, pas un résumé</td></tr>
+<tr><td>Une vidéo de motivation, un avis</td><td>Passe ton chemin : pas de méthode, donc pas de skill</td></tr>
+<tr><td>Une règle de droit, un prix, un taux</td><td>Pas dans un skill : ça change. Vérifie à la source le jour où tu en as besoin</td></tr></table></div>
+
+<h3>Ce que « apprendre » veut dire</h3>
+<ul><li>Claude ne devient pas plus intelligent. Il <strong>écrit un fichier</strong>, et il le suit. Tu peux donc l'ouvrir, le corriger, l'effacer.</li>
+<li>Au-delà de 10 minutes, le créateur de watch prévient que la précision baisse. Travaille par morceaux : « regarde de 12:00 à 20:00 ».</li>
+<li>Plusieurs vidéos : oui, mais une par une, puis tu croises. C'est plus lent et nettement plus fiable.</li>
+<li>Garde ces skills pour ton usage. Revendre la méthode d'un créateur sans son accord, c'est non.</li></ul>
+<div class="suite"><button type="button" data-t="prompts">Suite : Prompts</button></div></section>
+<section class="tab" id="prompts" role="tabpanel" aria-labelledby="t-prompts">
+<h2>Prompts</h2>
+<p>Remplace ce qui est entre crochets. Ce qui change tout, c'est de dire <strong>à quoi le skill doit servir</strong>.</p>
+
+<h3>Créer un skill</h3>
+<p>Pour la vente, la prospection, le suivi client.</p>
+<div class="copie"><header><span>Des relances commerciales</span><button type="button">Copier</button></header><pre>/apprendre [lien de la formation vente]
+
+Le skill doit écrire mes relances par mail. Je vends [offre, prix] à [type de client]. En général, on me répond « [objection la plus fréquente] ».
+
+Garde seulement ce qui s'applique à une relance écrite. Écarte les techniques de pression et tout ce qui ne marche qu'au téléphone. Le skill doit toujours me demander où en est l'échange avant d'écrire.</pre></div>
+<p>Pour ça, donne-lui ensuite un vrai devis, sans le nom du client.</p>
+<div class="copie"><header><span>Des devis qui se vendent mieux</span><button type="button">Copier</button></header><pre>/apprendre [lien de la vidéo sur les offres]
+
+Le skill doit réécrire la présentation de mes devis : résultat pour le client, étapes, ce qui est inclus, garantie.
+
+Interdiction de toucher aux prix, aux quantités, aux délais et aux mentions légales. Il ne promet jamais une garantie que je n'ai pas validée : il me pose la question.</pre></div>
+<p>Quand l'écran compte autant que la voix : logiciel, tableur, montage.</p>
+<div class="copie"><header><span>Un logiciel montré à l'écran</span><button type="button">Copier</button></header><pre>/apprendre [lien du tuto]
+
+C'est une démonstration sur [logiciel]. Regarde surtout l'écran : menus, boutons, réglages, formules. Note chaque valeur exacte avec son horodatage, et écris « illisible » quand tu n'es pas sûr.
+
+Le skill doit me guider pas à pas pour [tâche], et vérifier chaque étape avec moi avant la suivante.</pre></div>
+
+<h3>Croiser plusieurs sources</h3>
+<p>Quand tu veux une méthode solide, pas l'avis d'une seule personne. Commence avec 3 vidéos.</p>
+<div class="copie"><header><span>Trois vidéos, un skill</span><button type="button">Copier</button></header><pre>Regarde ces vidéos une par une avec le skill watch : [lien 1], [lien 2], [lien 3].
+
+Pour chacune, enregistre un fichier de notes : méthode, exemples, erreurs à éviter, horodatages.
+Ensuite, fais un tableau : ce que les trois disent, ce qu'une seule dit, ce sur quoi elles se contredisent.
+
+Montre-moi ce tableau et attends mon choix. Après, utilise /apprendre pour créer un seul skill sur [tâche], avec ce que j'ai retenu.</pre></div>
+<p>Pour un podcast long : tu tries d'abord, tu crées le skill après.</p>
+<div class="copie"><header><span>Un podcast</span><button type="button">Copier</button></header><pre>Regarde ce podcast avec le skill watch : [lien].
+
+Sors les 10 idées que je peux appliquer dans mon activité : [ton métier]. Pour chacune : l'idée en une phrase, l'horodatage, une action faisable cette semaine. Sépare ce que l'invité a vraiment testé de ce qu'il suppose.
+
+Je choisirai ensuite celle qui mérite un skill.</pre></div>
+
+<h3>Vérifier et améliorer</h3>
+<p>À faire avant de t'en servir pour de vrai. C'est le test qui dit si la vidéo valait le coup.</p>
+<div class="copie"><header><span>Est-ce que ce skill sert à quelque chose ?</span><button type="button">Copier</button></header><pre>Prends ce cas : [colle un vrai mail, devis ou dossier, sans données personnelles].
+
+Fais la tâche sans utiliser /[nom-du-skill], puis refais-la avec. Mets les deux versions côte à côte, liste les différences concrètes, et dis-moi franchement si le skill améliore le résultat. Si non, propose la correction.</pre></div>
+<p>Après quelques utilisations, c'est ce qui rend le skill vraiment à toi.</p>
+<div class="copie"><header><span>Le corriger avec tes retours</span><button type="button">Copier</button></header><pre>Voici ce que /[nom-du-skill] m'a donné : [colle]. Voici ma version corrigée : [colle].
+
+Trouve ce que j'ai changé et pourquoi. Propose les règles à ajouter ou à retirer dans le SKILL.md, montre-moi la différence, et modifie le fichier seulement après mon accord.</pre></div>
+<div class="suite"><button type="button" data-t="exemple">Suite : Exemple complet</button></div></section>
+<section class="tab" id="exemple" role="tabpanel" aria-labelledby="t-exemple">
+<h2>Exemple complet</h2>
+<p>Prenons un artisan qui pose des cuisines. Ses devis partent, les clients ne répondent plus. C'est un exemple pour te montrer le déroulé, pas un cas client.</p>
+<div class="etape"><b>1</b><h3>Il choisit un seul chapitre</h3></div>
+<p>La formation dure 4 heures. Il prend le chapitre sur le suivi, 9 minutes, et note le début et la fin.</p>
+<div class="etape"><b>2</b><h3>Il dit à quoi ça doit servir</h3></div>
+<div class="copie"><header><span>Ce qu'il colle</span><button type="button">Copier</button></header><pre>/apprendre [lien de la formation] Regarde seulement de 1:12:00 à 1:21:00.
+
+Le skill doit écrire mes relances après un devis de pose de cuisine, entre 6 000 et 15 000 €, envoyé à des particuliers. On me répond souvent « on réfléchit encore ».
+
+Mails courts, vouvoiement, aucune pression. Il me demande toujours la date du devis et la dernière réponse du client avant d'écrire.</pre></div>
+<div class="etape"><b>3</b><h3>Il trie avant de valider</h3></div>
+<p>Claude lui montre les règles retenues. Il en retire une, « appeler trois fois par jour » : elle ne correspond ni à ses clients, ni à lui. Puis il donne son accord.</p>
+<div class="etape"><b>4</b><h3>Il teste sur un ancien devis</h3></div>
+<p>Il retire le nom et l'adresse, demande la relance avec et sans le skill, et compare. La version avec le skill part d'une question précise au client. Il raccourcit la fin et demande à Claude de retenir cette correction.</p>
+<div class="etape"><b>5</b><h3>Il s'en sert</h3></div>
+<div class="copie"><header><span>Chaque semaine</span><button type="button">Copier</button></header><pre>/relance-devis Devis envoyé le [date], [montant], cuisine en L. Dernière réponse du client : « on réfléchit encore ».</pre></div>
+<p>Il relit et envoie lui-même. Le jour où ça tourne bien, il pourra brancher ça sur ses mails. Pas avant.</p>
+<div class="suite"><button type="button" data-t="blocages">Suite : Si ça bloque</button></div></section>
+<section class="tab" id="blocages" role="tabpanel" aria-labelledby="t-blocages">
+<h2>Si ça bloque</h2>
+<details><summary>/watch n'apparaît pas</summary><div><p>Ajouter l'adresse ne suffit pas : il faut aussi installer <strong>Watch</strong> depuis la liste. Ensuite, ouvre une nouvelle session. Dans l'application, vérifie que tu es dans l'onglet <strong>Code</strong>.</p></div></details>
+<details><summary>Windows ne trouve pas Python</summary><div><p>Ferme puis rouvre Claude Code après l'installation. Dans PowerShell, teste <code>py -3 --version</code> : il faut 3.10 ou plus. Si c'est bon, dis à Claude d'utiliser <code>py -3</code>.</p></div></details>
+<details><summary>Gemini renvoie une erreur 400 ou 503</summary><div><p>D'autres utilisateurs l'ont signalé. Relance une fois. Si ça continue, demande « recommence avec le moteur local » : watch ne change jamais de moteur tout seul.</p></div></details>
+<details><summary>Le moteur local dit qu'il manque ffmpeg ou yt-dlp</summary><div><p>Sur Windows, colle ces lignes dans PowerShell, puis rouvre Claude Code :</p>
+<div class="copie cmd"><header><span>Windows (PowerShell)</span><button type="button">Copier</button></header><pre>winget install --id Gyan.FFmpeg --exact
+winget install --id yt-dlp.yt-dlp --exact
+winget install --id DenoLand.Deno --exact</pre></div>
+<div class="copie cmd"><header><span>Mac</span><button type="button">Copier</button></header><pre>brew install ffmpeg yt-dlp</pre></div></div></details>
+<details><summary>YouTube refuse avec une erreur 403</summary><div><p>Mets yt-dlp à jour : <code>winget upgrade yt-dlp.yt-dlp</code> sur Windows, <code>brew upgrade yt-dlp</code> sur Mac. Puis réessaie une fois. Sinon, passe par Gemini.</p></div></details>
+<details><summary>Le texte récupéré est dans la mauvaise langue</summary><div><p>Ça arrive avec les vidéos doublées, en moteur local. Précise la langue d'origine : « utilise les sous-titres en français, <code>--sub-lang fr</code> ».</p></div></details>
+<details><summary>Le skill créé ressemble à un résumé</summary><div><p>Tu n'as pas dit à quoi il doit servir, ou la vidéo couvre trop de choses. Recommence avec un seul chapitre et une seule tâche.</p></div></details>
+<details><summary>Claude n'utilise pas le skill tout seul</summary><div><p>Appelle-le par son nom : <code>/nom-du-skill</code>. Pour qu'il le fasse de lui-même, demande-lui d'ajouter dans la <code>description</code> les mots que tu emploies vraiment, par exemple « relance ce client ».</p></div></details>
+<div class="suite"><button type="button" data-t="ressources">Suite : Ressources</button></div></section>
+<section class="tab" id="ressources" role="tabpanel" aria-labelledby="t-ressources">
+<h2>Ressources</h2>
+<h3>Les outils</h3>
+<ul class="liens">
+<li><a href="/guides/fichiers/apprendre/skill-apprendre.zip">skill-apprendre.zip</a><span>Mon skill, à réinstaller ou à modifier.</span></li>
+<li><a href="https://github.com/bradautomates/claude-video">claude-video</a><span>En anglais. Le skill watch, gratuit et open source, avec l'installation en images.</span></li>
+<li><a href="https://aistudio.google.com/apikey">Google AI Studio</a><span>Pour créer ou supprimer ta clé Gemini.</span></li>
+</ul>
+<h3>Pour aller plus loin</h3>
+<ul class="liens">
+<li><a href="https://code.claude.com/docs/fr/skills">La doc officielle des skills</a><span>Pour comprendre le fichier que Claude vient d'écrire, et le modifier toi-même.</span></li>
+<li><a href="https://ai.google.dev/gemini-api/docs/video-understanding">Gemini et la vidéo</a><span>En anglais. Les limites à jour : durée, quota gratuit, vidéos acceptées.</span></li>
+<li><a href="/guides/ultracode">Mon guide Ultracode</a><span>Pour confier beaucoup de vidéos à plusieurs agents.</span></li>
+<li><a href="/ressources/guide-claude">Mon guide complet de Claude</a><span>Les offres, les modèles et les prompts de base.</span></li>
+</ul>
+</section>
+
+</main>
+<footer><div class="w">
+<p><strong>Tu bloques ?</strong> Réponds au mail qui t'a amené ici, je lis tout. Ou pose ta question sur <a href="https://discord.com/invite/Mvq8UNaRQf?src=guide-apprendre">le Discord</a> : j'y réponds en direct chaque samedi à 18 h.</p>
+<p><strong>Tu veux que ce soit installé chez toi ?</strong> <a href="https://cal.com/igor-sautier/audit-des-taches-automatisables">Réserve 30 minutes avec moi</a>.</p>
+<p class="petit">Guide vérifié le 20 décembre 2026. © Igor Sautier, Nevios · <a href="/mentions-legales">Mentions légales</a></p>
+</div></footer>
+<script>
+(function(){
+document.documentElement.classList.add('js');
+var b=[].slice.call(document.querySelectorAll('[role=tab]')),s=[].slice.call(document.querySelectorAll('section.tab'));
+function go(id,scroll){
+  var el=id&&document.getElementById(id),sec=el&&el.closest('section.tab');
+  if(!sec){sec=s[0];el=null}
+  s.forEach(function(x){x.hidden=x!==sec});
+  b.forEach(function(x){var on=x.dataset.t===sec.id;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;
+    if(on){var p=x.parentNode;p.scrollLeft=x.offsetLeft-p.offsetLeft-20}});
+  if(scroll){(el||sec).scrollIntoView()}
+}
+function open(id){history.pushState(null,'','#'+id);go(id,true)}
+b.forEach(function(x,i){x.onclick=function(){open(x.dataset.t)};
+  x.onkeydown=function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){var n=b[(i+d+b.length)%b.length];n.focus();open(n.dataset.t)}}});
+[].forEach.call(document.querySelectorAll('.suite button'),function(x){x.onclick=function(){open(x.dataset.t)}});
+window.addEventListener('popstate',function(){go(location.hash.slice(1),true)});
+window.addEventListener('hashchange',function(){go(location.hash.slice(1),true)});
+go(location.hash.slice(1),!!location.hash);
+[].forEach.call(document.querySelectorAll('.copie button'),function(x){x.onclick=function(){
+  var pre=x.closest('.copie').querySelector('pre'),t=pre.textContent;
+  function ok(){x.textContent='Copié';setTimeout(function(){x.textContent='Copier'},1600)}
+  function sel(){var r=document.createRange();r.selectNodeContents(pre);var g=getSelection();g.removeAllRanges();g.addRange(r);try{document.execCommand('copy')?ok():0}catch(e){}}
+  navigator.clipboard?navigator.clipboard.writeText(t).then(ok,sel):sel();
+}});
+})();
+</script>
+</body>
+</html>
