@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Fais écouter n'importe quel podcast à Claude | Igor Sautier</title>
+<meta name="description" content="Tu donnes un épisode, Claude le lit en entier, garde une note et transforme la méthode en skill que tu réutilises.">
+<meta property="og:title" content="Fais écouter n'importe quel podcast à Claude">
+<meta property="og:description" content="Tu donnes un épisode, Claude le lit en entier, garde une note et transforme la méthode en skill que tu réutilises.">
+<meta property="og:image" content="https://nevios.fr/og-image.jpg">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="bc9d294b-7ed0-4bb4-a810-b07bada25d07"></script>
+<style>
+@font-face{font-family:'Outfit';font-weight:400 800;font-display:swap;src:url(/fonts/outfit-latin.woff2) format('woff2')}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{color-scheme:light dark;--accent:#BB111C;--on:#fff;--t1:#1a1a1a;--t2:#4d4a48;--t3:#6b6764;--bg:#f5f2ef;--tint:#ebe6e1;--card:#fff;--line:#ded9d3}
+@media (prefers-color-scheme:dark){:root{--accent:#ff6b70;--on:#1b1918;--t1:#f4f0ee;--t2:#cfc8c4;--t3:#a39b96;--bg:#1b1918;--tint:#2f2b29;--card:#252220;--line:#3d3835}}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',system-ui,sans-serif;font-size:17px;line-height:1.65;background:var(--bg);color:var(--t2);-webkit-font-smoothing:antialiased}
+.w{max-width:760px;margin:0 auto;padding:0 20px}
+a{color:var(--accent);text-underline-offset:3px}
+strong{color:var(--t1);font-weight:600}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.top{border-bottom:1px solid var(--line)}
+.top .w{display:flex;align-items:center;justify-content:space-between;height:56px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--t1);font-weight:700;font-size:16px;text-decoration:none}
+.brand img{width:34px;height:34px;border-radius:50%}
+.top .rdv{font-size:14px;font-weight:600}
+header.h{padding:36px 0 24px}
+h1{font-size:clamp(30px,6vw,42px);font-weight:800;line-height:1.12;color:var(--t1);text-wrap:balance}
+.promesse{font-size:19px;line-height:1.5;margin-top:14px}
+.infos{margin-top:16px;font-size:15px;color:var(--t3)}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .w{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none}
+.tabs .w::-webkit-scrollbar{display:none}
+.tabs button{flex:none;font:600 15px 'Outfit',system-ui,sans-serif;color:var(--t3);background:none;border:0;border-bottom:3px solid transparent;padding:15px 0 12px;cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--t1);border-color:var(--accent)}
+section.tab{padding:30px 0 10px;scroll-margin-top:52px}
+.js section.tab[hidden]{display:none}
+h2{font-size:26px;font-weight:700;line-height:1.25;color:var(--t1);margin:0 0 14px;text-wrap:balance}
+h3{font-size:20px;font-weight:700;line-height:1.3;color:var(--t1);margin:34px 0 10px}
+p,ul,ol{margin-bottom:16px}
+ul,ol{padding-left:22px}
+li{margin-bottom:7px}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;background:var(--tint);color:var(--t1);border-radius:4px;padding:2px 5px;overflow-wrap:anywhere}
+.etape{display:flex;gap:14px;align-items:baseline;margin:40px 0 12px}
+.etape b{flex:none;color:var(--accent);font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+.etape h3{margin:0;font-size:22px}
+.copie{margin:16px 0 22px;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.copie header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 16px;border-bottom:1px solid var(--line)}
+.copie header span{font-size:15px;font-weight:600;color:var(--t1);line-height:1.35}
+.copie button{flex:none;min-height:40px;min-width:78px;font:600 14px 'Outfit',system-ui,sans-serif;color:var(--on);background:var(--accent);border:0;border-radius:7px;padding:0 14px;cursor:pointer}
+.copie pre{white-space:pre-wrap;overflow-wrap:anywhere;font:400 16px/1.6 'Outfit',system-ui,sans-serif;color:var(--t1);padding:14px 16px 16px}
+.copie.cmd pre{font:400 14.5px/1.6 ui-monospace,Menlo,Consolas,monospace}
+.note{margin:18px 0 22px;padding:14px 16px;background:var(--tint);border-radius:10px}
+.note>:last-child{margin-bottom:0}
+.note>b{display:block;color:var(--t1);font-weight:700;margin-bottom:3px}
+.note.attention>b{color:var(--accent)}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:15px 0;font-weight:600;color:var(--t1);line-height:1.4}
+details>div{padding:0 0 8px}
+.tw{overflow-x:auto;margin:0 0 20px}
+table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.45}
+th,td{text-align:left;vertical-align:top;padding:11px 14px 11px 0;border-bottom:1px solid var(--line)}
+th{color:var(--t1);font-weight:700}
+.liens{list-style:none;padding:0}
+.liens li{padding:13px 0;border-bottom:1px solid var(--line);margin:0}
+.liens a{font-weight:600}
+.liens span{display:block;font-size:16px}
+.suite{display:flex;justify-content:flex-end;padding:14px 0 34px}
+.suite button{font:600 16px 'Outfit',system-ui,sans-serif;min-height:46px;color:var(--accent);background:none;border:1.5px solid var(--accent);border-radius:9px;padding:0 18px;cursor:pointer}
+footer{border-top:1px solid var(--line);padding:26px 0 46px;font-size:16px}
+footer p{margin-bottom:10px}
+.petit{font-size:14px;color:var(--t3)}
+@media print{.tabs,.suite,.copie button,.top .rdv{display:none}.js section.tab[hidden]{display:block!important}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="top"><div class="w"><a class="brand" href="/"><img src="/igor-avatar-sm.jpg" alt="" width="34" height="34">Igor Sautier</a><a class="rdv" href="https://cal.com/igor-sautier/audit-des-taches-automatisables">Prendre rendez-vous</a></div></div>
+<header class="h"><div class="w"><h1>Fais écouter n'importe quel podcast à Claude</h1><p class="promesse">Tu donnes un épisode, Claude le lit en entier, garde une note et transforme la méthode en skill que tu réutilises.</p><p class="infos">10 minutes pour installer. Gratuit, dans Claude Code, avec un abonnement Claude. Le chat Claude classique marche aussi si tu lui donnes la transcription.</p></div></header>
+<nav class="tabs" aria-label="Parties du guide"><div class="w" role="tablist"><button type="button" role="tab" id="t-demarrer" data-t="demarrer" aria-controls="demarrer">Démarrer</button><button type="button" role="tab" id="t-choisir" data-t="choisir" aria-controls="choisir">Quel épisode</button><button type="button" role="tab" id="t-prompts" data-t="prompts" aria-controls="prompts">Prompts</button><button type="button" role="tab" id="t-exemple" data-t="exemple" aria-controls="exemple">Exemple complet</button><button type="button" role="tab" id="t-blocages" data-t="blocages" aria-controls="blocages">Si ça bloque</button><button type="button" role="tab" id="t-ressources" data-t="ressources" aria-controls="ressources">Ressources</button></div></nav>
+<main class="w">
+<section class="tab" id="demarrer" role="tabpanel" aria-labelledby="t-demarrer">
+<h2>Démarrer</h2>
+<p>Claude n'entend pas le son : il lit la <strong>transcription</strong>, le texte de ce qui est dit, avec l'heure de chaque phrase. Le skill <strong>podcast</strong> s'occupe de la récupérer, puis Claude étudie tout et range une note sur ton ordinateur.</p>
+
+<div class="etape"><b>1</b><h3>Installe le skill podcast</h3></div>
+<p>Un <strong>skill</strong> est un dossier d'instructions que Claude suit quand tu l'appelles. Le plus simple, dans Claude Code (ou l'onglet Code de l'application de bureau) :</p>
+<div class="copie"><header><span>Colle ça dans Claude Code</span><button type="button">Copier</button></header><pre>Installe ce skill : https://nevios.fr/guides/ecoute</pre></div>
+<p>Claude te montre les commandes avant de les lancer. Tu préfères le faire toi-même ?</p>
+<h3>Dans l'application Claude ou sur claude.ai</h3>
+<ul><li><a href="/guides/fichiers/podcast/skill-podcast.zip">Télécharge skill-podcast.zip</a> et ne le décompresse pas.</li>
+<li>Ouvre <a href="https://claude.ai/plugins">claude.ai/plugins</a> (ou Plugins dans le menu), clique sur <strong>Add</strong>, puis <strong>Upload plugin</strong>, et choisis le ZIP.</li>
+<li>Ton menu affiche encore « Customize » ? Passe par Customize, Skills, le bouton +, puis <strong>Upload a skill</strong>.</li></ul>
+<h3>Dans Claude Code</h3>
+<div class="copie cmd"><header><span>Windows (PowerShell)</span><button type="button">Copier</button></header><pre>$z = "$env:TEMP\skill-podcast.zip"
+Invoke-WebRequest https://nevios.fr/guides/fichiers/podcast/skill-podcast.zip -OutFile $z
+Expand-Archive $z "$env:USERPROFILE\.claude\skills" -Force</pre></div>
+<div class="copie cmd"><header><span>Mac et Linux</span><button type="button">Copier</button></header><pre>mkdir -p ~/.claude/skills
+curl -fsSL https://nevios.fr/guides/fichiers/podcast/skill-podcast.zip -o /tmp/skill-podcast.zip
+unzip -o /tmp/skill-podcast.zip -d ~/.claude/skills</pre></div>
+
+<div class="note"><b>Ce que tu dois voir</b><p>Tape <code>/</code> dans Claude Code : <strong>podcast</strong> est dans la liste. Sinon, ouvre une nouvelle session.</p></div>
+
+<div class="etape"><b>2</b><h3>Installe l'outil qui récupère le texte</h3></div>
+<p>Il te faut <strong>Python</strong> 3.9 ou plus. Sur Windows, ouvre PowerShell :</p>
+<div class="copie cmd"><header><span>Windows, si Python manque</span><button type="button">Copier</button></header><pre>winget install --id Python.Python.3.12 --exact</pre></div>
+<p>Puis l'outil pour YouTube, et celui pour les fichiers audio :</p>
+<div class="copie cmd"><header><span>Windows</span><button type="button">Copier</button></header><pre>py -3 -m pip install -U "yt-dlp[default]" faster-whisper pypdf</pre></div>
+<div class="copie cmd"><header><span>Mac et Linux</span><button type="button">Copier</button></header><pre>python3 -m pip install -U "yt-dlp[default]" faster-whisper pypdf</pre></div>
+<p><code>yt-dlp</code> lit les sous-titres YouTube, <code>faster-whisper</code> transforme un audio en texte sur ton ordinateur, <code>pypdf</code> lit les livres en PDF. Tout est gratuit, et rien n'est envoyé à un service de transcription.</p>
+
+<div class="etape"><b>3</b><h3>Donne ton premier épisode</h3></div>
+<p>Prends une vidéo YouTube avec des sous-titres : c'est le plus rapide, quelques secondes.</p>
+<div class="copie"><header><span>Le prompt de la vidéo</span><button type="button">Copier</button></header><pre>/podcast [lien de l'épisode]
+
+Écoute ça, apprends ce que ça enseigne et transforme-le en skill que je pourrai réutiliser pour [ta tâche, par exemple : écrire mes devis].</pre></div>
+<div class="note"><b>Ce que tu dois voir</b><p>Une ligne « OK » avec le nombre de mots lus, puis une note : la méthode étape par étape, avec l'heure de chaque idée. Compte 10 000 à 25 000 mots pour un épisode d'une à deux heures. Beaucoup moins ? Il manque une partie.</p></div>
+
+<div class="etape"><b>4</b><h3>Vérifie avant de faire confiance</h3></div>
+<p>Choisis deux idées de la note et va les écouter à l'heure indiquée. Si elles y sont, garde la note. C'est le contrôle le plus rapide contre une idée inventée.</p>
+
+<div class="etape"><b>5</b><h3>Essaie le skill sur un vrai document</h3></div>
+<p>Donne un devis, un mail ou une annonce à toi. Claude montre l'avant, l'après, et la règle de l'épisode derrière chaque changement.</p>
+<div class="suite"><button type="button" data-t="choisir">Suite : Quel épisode</button></div></section>
+<section class="tab" id="choisir" role="tabpanel" aria-labelledby="t-choisir">
+<h2>Quel épisode</h2>
+<h3>Tous les épisodes ne font pas un bon skill</h3>
+<div class="tw"><table><tr><th>L'épisode contient</th><th>Ce que je te conseille</th></tr>
+<tr><td>Des étapes, des critères, des exemples (« comment je fixe mes prix »)</td><td>Un skill. C'est le meilleur cas</td></tr>
+<tr><td>Une histoire, un parcours</td><td>Une note, pas de skill</td></tr>
+<tr><td>Un débat avec deux avis</td><td>Une note qui garde les deux côtés</td></tr>
+<tr><td>Beaucoup de démonstrations à l'écran</td><td>Regarde-le toi-même : le texte ne dit pas ce qui est montré</td></tr>
+<tr><td>Des conseils de santé, de droit ou de placement</td><td>Une note, et un professionnel avant d'agir</td></tr></table></div>
+
+<h3>D'où vient l'épisode</h3>
+<div class="tw"><table><tr><th>Source</th><th>Ça marche ?</th><th>Temps</th></tr>
+<tr><td>YouTube avec sous-titres</td><td>Oui</td><td>Quelques secondes</td></tr>
+<tr><td>Flux RSS (Apple Podcasts et la plupart des podcasts)</td><td>Oui, donne le nom du podcast</td><td>Long : le son est transcrit sur ton ordinateur</td></tr>
+<tr><td>Fichier audio ou vidéo à toi</td><td>Oui</td><td>Pareil</td></tr>
+<tr><td>Livre en PDF ou EPUB sans protection</td><td>Oui</td><td>Quelques secondes</td></tr>
+<tr><td>Spotify</td><td>Non. Cherche le même épisode sur YouTube</td><td></td></tr>
+<tr><td>Kindle, Audible, livre protégé</td><td>Non, et je ne contourne pas la protection</td><td></td></tr></table></div>
+<p>Pour la transcription d'un audio, un ordinateur récent met environ un quart d'heure pour deux heures de son. Un ordinateur ancien peut dépasser une heure. Si l'épisode existe sur YouTube, passe par YouTube.</p>
+
+<h3>« Des centaines d'épisodes à la fois » : ce que ça veut dire</h3>
+<p>Claude peut garder des centaines de notes et les retrouver. Il les traite par contre <strong>une par une</strong>, et chaque épisode compte dans ton quota Claude. Commence par 3 épisodes sur un seul sujet. Trois bonnes notes te serviront plus que 200 résumés que personne n'a vérifiés.</p>
+
+<h3>Reprendre la méthode de quelqu'un</h3>
+<p>Un skill tiré d'un entrepreneur connu applique ce qu'il a <strong>dit</strong> dans l'épisode. Il ne pense pas comme lui et ne connaît pas ton entreprise. Garde deux réflexes :</p>
+<ul><li>Adapte à la France : prix, garanties, recrutement et démarchage n'y suivent pas les mêmes règles qu'aux États-Unis.</li>
+<li>Garde tes notes pour toi. Publier la transcription ou vendre le résumé du livre de quelqu'un, c'est utiliser son travail sans accord.</li></ul>
+<div class="suite"><button type="button" data-t="prompts">Suite : Prompts</button></div></section>
+<section class="tab" id="prompts" role="tabpanel" aria-labelledby="t-prompts">
+<h2>Prompts</h2>
+<p>À utiliser avec le skill installé. Remplace ce qui est entre crochets.</p>
+<h3>1. Apprendre</h3>
+<p>Quand tu veux la méthode, pas un résumé.</p>
+<div class="copie"><header><span>Extraire la méthode</span><button type="button">Copier</button></header><pre>/podcast [lien]
+
+Je veux savoir faire [tâche]. Lis tout l'épisode, puis donne : les étapes dans l'ordre, les règles « si..., alors... », les exemples cités, avec l'heure de chaque idée. Sépare ce que la personne prouve de ce qu'elle affirme. Termine par ce que l'épisode ne dit pas et qui va me manquer pour passer à l'action.</pre></div>
+<p>Avant d'y passer deux heures.</p>
+<div class="copie"><header><span>Est-ce que ça vaut mon temps ?</span><button type="button">Copier</button></header><pre>/podcast [lien]
+
+Mon problème du moment : [problème]. Dis-moi en 5 lignes si cet épisode m'aide. Si oui, donne les 3 passages à écouter avec leur heure et pourquoi. Si non, dis-le franchement. Pas de note ni de skill pour l'instant.</pre></div>
+<h3>2. Faire un skill</h3>
+<p>Le prompt pour « réécrire tes devis à sa façon ».</p>
+<div class="copie"><header><span>Transformer un épisode en skill</span><button type="button">Copier</button></header><pre>/podcast [lien de l'épisode sur les offres]
+
+Fais-en un skill qui améliore mes devis. En entrée, je donnerai : le besoin du client, mon devis actuel, mes délais et mes garanties réelles. En sortie, je veux un devis plus clair, avec la règle de l'épisode derrière chaque changement.
+Interdit : inventer une garantie, une urgence ou un témoignage, et changer mes prix sans me demander. Essaie-le sur ce devis avant de l'enregistrer : [devis].</pre></div>
+<p>Quand plusieurs personnes parlent du même sujet.</p>
+<div class="copie"><header><span>Croiser trois épisodes</span><button type="button">Copier</button></header><pre>Utilise le skill podcast sur ces 3 épisodes, un par un : [lien 1], [lien 2], [lien 3]. Sujet : [sujet].
+
+Quand les 3 notes sont faites, donne ce que les trois disent, ce qui les oppose et dans quel contexte chacun a raison. Propose ensuite un seul skill pour mon cas : [ton activité, ta taille, ton objectif]. Chaque règle du skill cite sa note.</pre></div>
+<h3>3. Décider avec ta bibliothèque</h3>
+<p>Quand tu as quelques notes sur le même thème.</p>
+<div class="copie"><header><span>Demander conseil à tes notes</span><button type="button">Copier</button></header><pre>Utilise le skill podcast. Cherche dans ma bibliothèque ce qui concerne [décision à prendre]. Ma situation : [chiffres, contraintes, délai].
+
+Donne deux options, avec la note et l'heure qui soutiennent chacune. Dis quelle information me manque pour choisir. Si ma bibliothèque ne contient rien d'utile, dis-le et n'invente pas.</pre></div>
+<p>Le lundi matin.</p>
+<div class="copie"><header><span>Passer à l'action</span><button type="button">Copier</button></header><pre>Utilise le skill podcast. Prends la note [titre]. Choisis UNE idée que je peux appliquer cette semaine en moins de 2 heures avec [tes moyens].
+
+Donne : l'action, le document à préparer, comment je saurai si ça a marché, et la date où on vérifie. Puis prépare le document avec moi.</pre></div>
+<h3>4. Lire un livre</h3>
+<p>Un livre est plus long : avance par parties.</p>
+<div class="copie"><header><span>Étudier un livre</span><button type="button">Copier</button></header><pre>/podcast [chemin du PDF ou de l'EPUB]
+
+Donne d'abord le plan du livre avec le nombre de parties. Étudie ensuite les parties qui concernent [objectif], une par une, et demande-moi si la note convient avant de continuer. Cite la partie ou la page pour chaque idée, avec tes mots, sans recopier de longs passages.</pre></div>
+<div class="suite"><button type="button" data-t="exemple">Suite : Exemple complet</button></div></section>
+<section class="tab" id="exemple" role="tabpanel" aria-labelledby="t-exemple">
+<h2>Exemple complet</h2>
+<p>Une graphiste indépendante perd des projets sur le prix. Elle veut apprendre à mieux présenter ses devis. C'est un exemple pour te montrer le déroulé, pas un cas client.</p>
+<div class="etape"><b>1</b><h3>Elle choisit un épisode utile</h3></div>
+<p>Elle prend un épisode YouTube sur la construction d'une offre, pas une interview sur la vie de l'invité.</p>
+<div class="copie"><header><span>Ce qu'elle tape</span><button type="button">Copier</button></header><pre>/podcast [lien]
+
+Écoute ça, apprends ce que ça enseigne et transforme-le en skill que je pourrai réutiliser pour écrire mes devis de logo et de site.</pre></div>
+<div class="etape"><b>2</b><h3>Elle contrôle la note</h3></div>
+<p>La note contient des règles avec leur heure, par exemple « dire le résultat avant la liste des tâches ». Elle écoute deux passages : ils y sont.</p>
+<p>Un conseil ne lui va pas : proposer un remboursement total. Elle ne peut pas l'assumer et demande à Claude de l'enlever du skill.</p>
+<div class="etape"><b>3</b><h3>Elle essaie sur un vrai devis</h3></div>
+<div class="tw"><table><tr><th>Avant</th><th>Après</th></tr>
+<tr><td>Création de logo, 3 propositions</td><td>Un logo lisible sur ton enseigne, ton camion et ton téléphone, livré dans les bons formats</td></tr>
+<tr><td>Retouches en plus</td><td>2 séries de retouches comprises, la suivante à [prix]</td></tr>
+<tr><td>Total</td><td>Deux formules, et ce qui change entre les deux</td></tr></table></div>
+<p>Ses prix n'ont pas bougé. Ce qui change, c'est ce que le client comprend.</p>
+<div class="etape"><b>4</b><h3>Elle enregistre et réutilise</h3></div>
+<div class="copie cmd"><header><span>La fois suivante</span><button type="button">Copier</button></header><pre>/devis-clair [besoin du client]</pre></div>
+<p>Après 5 devis, elle revient voir : lesquels ont été acceptés, quelle question revient encore. Elle corrige le skill à partir de ça, pas à partir d'un nouvel épisode.</p>
+<div class="suite"><button type="button" data-t="blocages">Suite : Si ça bloque</button></div></section>
+<section class="tab" id="blocages" role="tabpanel" aria-labelledby="t-blocages">
+<h2>Si ça bloque</h2>
+<details><summary>YouTube demande de prouver que tu n'es pas un robot</summary><div><p>Tu as fait trop de demandes, ou l'outil est ancien. Mets-le à jour avec la commande de l'étape 2, attends une heure et reprends. Sinon, ouvre la vidéo, clique sur « Afficher la transcription » dans la description et colle le texte à Claude.</p></div></details>
+<details><summary>yt-dlp parle de « JavaScript runtime »</summary><div><p>YouTube demande maintenant un petit programme en plus pour récupérer le son : installe <a href="https://docs.deno.com/runtime/getting_started/installation/">Deno</a>, puis rouvre Claude Code. Les sous-titres passent souvent sans lui.</p></div></details>
+<details><summary>La transcription prend un temps fou</summary><div><p>C'est normal sur un long audio. Demande « avec le modèle base » : plus rapide, mais plus de fautes sur les noms. Ou cherche l'épisode sur YouTube.</p></div></details>
+<details><summary>Des noms ou des chiffres sont faux</summary><div><p>La transcription automatique se trompe sur les noms propres et les nombres. Vérifie chaque chiffre à l'heure indiquée avant de t'en servir.</p></div></details>
+<details><summary>« Ce lien mène à une page, pas à un fichier »</summary><div><p>Tu as donné la page du podcast. Donne plutôt son nom à Claude : il cherche le flux et te montre la liste des épisodes.</p></div></details>
+<details><summary>« py » ou « python3 » n'est pas reconnu</summary><div><p>Python n'est pas installé, ou ta fenêtre était déjà ouverte. Installe-le avec la commande de l'étape 2, ferme tout et rouvre.</p></div></details>
+<details><summary>Claude a seulement lu le début</summary><div><p>Demande : « combien de lignes as-tu lues sur le total ? ». Si c'est moins que tout, dis-lui de reprendre à la ligne où il s'est arrêté.</p></div></details>
+<details><summary>Dans l'application Claude, il ne trouve pas l'épisode</summary><div><p>Le chat classique ne peut pas aller chercher le son. Colle la transcription YouTube dans la conversation : la note et le skill marchent pareil.</p></div></details>
+<div class="suite"><button type="button" data-t="ressources">Suite : Ressources</button></div></section>
+<section class="tab" id="ressources" role="tabpanel" aria-labelledby="t-ressources">
+<h2>Ressources</h2>
+<h3>Les outils</h3>
+<ul class="liens">
+<li><a href="/guides/fichiers/podcast/skill-podcast.zip">skill-podcast.zip</a><span>Le skill complet, avec l'outil qui récupère le texte.</span></li>
+<li><a href="https://github.com/yt-dlp/yt-dlp">yt-dlp</a><span>En anglais. L'outil libre qui lit les sous-titres YouTube.</span></li>
+<li><a href="https://github.com/SYSTRAN/faster-whisper">faster-whisper</a><span>En anglais. La transcription gratuite sur ton ordinateur.</span></li>
+</ul>
+<h3>Pour aller plus loin</h3>
+<ul class="liens">
+<li><a href="https://code.claude.com/docs/fr/skills">La documentation officielle des skills</a><span>En français. Pour modifier ou créer les tiens.</span></li>
+<li><a href="/guides/apprendre">Mon guide Apprendre</a><span>Pour les tutoriels où il faut aussi voir l'écran.</span></li>
+<li><a href="/guides/clone">Mon guide Clone</a><span>Pour faire un skill à partir de ta propre façon de travailler.</span></li>
+</ul>
+</section>
+
+</main>
+<footer><div class="w">
+<p><strong>Tu bloques ?</strong> Réponds au mail qui t'a amené ici, je lis tout. Ou pose ta question sur <a href="https://discord.com/invite/Mvq8UNaRQf?src=guide-podcast">le Discord</a> : j'y réponds en direct chaque samedi à 18 h.</p>
+<p><strong>Tu veux que ce soit installé chez toi ?</strong> <a href="https://cal.com/igor-sautier/audit-des-taches-automatisables">Réserve 30 minutes avec moi</a>.</p>
+<p class="petit">Guide vérifié le 20 décembre 2026. © Igor Sautier, Nevios · <a href="/mentions-legales">Mentions légales</a></p>
+</div></footer>
+<script>
+(function(){
+document.documentElement.classList.add('js');
+var b=[].slice.call(document.querySelectorAll('[role=tab]')),s=[].slice.call(document.querySelectorAll('section.tab'));
+function go(id,scroll){
+  var el=id&&document.getElementById(id),sec=el&&el.closest('section.tab');
+  if(!sec){sec=s[0];el=null}
+  s.forEach(function(x){x.hidden=x!==sec});
+  b.forEach(function(x){var on=x.dataset.t===sec.id;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;
+    if(on){var p=x.parentNode;p.scrollLeft=x.offsetLeft-p.offsetLeft-20}});
+  if(scroll){(el||sec).scrollIntoView()}
+}
+function open(id){history.pushState(null,'','#'+id);go(id,true)}
+b.forEach(function(x,i){x.onclick=function(){open(x.dataset.t)};
+  x.onkeydown=function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){var n=b[(i+d+b.length)%b.length];n.focus();open(n.dataset.t)}}});
+[].forEach.call(document.querySelectorAll('.suite button'),function(x){x.onclick=function(){open(x.dataset.t)}});
+window.addEventListener('popstate',function(){go(location.hash.slice(1),true)});
+window.addEventListener('hashchange',function(){go(location.hash.slice(1),true)});
+go(location.hash.slice(1),!!location.hash);
+[].forEach.call(document.querySelectorAll('.copie button'),function(x){x.onclick=function(){
+  var pre=x.closest('.copie').querySelector('pre'),t=pre.textContent;
+  function ok(){x.textContent='Copié';setTimeout(function(){x.textContent='Copier'},1600)}
+  function sel(){var r=document.createRange();r.selectNodeContents(pre);var g=getSelection();g.removeAllRanges();g.addRange(r);try{document.execCommand('copy')?ok():0}catch(e){}}
+  navigator.clipboard?navigator.clipboard.writeText(t).then(ok,sel):sel();
+}});
+})();
+</script>
+</body>
+</html>

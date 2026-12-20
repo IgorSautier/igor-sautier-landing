@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Trouve des clients qui ont déjà dit leur problème | Igor Sautier</title>
+<meta name="description" content="Tu donnes ton site, Claude cherche des professionnels qui ont besoin de toi, garde leurs mots exacts et prépare un message pour chacun.">
+<meta property="og:title" content="Trouve des clients qui ont déjà dit leur problème">
+<meta property="og:description" content="Tu donnes ton site, Claude cherche des professionnels qui ont besoin de toi, garde leurs mots exacts et prépare un message pour chacun.">
+<meta property="og:image" content="https://nevios.fr/og-image.jpg">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="bc9d294b-7ed0-4bb4-a810-b07bada25d07"></script>
+<style>
+@font-face{font-family:'Outfit';font-weight:400 800;font-display:swap;src:url(/fonts/outfit-latin.woff2) format('woff2')}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{color-scheme:light dark;--accent:#BB111C;--on:#fff;--t1:#1a1a1a;--t2:#4d4a48;--t3:#6b6764;--bg:#f5f2ef;--tint:#ebe6e1;--card:#fff;--line:#ded9d3}
+@media (prefers-color-scheme:dark){:root{--accent:#ff6b70;--on:#1b1918;--t1:#f4f0ee;--t2:#cfc8c4;--t3:#a39b96;--bg:#1b1918;--tint:#2f2b29;--card:#252220;--line:#3d3835}}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',system-ui,sans-serif;font-size:17px;line-height:1.65;background:var(--bg);color:var(--t2);-webkit-font-smoothing:antialiased}
+.w{max-width:760px;margin:0 auto;padding:0 20px}
+a{color:var(--accent);text-underline-offset:3px}
+strong{color:var(--t1);font-weight:600}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.top{border-bottom:1px solid var(--line)}
+.top .w{display:flex;align-items:center;justify-content:space-between;height:56px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--t1);font-weight:700;font-size:16px;text-decoration:none}
+.brand img{width:34px;height:34px;border-radius:50%}
+.top .rdv{font-size:14px;font-weight:600}
+header.h{padding:36px 0 24px}
+h1{font-size:clamp(30px,6vw,42px);font-weight:800;line-height:1.12;color:var(--t1);text-wrap:balance}
+.promesse{font-size:19px;line-height:1.5;margin-top:14px}
+.infos{margin-top:16px;font-size:15px;color:var(--t3)}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .w{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none}
+.tabs .w::-webkit-scrollbar{display:none}
+.tabs button{flex:none;font:600 15px 'Outfit',system-ui,sans-serif;color:var(--t3);background:none;border:0;border-bottom:3px solid transparent;padding:15px 0 12px;cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--t1);border-color:var(--accent)}
+section.tab{padding:30px 0 10px;scroll-margin-top:52px}
+.js section.tab[hidden]{display:none}
+h2{font-size:26px;font-weight:700;line-height:1.25;color:var(--t1);margin:0 0 14px;text-wrap:balance}
+h3{font-size:20px;font-weight:700;line-height:1.3;color:var(--t1);margin:34px 0 10px}
+p,ul,ol{margin-bottom:16px}
+ul,ol{padding-left:22px}
+li{margin-bottom:7px}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;background:var(--tint);color:var(--t1);border-radius:4px;padding:2px 5px;overflow-wrap:anywhere}
+.etape{display:flex;gap:14px;align-items:baseline;margin:40px 0 12px}
+.etape b{flex:none;color:var(--accent);font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+.etape h3{margin:0;font-size:22px}
+.copie{margin:16px 0 22px;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.copie header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 16px;border-bottom:1px solid var(--line)}
+.copie header span{font-size:15px;font-weight:600;color:var(--t1);line-height:1.35}
+.copie button{flex:none;min-height:40px;min-width:78px;font:600 14px 'Outfit',system-ui,sans-serif;color:var(--on);background:var(--accent);border:0;border-radius:7px;padding:0 14px;cursor:pointer}
+.copie pre{white-space:pre-wrap;overflow-wrap:anywhere;font:400 16px/1.6 'Outfit',system-ui,sans-serif;color:var(--t1);padding:14px 16px 16px}
+.copie.cmd pre{font:400 14.5px/1.6 ui-monospace,Menlo,Consolas,monospace}
+.note{margin:18px 0 22px;padding:14px 16px;background:var(--tint);border-radius:10px}
+.note>:last-child{margin-bottom:0}
+.note>b{display:block;color:var(--t1);font-weight:700;margin-bottom:3px}
+.note.attention>b{color:var(--accent)}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:15px 0;font-weight:600;color:var(--t1);line-height:1.4}
+details>div{padding:0 0 8px}
+.tw{overflow-x:auto;margin:0 0 20px}
+table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.45}
+th,td{text-align:left;vertical-align:top;padding:11px 14px 11px 0;border-bottom:1px solid var(--line)}
+th{color:var(--t1);font-weight:700}
+.liens{list-style:none;padding:0}
+.liens li{padding:13px 0;border-bottom:1px solid var(--line);margin:0}
+.liens a{font-weight:600}
+.liens span{display:block;font-size:16px}
+.suite{display:flex;justify-content:flex-end;padding:14px 0 34px}
+.suite button{font:600 16px 'Outfit',system-ui,sans-serif;min-height:46px;color:var(--accent);background:none;border:1.5px solid var(--accent);border-radius:9px;padding:0 18px;cursor:pointer}
+footer{border-top:1px solid var(--line);padding:26px 0 46px;font-size:16px}
+footer p{margin-bottom:10px}
+.petit{font-size:14px;color:var(--t3)}
+@media print{.tabs,.suite,.copie button,.top .rdv{display:none}.js section.tab[hidden]{display:block!important}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="top"><div class="w"><a class="brand" href="/"><img src="/igor-avatar-sm.jpg" alt="" width="34" height="34">Igor Sautier</a><a class="rdv" href="https://cal.com/igor-sautier/audit-des-taches-automatisables">Prendre rendez-vous</a></div></div>
+<header class="h"><div class="w"><h1>Trouve des clients qui ont déjà dit leur problème</h1><p class="promesse">Tu donnes ton site, Claude cherche des professionnels qui ont besoin de toi, garde leurs mots exacts et prépare un message pour chacun.</p><p class="infos">30 minutes pour tes 10 premiers prospects. Le skill est gratuit. Claude Code conseillé, avec un abonnement Claude.</p></div></header>
+<nav class="tabs" aria-label="Parties du guide"><div class="w" role="tablist"><button type="button" role="tab" id="t-demarrer" data-t="demarrer" aria-controls="demarrer">Démarrer</button><button type="button" role="tab" id="t-chercher" data-t="chercher" aria-controls="chercher">Où chercher</button><button type="button" role="tab" id="t-regles" data-t="regles" aria-controls="regles">Règles</button><button type="button" role="tab" id="t-prompts" data-t="prompts" aria-controls="prompts">Prompts</button><button type="button" role="tab" id="t-exemple" data-t="exemple" aria-controls="exemple">Exemple complet</button><button type="button" role="tab" id="t-blocages" data-t="blocages" aria-controls="blocages">Si ça bloque</button><button type="button" role="tab" id="t-ressources" data-t="ressources" aria-controls="ressources">Ressources</button></div></nav>
+<main class="w">
+<section class="tab" id="demarrer" role="tabpanel" aria-labelledby="t-demarrer">
+<h2>Démarrer</h2>
+<p>Le skill <strong>lead-finder</strong> réunit 4 outils : il cherche les messages publics, remplit une fiche par prospect, trouve l'adresse professionnelle et prépare les messages. Toi, tu valides.</p>
+<div class="note attention"><b>Attention</b><p>Vise 10 à 30 prospects par lot, pas des milliers. Au-delà, tu ne peux plus vérifier, les réseaux te bloquent et la loi se complique. Dix messages qui parlent du vrai problème de la personne valent mieux que mille messages identiques. Lis l'onglet <a href="#regles">Règles</a> avant ton premier envoi.</p></div>
+
+<div class="etape"><b>1</b><h3>Installe le skill lead-finder</h3></div>
+<p>Un <strong>skill</strong> est un dossier d'instructions que Claude suit quand tu l'appelles.</p>
+<h3>Dans l'application Claude ou sur claude.ai</h3>
+<ul><li><a href="/guides/fichiers/prospect/skill-lead-finder.zip">Télécharge skill-lead-finder.zip</a> et ne le décompresse pas.</li>
+<li>Ouvre <a href="https://claude.ai/plugins">claude.ai/plugins</a> (ou Plugins dans le menu), clique sur <strong>Add</strong>, puis <strong>Upload plugin</strong>, et choisis le ZIP.</li>
+<li>Ton menu affiche encore « Customize » ? Passe par Customize, Skills, le bouton +, puis <strong>Upload a skill</strong>.</li></ul>
+<h3>Dans Claude Code</h3>
+<div class="copie cmd"><header><span>Windows (PowerShell)</span><button type="button">Copier</button></header><pre>$z = "$env:TEMP\skill-lead-finder.zip"
+Invoke-WebRequest https://nevios.fr/guides/fichiers/prospect/skill-lead-finder.zip -OutFile $z
+Expand-Archive $z "$env:USERPROFILE\.claude\skills" -Force</pre></div>
+<div class="copie cmd"><header><span>Mac et Linux</span><button type="button">Copier</button></header><pre>mkdir -p ~/.claude/skills
+curl -fsSL https://nevios.fr/guides/fichiers/prospect/skill-lead-finder.zip -o /tmp/skill-lead-finder.zip
+unzip -o /tmp/skill-lead-finder.zip -d ~/.claude/skills</pre></div>
+
+<div class="note"><b>Ce que tu dois voir</b><p>Tape <code>/</code> dans Claude Code : <strong>lead-finder</strong> est dans la liste. Sinon, ouvre une nouvelle session.</p></div>
+<p>Les petits contrôles automatiques demandent <strong>Python</strong>. Sur Windows, s'il manque :</p>
+<div class="copie cmd"><header><span>Windows (PowerShell)</span><button type="button">Copier</button></header><pre>winget install --id Python.Python.3.12 --exact</pre></div>
+
+<div class="etape"><b>2</b><h3>Donne-lui ton site</h3></div>
+<div class="copie cmd"><header><span>Dans Claude Code</span><button type="button">Copier</button></header><pre>/lead-finder https://ton-site.fr</pre></div>
+<div class="note"><b>Ce que tu dois voir</b><p>Un résumé de ton offre en 5 lignes, le client visé et 8 à 12 phrases qu'il écrirait quand il a ton problème. Corrige-les : tout le reste en dépend.</p></div>
+
+<div class="etape"><b>3</b><h3>Choisis où chercher</h3></div>
+<p>Commence par ce que tu as déjà : les commentaires sous tes propres publications, tes messages, tes avis. Ensuite seulement, les forums, les avis publics et les commentaires sous les publications de ton secteur.</p>
+<p>Pour lire des commentaires sur un réseau, Claude a besoin d'un navigateur : <a href="https://claude.com/chrome">Claude in Chrome</a>. Ouvre la publication, et demande-lui de lire ce qui est visible. Sans navigateur, fais des captures et donne-les-lui.</p>
+
+<div class="etape"><b>4</b><h3>Valide la liste</h3></div>
+<p>Claude remplit <code>prospects.csv</code> : le problème, l'objectif, l'objection, la phrase exacte et le lien. Ouvre 3 liens au hasard. La phrase y est ? La liste est bonne.</p>
+<div class="note"><b>Ce que tu dois voir</b><p>Le contrôle affiche « 0 problème(s) ». Il refuse une fiche sans lien, sans phrase exacte, en double, ou celle de quelqu'un qui t'a déjà dit non.</p></div>
+
+<div class="etape"><b>5</b><h3>Relis les messages, puis envoie</h3></div>
+<p>Claude cherche l'adresse sur le site de chaque entreprise, écrit un message par personne et te les montre un par un. Avec Gmail connecté à Claude, demande des <strong>brouillons</strong>. Sinon, il crée des fichiers <code>.eml</code> à ouvrir dans ta messagerie.</p>
+<p>Envoie 5 messages. Attends les réponses avant d'en préparer d'autres.</p>
+<div class="suite"><button type="button" data-t="chercher">Suite : Où chercher</button></div></section>
+<section class="tab" id="chercher" role="tabpanel" aria-labelledby="t-chercher">
+<h2>Où chercher</h2>
+<h3>Les meilleures sources, dans l'ordre</h3>
+<div class="tw"><table><tr><th>Source</th><th>Pourquoi</th><th>Comment</th></tr>
+<tr><td>Tes commentaires et messages</td><td>Ils te connaissent déjà</td><td>Copie ou capture, à donner à Claude</td></tr>
+<tr><td>Tes anciens devis sans réponse</td><td>Le besoin a existé</td><td>Reprends la conversation, pas une campagne</td></tr>
+<tr><td>Forums et groupes ouverts de ton métier</td><td>Les gens y décrivent leur problème</td><td>Recherche web avec leurs mots</td></tr>
+<tr><td>Avis laissés à un logiciel concurrent</td><td>Les objections sont écrites noir sur blanc</td><td>Sites d'avis publics</td></tr>
+<tr><td>Commentaires sous une publication de ton secteur</td><td>Récent, mais mélangé</td><td>Navigateur, ce qui est visible</td></tr></table></div>
+
+<h3>Cherche leurs mots, pas les tiens</h3>
+<div class="tw"><table><tr><th>Ce que tu vends</th><th>Ce qu'ils écrivent</th></tr>
+<tr><td>Automatisation des commandes</td><td>« mes commandes se perdent dans mes DM »</td></tr>
+<tr><td>Logiciel de planning</td><td>« encore un client venu au mauvais créneau »</td></tr>
+<tr><td>Refonte de site</td><td>« personne ne m'appelle depuis mon site »</td></tr>
+<tr><td>Relance de factures</td><td>« je cours après mes paiements »</td></tr></table></div>
+
+<h3>Garder ou écarter</h3>
+<p>Un point si le problème est dit clairement, un s'il date de moins de 6 mois, un si ton offre le règle vraiment. Garde les fiches à 2 ou 3. Un like, un « super post » ou un nouvel abonné ne sont pas un besoin.</p>
+
+<h3>Et les outils qui collectent en masse ?</h3>
+<p>Il en existe, comme ceux d'<a href="https://apify.com/apify/instagram-comment-scraper">Apify</a>, payés au commentaire récupéré. Utiles pour étudier les questions sous <strong>tes</strong> publications. Pour démarcher, ils créent plus de problèmes que de clients : beaucoup de bruit, des particuliers dans la liste, et des conditions d'utilisation qui interdisent souvent la collecte automatique. Le skill ne les utilise pas.</p>
+<div class="suite"><button type="button" data-t="regles">Suite : Règles</button></div></section>
+<section class="tab" id="regles" role="tabpanel" aria-labelledby="t-regles">
+<h2>Règles</h2>
+<p>Je ne suis pas juriste. Voici l'essentiel pour la France, avec les sources officielles.</p>
+<div class="tw"><table><tr><th>Tu écris à</th><th>La règle</th></tr>
+<tr><td>Un particulier</td><td>Il te faut son accord <strong>avant</strong> le premier message commercial</td></tr>
+<tr><td>Un professionnel, pour son activité</td><td>Possible sans accord préalable, s'il sait d'où viennent ses coordonnées, pourquoi tu écris, et s'il peut refuser simplement</td></tr>
+<tr><td>Quelqu'un qui a dit non</td><td>Plus jamais. Garde une liste des refus</td></tr></table></div>
+<p>Source : <a href="https://www.cnil.fr/fr/communication-electronique-quelles-regles">CNIL, communications aux prospects</a>. « C'était public » ne suffit pas : en 2024, la CNIL a infligé <a href="https://cnil.fr/fr/aspiration-de-donnees-sanction-de-240-000-euros-lencontre-de-la-societe-kaspr">240 000 euros d'amende</a> à une société qui avait notamment collecté des coordonnées masquées sur LinkedIn.</p>
+
+<h3>Ce que le skill fait pour toi</h3>
+<ul><li>Il prend l'adresse affichée sur le site de l'entreprise, en préférant <code>contact@</code>, et note la page. Il ne devine pas d'adresse.</li>
+<li>Il refuse un message qui ne dit pas d'où tu connais la personne, ou qui n'offre pas de moyen de refuser.</li>
+<li>Il garde les refus dans <code>opposition.csv</code> et bloque ces noms ensuite.</li>
+<li>Il n'envoie rien sans ton oui, message par message.</li></ul>
+
+<h3>Ce qui reste de ta responsabilité</h3>
+<ul><li>Vérifier que la personne est bien un professionnel.</li>
+<li>Respecter les règles de chaque réseau. LinkedIn et Instagram peuvent bloquer ton compte si tu collectes ou écris de façon automatique.</li>
+<li>Répondre si quelqu'un demande d'où viennent ses informations ou veut être effacé.</li>
+<li>Effacer les fiches sans suite. Un fichier oublié est un risque pour rien.</li></ul>
+
+<h3>Email, message privé ou réponse publique ?</h3>
+<div class="tw"><table><tr><th>Situation</th><th>Le meilleur choix</th></tr>
+<tr><td>Il a posé une question en public</td><td>Réponds en public, utilement, sans vendre</td></tr>
+<tr><td>Il te suit ou t'a déjà écrit</td><td>Message privé</td></tr>
+<tr><td>Son site affiche une adresse pour les demandes</td><td>Email court</td></tr>
+<tr><td>Son site n'a qu'un formulaire</td><td>Le formulaire, et rien d'autre</td></tr></table></div>
+<div class="suite"><button type="button" data-t="prompts">Suite : Prompts</button></div></section>
+<section class="tab" id="prompts" role="tabpanel" aria-labelledby="t-prompts">
+<h2>Prompts</h2>
+<p>À utiliser avec le skill installé, dans la même conversation. Remplace ce qui est entre crochets.</p>
+<h3>1. Préparer</h3>
+<p>À faire une seule fois, c'est la base.</p>
+<div class="copie"><header><span>Trouver les mots de tes clients</span><button type="button">Copier</button></header><pre>/lead-finder https://[ton-site].fr
+
+Avant de chercher, lis ces messages de mes vrais clients : [coller 5 à 10 messages, sans les noms]. Relève leurs mots pour dire le problème, ce qu'ils espéraient et ce qui les faisait hésiter. Propose 10 phrases à chercher, et 5 signes qui montrent que quelqu'un n'est pas un client pour moi. Attends ma validation.</pre></div>
+<h3>2. Chercher</h3>
+<p>Le plus rentable, et presque personne ne le fait.</p>
+<div class="copie"><header><span>Les prospects déjà chez toi</span><button type="button">Copier</button></header><pre>Utilise le skill lead-finder. Voici les commentaires et messages reçus sous mes publications : [captures ou export].
+
+Garde les professionnels qui décrivent un problème que je règle. Pour chacun : phrase exacte, ce que tu en déduis (marqué « déduit »), note sur 3. Écarte les compliments, les curieux et les concurrents, et dis combien tu en écartes.</pre></div>
+<p>Avec Claude in Chrome, une publication ouverte devant toi.</p>
+<div class="copie"><header><span>Lire une publication</span><button type="button">Copier</button></header><pre>Utilise le skill lead-finder. La publication est ouverte dans mon navigateur. Lis seulement les commentaires visibles, 50 au maximum, sans te connecter ailleurs ni contourner un blocage.
+
+Relève ceux d'un professionnel qui exprime un besoin lié à [ton offre]. Phrase exacte, lien, date. S'il n'y en a aucun, dis-le.</pre></div>
+<p>Pour les objections, sans démarcher personne.</p>
+<div class="copie"><header><span>Comprendre les hésitations</span><button type="button">Copier</button></header><pre>Cherche des avis publics sur [concurrent ou type de service], écrits par des [métier]. Regroupe les reproches par thème, avec une phrase exacte et un lien pour chacun. Puis dis-moi à quelles 3 objections ma page [adresse] ne répond pas, et propose la phrase à ajouter. Aucune liste de noms.</pre></div>
+<h3>3. Écrire</h3>
+<p>Quand ta liste est validée.</p>
+<div class="copie"><header><span>Un message par personne</span><button type="button">Copier</button></header><pre>Utilise le skill lead-finder. Écris les messages pour les lignes [1 à 5] de prospects.csv.
+
+Ce que je propose : [offre en une phrase]. Ma preuve réelle : [résultat, client qui accepte d'être cité, démonstration].
+Entre 80 et 120 mots. Commence par l'endroit où j'ai lu son message. Donne une idée utile même s'il n'achète rien. Termine par une question simple, mon nom, et « Répondez non et je ne vous écris plus. » Montre-les-moi un par un.</pre></div>
+<p>Avant le premier envoi.</p>
+<div class="copie"><header><span>Te mettre à sa place</span><button type="button">Copier</button></header><pre>Relis ce message comme si tu étais [métier du prospect], pressé, qui reçoit 10 démarchages par semaine : [message].
+
+À quelle phrase tu arrêtes de lire ? Qu'est-ce qui sonne automatique, flatteur ou trop bien renseigné sur toi ? Réécris seulement ces passages.</pre></div>
+<h3>4. Suivre</h3>
+<p>Une seule fois, au bout d'une semaine.</p>
+<div class="copie"><header><span>La relance qui sert à quelque chose</span><button type="button">Copier</button></header><pre>Voici mon message et l'absence de réponse depuis 7 jours : [message]. Écris une relance de 50 mots maximum qui apporte un élément nouveau : [exemple, réponse à son objection, lien utile]. Pas de « je me permets ». Si tu n'as rien de nouveau à apporter, dis-moi de ne pas relancer.</pre></div>
+<p>Après 20 envois.</p>
+<div class="copie"><header><span>Apprendre des réponses</span><button type="button">Copier</button></header><pre>Voici mes 20 derniers messages et leurs réponses : [coller]. Quelles sources ont donné des réponses ? Quelles phrases reviennent dans les refus ? Vingt messages, c'est peu : sépare les faits des suppositions. Propose UN seul changement pour les 20 prochains. Ajoute les refus à opposition.csv.</pre></div>
+<div class="suite"><button type="button" data-t="exemple">Suite : Exemple complet</button></div></section>
+<section class="tab" id="exemple" role="tabpanel" aria-labelledby="t-exemple">
+<h2>Exemple complet</h2>
+<p>Léa aide les traiteurs à organiser leurs commandes. Elle veut ses premiers clients. C'est un exemple avec des noms inventés, pas un cas client.</p>
+<div class="etape"><b>1</b><h3>Elle lance le skill</h3></div>
+<div class="copie cmd"><header><span>Ce qu'elle tape</span><button type="button">Copier</button></header><pre>/lead-finder https://lea-exemple.fr</pre></div>
+<p>Claude propose « optimiser la gestion de commandes ». Elle corrige : un traiteur dit « je note tout dans mon téléphone » ou « j'ai oublié une commande ».</p>
+<div class="etape"><b>2</b><h3>Elle cherche à deux endroits</h3></div>
+<p>Sous ses propres publications, puis sous celle d'un fournisseur de traiteurs. Claude lit 46 commentaires, en garde 4 et en écarte 42 : des particuliers, des compliments, deux concurrents.</p>
+<div class="etape"><b>3</b><h3>Elle vérifie une fiche</h3></div>
+<div class="tw"><table><tr><th>Champ</th><th>Contenu</th></tr>
+<tr><td>Problème</td><td>« Mes commandes sont perdues dans mes DM »</td></tr>
+<tr><td>Objectif</td><td>« Mon but cette année : tous mes week-ends complets »</td></tr>
+<tr><td>Objection</td><td>Déduit : pas le temps d'apprendre un logiciel</td></tr>
+<tr><td>Adresse</td><td>contact@, trouvée dans les mentions légales</td></tr></table></div>
+<p>Elle ouvre le lien : les deux phrases y sont. L'objection est une supposition, et c'est écrit.</p>
+<div class="etape"><b>4</b><h3>Elle envoie ce message</h3></div>
+<div class="copie"><header><span>Le message validé</span><button type="button">Copier</button></header><pre>Objet : Vos commandes perdues dans les DM
+
+Bonjour Marc,
+
+J'ai lu votre commentaire sous la publication de [fournisseur] : vos commandes se perdent dans vos messages.
+
+Une chose à essayer dès ce week-end : une réponse enregistrée qui demande toujours la date, le nombre de personnes et l'adresse. Vous copiez la réponse dans un seul tableau, et plus rien ne reste dans les messages.
+
+De mon côté, j'installe ce circuit pour les traiteurs, sans nouveau logiciel à apprendre. Je peux vous montrer sur 3 de vos commandes, en 15 minutes.
+
+Combien de commandes recevez-vous par message un week-end normal ?
+
+Léa, lea-exemple.fr
+Répondez non et je ne vous écris plus.</pre></div>
+<p>Même si Marc ne répond pas, il a reçu quelque chose d'utile. C'est ce qui sépare ce message d'un démarchage.</p>
+<div class="suite"><button type="button" data-t="blocages">Suite : Si ça bloque</button></div></section>
+<section class="tab" id="blocages" role="tabpanel" aria-labelledby="t-blocages">
+<h2>Si ça bloque</h2>
+<details><summary>Claude dit qu'il ne peut pas lire Instagram ou LinkedIn</summary><div><p>C'est normal sans navigateur : ces sites demandent une connexion. Utilise Claude in Chrome sur une publication que tu as ouverte, ou donne des captures.</p></div></details>
+<details><summary>Le réseau affiche un avertissement ou une vérification</summary><div><p>Arrête-toi pour la journée. Reprends à la main, plus lentement. Ne cherche pas à contourner : tu risques ton compte.</p></div></details>
+<details><summary>Il trouve très peu de prospects</summary><div><p>Tes phrases ressemblent sans doute à ton argumentaire. Colle 5 messages de vrais clients et recommence avec leurs mots. Trois bons prospects restent un bon résultat.</p></div></details>
+<details><summary>Une phrase « exacte » n'est pas dans la page</summary><div><p>Supprime la fiche et demande à Claude de rouvrir chaque lien avant de continuer. N'écris jamais à quelqu'un à partir d'une phrase que tu n'as pas vue.</p></div></details>
+<details><summary>Aucune adresse trouvée</summary><div><p>L'entreprise n'en publie pas, ou son site refuse la lecture. Passe par son formulaire ou réponds là où elle a écrit. Une adresse devinée a peu de chances d'être bien reçue.</p></div></details>
+<details><summary>Mes messages partent en spam</summary><div><p>Envoie depuis ton adresse habituelle, peu à la fois, sans pièce jointe et avec un seul lien. Vérifie avec ton hébergeur que SPF, DKIM et DMARC sont actifs : ce sont les réglages qui prouvent que l'email vient de toi.</p></div></details>
+<details><summary>Le fichier .eml s'ouvre en lecture seule</summary><div><p>Certaines messageries ne le traitent pas comme un brouillon. Copie le texte dans un nouveau message, ou connecte Gmail à Claude et demande un brouillon.</p></div></details>
+<details><summary>Quelqu'un me demande où j'ai eu son adresse</summary><div><p>Réponds tout de suite avec le lien noté dans la fiche, propose de l'effacer, et fais-le. C'est pour ça que la colonne <code>email_source</code> existe.</p></div></details>
+<div class="suite"><button type="button" data-t="ressources">Suite : Ressources</button></div></section>
+<section class="tab" id="ressources" role="tabpanel" aria-labelledby="t-ressources">
+<h2>Ressources</h2>
+<h3>Les outils</h3>
+<ul class="liens">
+<li><a href="/guides/fichiers/prospect/skill-lead-finder.zip">skill-lead-finder.zip</a><span>Le skill de la vidéo, avec ses contrôles.</span></li>
+<li><a href="https://claude.com/chrome">Claude in Chrome</a><span>Pour que Claude lise la page ouverte devant toi.</span></li>
+</ul>
+<h3>Les règles</h3>
+<ul class="liens">
+<li><a href="https://www.cnil.fr/fr/communication-electronique-quelles-regles">CNIL : écrire à ses prospects</a><span>En français. Particuliers, professionnels, refus : la page à lire en premier.</span></li>
+<li><a href="https://www.cnil.fr/fr/reconstitution-adresses-professionnelles-quel-cadre">CNIL : deviner une adresse professionnelle</a><span>Dans quels cas c'est permis, et pourquoi le skill ne le fait pas.</span></li>
+</ul>
+<h3>Pour que les clients viennent à toi</h3>
+<ul class="liens">
+<li><a href="/guides/google">Mon guide Google Ads</a><span>Pour toucher ceux qui cherchent déjà ton service.</span></li>
+<li><a href="/guides/seo">Mon guide SEO</a><span>Pour apparaître sans payer chaque clic.</span></li>
+</ul>
+</section>
+
+</main>
+<footer><div class="w">
+<p><strong>Tu bloques ?</strong> Réponds au mail qui t'a amené ici, je lis tout. Ou pose ta question sur <a href="https://discord.com/invite/Mvq8UNaRQf?src=guide-prospect">le Discord</a> : j'y réponds en direct chaque samedi à 18 h.</p>
+<p><strong>Tu veux que ce soit installé chez toi ?</strong> <a href="https://cal.com/igor-sautier/audit-des-taches-automatisables">Réserve 30 minutes avec moi</a>.</p>
+<p class="petit">Guide vérifié le 20 décembre 2026. © Igor Sautier, Nevios · <a href="/mentions-legales">Mentions légales</a></p>
+</div></footer>
+<script>
+(function(){
+document.documentElement.classList.add('js');
+var b=[].slice.call(document.querySelectorAll('[role=tab]')),s=[].slice.call(document.querySelectorAll('section.tab'));
+function go(id,scroll){
+  var el=id&&document.getElementById(id),sec=el&&el.closest('section.tab');
+  if(!sec){sec=s[0];el=null}
+  s.forEach(function(x){x.hidden=x!==sec});
+  b.forEach(function(x){var on=x.dataset.t===sec.id;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;
+    if(on){var p=x.parentNode;p.scrollLeft=x.offsetLeft-p.offsetLeft-20}});
+  if(scroll){(el||sec).scrollIntoView()}
+}
+function open(id){history.pushState(null,'','#'+id);go(id,true)}
+b.forEach(function(x,i){x.onclick=function(){open(x.dataset.t)};
+  x.onkeydown=function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){var n=b[(i+d+b.length)%b.length];n.focus();open(n.dataset.t)}}});
+[].forEach.call(document.querySelectorAll('.suite button'),function(x){x.onclick=function(){open(x.dataset.t)}});
+window.addEventListener('popstate',function(){go(location.hash.slice(1),true)});
+window.addEventListener('hashchange',function(){go(location.hash.slice(1),true)});
+go(location.hash.slice(1),!!location.hash);
+[].forEach.call(document.querySelectorAll('.copie button'),function(x){x.onclick=function(){
+  var pre=x.closest('.copie').querySelector('pre'),t=pre.textContent;
+  function ok(){x.textContent='Copié';setTimeout(function(){x.textContent='Copier'},1600)}
+  function sel(){var r=document.createRange();r.selectNodeContents(pre);var g=getSelection();g.removeAllRanges();g.addRange(r);try{document.execCommand('copy')?ok():0}catch(e){}}
+  navigator.clipboard?navigator.clipboard.writeText(t).then(ok,sel):sel();
+}});
+})();
+</script>
+</body>
+</html>
