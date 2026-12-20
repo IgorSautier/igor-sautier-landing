@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Fais tes reels en code avec Claude | Igor Sautier</title>
+<meta name="description" content="Tu écris une idée, Claude écrit le script, dessine chaque scène en code et te rend une vidéo prête à publier. Aucun crédit vidéo.">
+<meta property="og:title" content="Fais tes reels en code avec Claude">
+<meta property="og:description" content="Tu écris une idée, Claude écrit le script, dessine chaque scène en code et te rend une vidéo prête à publier. Aucun crédit vidéo.">
+<meta property="og:image" content="https://nevios.fr/og-image.jpg">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="bc9d294b-7ed0-4bb4-a810-b07bada25d07"></script>
+<style>
+@font-face{font-family:'Outfit';font-weight:400 800;font-display:swap;src:url(/fonts/outfit-latin.woff2) format('woff2')}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{color-scheme:light dark;--accent:#BB111C;--on:#fff;--t1:#1a1a1a;--t2:#4d4a48;--t3:#6b6764;--bg:#f5f2ef;--tint:#ebe6e1;--card:#fff;--line:#ded9d3}
+@media (prefers-color-scheme:dark){:root{--accent:#ff6b70;--on:#1b1918;--t1:#f4f0ee;--t2:#cfc8c4;--t3:#a39b96;--bg:#1b1918;--tint:#2f2b29;--card:#252220;--line:#3d3835}}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',system-ui,sans-serif;font-size:17px;line-height:1.65;background:var(--bg);color:var(--t2);-webkit-font-smoothing:antialiased}
+.w{max-width:760px;margin:0 auto;padding:0 20px}
+a{color:var(--accent);text-underline-offset:3px}
+strong{color:var(--t1);font-weight:600}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.top{border-bottom:1px solid var(--line)}
+.top .w{display:flex;align-items:center;justify-content:space-between;height:56px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--t1);font-weight:700;font-size:16px;text-decoration:none}
+.brand img{width:34px;height:34px;border-radius:50%}
+.top .rdv{font-size:14px;font-weight:600}
+header.h{padding:36px 0 24px}
+h1{font-size:clamp(30px,6vw,42px);font-weight:800;line-height:1.12;color:var(--t1);text-wrap:balance}
+.promesse{font-size:19px;line-height:1.5;margin-top:14px}
+.infos{margin-top:16px;font-size:15px;color:var(--t3)}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .w{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none}
+.tabs .w::-webkit-scrollbar{display:none}
+.tabs button{flex:none;font:600 15px 'Outfit',system-ui,sans-serif;color:var(--t3);background:none;border:0;border-bottom:3px solid transparent;padding:15px 0 12px;cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--t1);border-color:var(--accent)}
+section.tab{padding:30px 0 10px;scroll-margin-top:52px}
+.js section.tab[hidden]{display:none}
+h2{font-size:26px;font-weight:700;line-height:1.25;color:var(--t1);margin:0 0 14px;text-wrap:balance}
+h3{font-size:20px;font-weight:700;line-height:1.3;color:var(--t1);margin:34px 0 10px}
+p,ul,ol{margin-bottom:16px}
+ul,ol{padding-left:22px}
+li{margin-bottom:7px}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;background:var(--tint);color:var(--t1);border-radius:4px;padding:2px 5px;overflow-wrap:anywhere}
+.etape{display:flex;gap:14px;align-items:baseline;margin:40px 0 12px}
+.etape b{flex:none;color:var(--accent);font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+.etape h3{margin:0;font-size:22px}
+.copie{margin:16px 0 22px;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.copie header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 16px;border-bottom:1px solid var(--line)}
+.copie header span{font-size:15px;font-weight:600;color:var(--t1);line-height:1.35}
+.copie button{flex:none;min-height:40px;min-width:78px;font:600 14px 'Outfit',system-ui,sans-serif;color:var(--on);background:var(--accent);border:0;border-radius:7px;padding:0 14px;cursor:pointer}
+.copie pre{white-space:pre-wrap;overflow-wrap:anywhere;font:400 16px/1.6 'Outfit',system-ui,sans-serif;color:var(--t1);padding:14px 16px 16px}
+.copie.cmd pre{font:400 14.5px/1.6 ui-monospace,Menlo,Consolas,monospace}
+.note{margin:18px 0 22px;padding:14px 16px;background:var(--tint);border-radius:10px}
+.note>:last-child{margin-bottom:0}
+.note>b{display:block;color:var(--t1);font-weight:700;margin-bottom:3px}
+.note.attention>b{color:var(--accent)}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:15px 0;font-weight:600;color:var(--t1);line-height:1.4}
+details>div{padding:0 0 8px}
+.tw{overflow-x:auto;margin:0 0 20px}
+table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.45}
+th,td{text-align:left;vertical-align:top;padding:11px 14px 11px 0;border-bottom:1px solid var(--line)}
+th{color:var(--t1);font-weight:700}
+.liens{list-style:none;padding:0}
+.liens li{padding:13px 0;border-bottom:1px solid var(--line);margin:0}
+.liens a{font-weight:600}
+.liens span{display:block;font-size:16px}
+.suite{display:flex;justify-content:flex-end;padding:14px 0 34px}
+.suite button{font:600 16px 'Outfit',system-ui,sans-serif;min-height:46px;color:var(--accent);background:none;border:1.5px solid var(--accent);border-radius:9px;padding:0 18px;cursor:pointer}
+footer{border-top:1px solid var(--line);padding:26px 0 46px;font-size:16px}
+footer p{margin-bottom:10px}
+.petit{font-size:14px;color:var(--t3)}
+@media print{.tabs,.suite,.copie button,.top .rdv{display:none}.js section.tab[hidden]{display:block!important}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="top"><div class="w"><a class="brand" href="/"><img src="/igor-avatar-sm.jpg" alt="" width="34" height="34">Igor Sautier</a><a class="rdv" href="https://cal.com/igor-sautier/audit-des-taches-automatisables">Prendre rendez-vous</a></div></div>
+<header class="h"><div class="w"><h1>Fais tes reels en code avec Claude</h1><p class="promesse">Tu écris une idée, Claude écrit le script, dessine chaque scène en code et te rend une vidéo prête à publier. Aucun crédit vidéo.</p><p class="infos">Compte 30 à 45 minutes la première fois, installation comprise. Il te faut un ordinateur et un abonnement Claude payant.</p></div></header>
+<nav class="tabs" aria-label="Parties du guide"><div class="w" role="tablist"><button type="button" role="tab" id="t-demarrer" data-t="demarrer" aria-controls="demarrer">Démarrer</button><button type="button" role="tab" id="t-choisir" data-t="choisir" aria-controls="choisir">Quand l'utiliser</button><button type="button" role="tab" id="t-prompts" data-t="prompts" aria-controls="prompts">Prompts</button><button type="button" role="tab" id="t-exemple" data-t="exemple" aria-controls="exemple">Exemple complet</button><button type="button" role="tab" id="t-blocages" data-t="blocages" aria-controls="blocages">Si ça bloque</button><button type="button" role="tab" id="t-ressources" data-t="ressources" aria-controls="ressources">Ressources</button></div></nav>
+<main class="w">
+<section class="tab" id="demarrer" role="tabpanel" aria-labelledby="t-demarrer">
+<h2>Démarrer</h2>
+<p>Un générateur vidéo te facture chaque essai. Ici, Claude écrit une page web animée, et un outil gratuit, <a href="https://github.com/heygen-com/hyperframes">HyperFrames</a>, la photographie image par image pour en faire un MP4. Tout se passe sur ton ordinateur.</p>
+<p>Voici ce que donne l'exemple fourni dans le skill. Les dessins, la voix et la miniature ont été faits sans générateur vidéo :</p>
+<p><video controls playsinline preload="none" poster="/guides/fichiers/code/exemple-miniature.jpg" src="/guides/fichiers/code/exemple-reel.mp4" style="display:block;width:100%;max-width:300px;aspect-ratio:9/16;border-radius:14px"></video></p>
+
+<div class="etape"><b>1</b><h3>Installe Claude Code</h3></div>
+<p>C'est la version de Claude qui peut créer des fichiers et lancer des commandes sur ton ordinateur. Elle demande un abonnement payant (Pro ou plus). Si tu ne l'as pas encore, suis l'<a href="/guides/ultracode">étape 1 de mon guide Ultracode</a>.</p>
+
+<div class="etape"><b>2</b><h3>Installe les deux outils gratuits</h3></div>
+<p>Node fait tourner HyperFrames, FFmpeg fabrique le fichier vidéo. Ouvre un terminal (PowerShell sur Windows) et colle la ligne de ton système.</p>
+<div class="copie cmd"><header><span>Windows (PowerShell)</span><button type="button">Copier</button></header><pre>winget install OpenJS.NodeJS.LTS
+winget install Gyan.FFmpeg</pre></div>
+<div class="copie cmd"><header><span>Mac (avec Homebrew)</span><button type="button">Copier</button></header><pre>brew install node ffmpeg</pre></div>
+<p>Sur Mac, si <code>brew</code> n'est pas reconnu, installe d'abord <a href="https://brew.sh/fr/">Homebrew</a>. Ensuite, ferme le terminal, ouvres-en un nouveau et vérifie :</p>
+<div class="copie cmd"><header><span>Vérification</span><button type="button">Copier</button></header><pre>npx --yes hyperframes@0.10.56 doctor</pre></div>
+<div class="note"><b>Ce que tu dois voir</b><p>Une liste de lignes avec une coche. <strong>Node.js</strong>, <strong>FFmpeg</strong>, <strong>FFprobe</strong> et <strong>Chrome</strong> doivent être cochés. Les lignes TTS, BGM et Docker sont facultatives, ignore-les.</p></div>
+
+<div class="etape"><b>3</b><h3>Installe le skill</h3></div>
+<p>Un skill est un dossier d'instructions que Claude suit. Celui-ci contient la méthode, un modèle de reel complet et ta configuration.</p>
+<div class="copie cmd"><header><span>Windows (PowerShell)</span><button type="button">Copier</button></header><pre>$z = "$env:TEMP\reels-en-code.zip"
+Invoke-WebRequest https://nevios.fr/guides/fichiers/code/reels-en-code.zip -OutFile $z
+Expand-Archive $z "$env:USERPROFILE\.claude\skills" -Force</pre></div>
+<div class="copie cmd"><header><span>Mac et Linux</span><button type="button">Copier</button></header><pre>mkdir -p ~/.claude/skills
+curl -fsSL https://nevios.fr/guides/fichiers/code/reels-en-code.zip -o /tmp/reels-en-code.zip
+unzip -o /tmp/reels-en-code.zip -d ~/.claude/skills</pre></div>
+<p>Tu préfères à la main ? <a href="/guides/fichiers/code/reels-en-code.zip">Télécharge le ZIP</a>, décompresse-le et glisse le dossier <code>reels-en-code</code> dans <code>.claude/skills</code>, dans ton dossier utilisateur.</p>
+<div class="note"><b>Ce que tu dois voir</b><p>Crée un dossier pour tes reels, ouvre un terminal dedans et tape <code>claude</code>, puis <code>/skills</code>. Le skill <strong>reels-en-code</strong> est dans la liste.</p></div>
+
+<div class="etape"><b>4</b><h3>Règle ta configuration</h3></div>
+<p>Tu ne le fais qu'une fois : ton compte, ta cible, tes couleurs et ton mot-clé serviront à tous tes reels.</p>
+<div class="copie"><header><span>Ta configuration</span><button type="button">Copier</button></header><pre>/reels-en-code Remplis ma configuration avant de faire un reel.
+
+Compte : [@ton_compte]
+Activité : [ce que tu vends ou partages]
+Cible : [à qui tu parles, et ce qui l'énerve]
+Ton : [tutoiement ou vouvoiement, sérieux ou léger]
+Mot-clé à commenter : [MOT], et la personne reçoit : [ta ressource]
+Couleurs : [tes codes couleur, ou « propose-moi 3 palettes lisibles »]
+
+Montre-moi le fichier rempli à la fin.</pre></div>
+<div class="note"><b>Ce que tu dois voir</b><p>Claude affiche le contenu de <code>marque.json</code> avec tes informations.</p></div>
+
+<div class="etape"><b>5</b><h3>Demande ton premier reel</h3></div>
+<div class="copie"><header><span>Ton premier reel</span><button type="button">Copier</button></header><pre>/reels-en-code Fais un reel sur [ton sujet], pour [ta cible].
+
+Ce que je veux qu'elle retienne : [une seule idée].
+Ce que je sais d'expérience là-dessus : [2 ou 3 faits vrais, avec tes mots].
+
+Montre-moi le script et 3 accroches avant de coder les scènes.</pre></div>
+<p>Choisis ton accroche, Claude fait la suite. Il te demandera l'autorisation de lancer des commandes : ce sont celles qui créent et rendent la vidéo.</p>
+<div class="note"><b>Ce que tu dois voir</b><p>Un dossier <code>sortie</code> avec <code>reel.mp4</code> (1080 x 1920), <code>miniature.png</code> et <code>description.txt</code>. Pendant les tests, l'exemple de 21 secondes a été contrôlé et rendu en moins d'une minute.</p></div>
+<div class="suite"><button type="button" data-t="choisir">Suite : Quand l'utiliser</button></div></section>
+<section class="tab" id="choisir" role="tabpanel" aria-labelledby="t-choisir">
+<h2>Quand l'utiliser</h2>
+<p>Le code est très fort pour expliquer. Il ne remplace ni ton visage, ni des images réelles.</p>
+<div class="tw"><table><tr><th>Ta vidéo</th><th>Ce que je te conseille</th></tr>
+<tr><td>Expliquer une idée, une erreur, une méthode</td><td>Ce skill</td></tr>
+<tr><td>Montrer des chiffres, une évolution, un avant / après</td><td>Ce skill</td></tr>
+<tr><td>Une série de reels dans le même style</td><td>Ce skill : la configuration garde tout cohérent</td></tr>
+<tr><td>Raconter ton histoire, rassurer, vendre ta personne</td><td>Filme-toi</td></tr>
+<tr><td>Montrer un plat, un lieu, un chantier</td><td>Filme-le au téléphone</td></tr>
+<tr><td>Une scène réaliste impossible à filmer</td><td>Un générateur vidéo, là il vaut ses crédits</td></tr></table></div>
+
+<h3>Ce que ça coûte vraiment</h3>
+<p>Zéro crédit vidéo, et le rendu sur ton ordinateur est gratuit, autant de fois que tu veux. Par contre, quand Claude écrit un reel ou le corrige, ça compte dans la limite d'utilisation de ton abonnement.</p>
+<p>Trois réflexes pour économiser :</p>
+<ul><li>Valide le script <strong>avant</strong> les scènes : changer une phrase coûte beaucoup moins que refaire sept dessins.</li>
+<li>Regroupe tes corrections dans un seul message.</li>
+<li>Ouvre une nouvelle session par reel, pour ne pas traîner l'historique du précédent.</li></ul>
+
+<h3>Avec ou sans voix ?</h3>
+<div class="tw"><table><tr><th>Option</th><th>Pour qui</th></tr>
+<tr><td>Texte seul + un son ajouté dans Instagram</td><td>Pour commencer, c'est le plus rapide</td></tr>
+<tr><td>Ta voix enregistrée au téléphone</td><td>Mon conseil : c'est ce qui te distingue des vidéos faites à la chaîne</td></tr>
+<tr><td>Voix de synthèse gratuite, sur ton ordinateur</td><td>Pratique pour tester le rythme. Il n'y a qu'une voix française</td></tr></table></div>
+<p>Avec une voix, le skill recale chaque scène sur ce que tu dis. Le prompt est dans l'onglet suivant.</p>
+<div class="note attention"><b>Attention</b><p>« Illimité » ne veut pas dire « publie tout ». Un reel qui ne dit rien reste un reel qui ne dit rien, même gratuit. Garde ton énergie pour l'accroche et pour ce que toi seul sais.</p></div>
+<div class="suite"><button type="button" data-t="prompts">Suite : Prompts</button></div></section>
+<section class="tab" id="prompts" role="tabpanel" aria-labelledby="t-prompts">
+<h2>Prompts</h2>
+<h3>Créer</h3>
+<p>Quand les gens font tous la même erreur dans ton domaine. C'est le format de l'exemple.</p>
+<div class="copie"><header><span>Le diagnostic</span><button type="button">Copier</button></header><pre>/reels-en-code Fais un reel « diagnostic » sur ce problème : [problème que vit ta cible].
+
+Ce que tout le monde croit : [fausse cause].
+La vraie cause : [ce que tu constates].
+Quoi faire : [le geste à adopter].
+Comment vérifier que ça a marché : [signe visible].
+
+Une scène par étape. Montre le problème dès la première image, sans introduction. N'ajoute aucun chiffre que je ne t'ai pas donné. Propose 3 accroches avant de coder.</pre></div>
+<p>Quand tu as de vrais résultats à montrer. Les graphiques sont le point fort du code.</p>
+<div class="copie"><header><span>Les chiffres qui parlent</span><button type="button">Copier</button></header><pre>/reels-en-code Fais un reel à partir de ces chiffres : [colle tes données, avec la période et la source].
+
+Trouve l'information la plus surprenante et construis le reel autour d'elle seule. Utilise une courbe, des barres ou un compteur, avec des barres qui partent de zéro. Affiche la source en petit sur la scène du graphique.
+
+Avant de coder, dis-moi quelle information tu as choisie et pourquoi.</pre></div>
+<p>Quand tu as déjà un article, une newsletter ou un post qui a plu.</p>
+<div class="copie"><header><span>Recycler un contenu</span><button type="button">Copier</button></header><pre>/reels-en-code Voici un texte que j'ai écrit : [colle le texte].
+
+Trouve dedans 3 idées qui tiendraient chacune dans un reel de 25 secondes. Pour chacune, donne l'accroche, l'idée en une phrase et le dessin le plus parlant. Classe-les de la plus forte à la plus faible.
+
+Attends mon choix, puis fais le reel avec mes mots à moi, pas une version lissée.</pre></div>
+<p>Quand tu veux une semaine d'avance. Valide la liste avant de lancer la production.</p>
+<div class="copie"><header><span>Une série de 5 reels</span><button type="button">Copier</button></header><pre>/reels-en-code Prépare une série de 5 reels sur [thème], pour [cible].
+
+Étape 1 : un tableau avec, pour chaque reel, l'accroche, l'idée unique, la structure (diagnostic, avant / après ou liste courte) et le mot-clé. Deux reels ne doivent pas avoir le même type d'accroche.
+Étape 2 : attends ma validation.
+Étape 3 : fais-les un par un, en brouillon d'abord. Arrête-toi après le premier pour que je valide le style.</pre></div>
+
+<h3>Améliorer</h3>
+<p>Quand le reel est correct, mais que toi-même tu ne t'arrêterais pas dessus.</p>
+<div class="copie"><header><span>Muscler l'accroche</span><button type="button">Copier</button></header><pre>/reels-en-code Reprends le reel [nom du dossier]. Ne change que la scène 1.
+
+Écris 5 accroches avec 5 angles différents : problème vécu, erreur courante, résultat, contre-pied, coulisses. Pour chacune, dis quel dessin on verrait sur la toute première image, et ce qui pourrait faire décrocher. Choisis la meilleure, code-la, puis montre-moi la première image.</pre></div>
+<p>Quand le rendu ne te plaît pas, mais que tu ne sais pas dire pourquoi.</p>
+<div class="copie"><header><span>La critique sans pitié</span><button type="button">Copier</button></header><pre>/reels-en-code Ouvre la planche de contrôle du reel [nom du dossier] et critique-le comme quelqu'un qui fait défiler son téléphone, sans le son.
+
+Scène par scène : est-ce que je comprends le dessin sans lire la phrase ? Est-ce que le texte reste assez longtemps ? Est-ce qu'une scène peut disparaître ?
+
+Donne les 3 corrections qui changent le plus le résultat, applique-les, puis refais un brouillon.</pre></div>
+
+<h3>Ajouter une voix et publier</h3>
+<p>Claude te donne le texte, tu le lis avec le dictaphone de ton téléphone, puis tu poses le fichier dans le dossier du reel.</p>
+<div class="copie"><header><span>Ma voix sur le reel</span><button type="button">Copier</button></header><pre>/reels-en-code Ajoute ma voix au reel [nom du dossier].
+
+Donne-moi d'abord le texte à lire, une ligne par scène, et attends que j'ajoute mon enregistrement dans le dossier. Ensuite, transcris-le, recale chaque scène sur ma voix, et si j'ai changé des mots en parlant, corrige le texte à l'écran pour qu'il corresponde.
+
+Termine par un brouillon, et signale les scènes trop courtes pour leur dessin.</pre></div>
+<p>Quand la vidéo est bonne et qu'il ne reste que l'habillage.</p>
+<div class="copie"><header><span>Miniature et description</span><button type="button">Copier</button></header><pre>/reels-en-code Pour le reel [nom du dossier], propose 3 miniatures : 2 à 5 mots chacune, différents de l'accroche, avec un seul dessin fort. Dis-moi laquelle reste lisible en tout petit sur mon profil, et fais celle-là.
+
+Écris ensuite la description : première ligne « Commente [MOT] et [ce que je t'envoie] », puis 3 phrases qui apportent une information absente de la vidéo, puis 5 hashtags précis maximum.</pre></div>
+<div class="suite"><button type="button" data-t="exemple">Suite : Exemple complet</button></div></section>
+<section class="tab" id="exemple" role="tabpanel" aria-labelledby="t-exemple">
+<h2>Exemple complet</h2>
+<p>Prenons une pâtissière qui vend une formation en ligne pour débutants. Le personnage est inventé, mais la vidéo du début est bien sortie du skill, sur ce sujet.</p>
+<div class="etape"><b>1</b><h3>Elle part d'un problème, pas de son offre</h3></div>
+<p>Sa première idée : « Fais un reel sur ma formation en pâtisserie ». Ça marche, mais ça donne une pub. Elle préfère un problème que ses élèves connaissent tous :</p>
+<div class="copie"><header><span>Ce qu'elle colle</span><button type="button">Copier</button></header><pre>/reels-en-code Fais un reel « diagnostic » sur ce problème : le gâteau qui retombe à la sortie du four.
+
+Ce que tout le monde croit : la recette est mauvaise.
+La vraie cause : on ouvre souvent la porte du four trop tôt, la chaleur s'échappe et la pâte n'est pas encore assez prise pour tenir.
+Quoi faire : garder le four fermé pendant les trois quarts de la cuisson.
+Comment vérifier que c'est cuit : piquer au centre, la lame ressort sèche.
+
+Mot-clé : GÂTEAU. La personne reçoit ma fiche de cuisson.</pre></div>
+<div class="etape"><b>2</b><h3>Elle valide le script</h3></div>
+<div class="tw"><table><tr><th>Phrase</th><th>Ce qu'on voit</th></tr>
+<tr><td>1. Ton gâteau retombe dès qu'il sort du four ?</td><td>Le gâteau s'écrase</td></tr>
+<tr><td>2. Le problème, c'est rarement la recette.</td><td>Une fiche barrée</td></tr>
+<tr><td>3. C'est souvent la porte, ouverte trop tôt.</td><td>La porte du four s'ouvre</td></tr>
+<tr><td>4. La chaleur s'échappe, et la pâte ne tient pas encore.</td><td>La courbe de température chute</td></tr>
+<tr><td>5. Garde le four fermé les trois quarts de la cuisson.</td><td>Un compteur monte à 75 %</td></tr>
+<tr><td>6. Puis pique au centre : lame sèche, c'est cuit.</td><td>Le couteau, puis une coche</td></tr>
+<tr><td>7. Tu veux la méthode complète ?</td><td>Le mot GÂTEAU à commenter</td></tr></table></div>
+<p>Regarde l'ordre : chaque phrase répond à la question que pose la précédente. C'est ça qui donne envie de rester, plus que les effets.</p>
+<div class="etape"><b>3</b><h3>Elle ajoute la voix</h3></div>
+<p>Dans la vidéo du début, c'est la voix de synthèse gratuite. L'audio a été transcrit et les sept scènes recalées dessus : le reel est passé de 24 à 21 secondes.</p>
+<div class="etape"><b>4</b><h3>Elle corrige en une fois</h3></div>
+<div class="copie"><header><span>Ses corrections</span><button type="button">Copier</button></header><pre>/reels-en-code Sur le reel gateau :
+1. Scène 1 : le gâteau doit s'écraser plus tôt, dès la première seconde.
+2. Scène 4 : agrandis l'étiquette « porte ouverte ».
+3. Miniature : « Gâteau raplapla ? » au lieu du texte actuel.
+Ne touche à rien d'autre, refais un brouillon et montre-moi la planche.</pre></div>
+<div class="etape"><b>5</b><h3>Elle publie et garde ses préférences</h3></div>
+<p>Elle regarde la vidéo en entier sur son téléphone, la publie avec la miniature et la description, puis dit à Claude : « Enregistre dans ma configuration que je veux toujours une accroche en question ». Le prochain reel partira de là.</p>
+<div class="suite"><button type="button" data-t="blocages">Suite : Si ça bloque</button></div></section>
+<section class="tab" id="blocages" role="tabpanel" aria-labelledby="t-blocages">
+<h2>Si ça bloque</h2>
+<details><summary>« npx », « node » ou « ffmpeg » n'est pas reconnu</summary><div><p>Ferme <strong>toutes</strong> les fenêtres de terminal, Claude Code compris, puis rouvre-les : elles ne voient pas les outils installés après leur ouverture. Si l'erreur reste, recommence l'étape 2 et lis le message de <code>winget</code> ou <code>brew</code>.</p></div></details>
+<details><summary>« FFmpeg not found »</summary><div><p>Tape <code>ffmpeg -version</code>. Si rien ne s'affiche, réinstalle FFmpeg avec la commande de l'étape 2. La version <code>ffmpeg-static</code> installée dans un projet ne compte pas : HyperFrames l'ignore.</p></div></details>
+<details><summary>Le skill n'apparaît pas dans /skills</summary><div><p>Tape <code>/reload-skills</code>. Toujours rien ? La décompression a peut-être créé un dossier dans un dossier. Le bon chemin est <code>.claude/skills/reels-en-code/SKILL.md</code>, sans deuxième <code>reels-en-code</code> entre les deux.</p></div></details>
+<details><summary>Le contrôle affiche des avertissements en anglais</summary><div><p>Ceux qui parlent de <code>subcomposition</code> ou <code>track_too_dense</code> sont normaux : le skill garde tout dans un seul fichier pour que ce soit simple à corriger. Ceux qui signalent un texte hors zone ou trop bref méritent un coup d'œil. Seules les lignes <code>error</code> bloquent.</p></div></details>
+<details><summary>Le rendu est très lent</summary><div><p>Demande un brouillon pendant que tu corriges, et garde le rendu final pour la fin. Ferme les logiciels lourds : chaque processus de rendu ouvre son propre Chrome, avec environ 256 Mo de mémoire.</p></div></details>
+<details><summary>Un texte est coupé ou caché par les boutons d'Instagram</summary><div><p>Demande : « Remets tous les textes dans la zone sûre, entre 190 et 890 pixels de large et 250 et 1480 pixels de haut, puis refais la planche ». Si la phrase fait plus de 12 mots, raccourcis-la plutôt que de réduire la taille.</p></div></details>
+<details><summary>Je vois encore un bout de gâteau dans mon reel</summary><div><p>Claude a gardé un morceau du modèle. Dis-lui : « Il reste des éléments de l'exemple pâtisserie. Cherche-les dans index.html et dans miniature/index.html, remplace-les, puis vérifie la planche ».</p></div></details>
+<details><summary>La voix et les dessins sont décalés</summary><div><p>Tu t'es sans doute éloigné du texte en parlant. Demande : « Adapte les phrases à ce que je dis vraiment dans transcript.json, puis recale les scènes ».</p></div></details>
+<div class="suite"><button type="button" data-t="ressources">Suite : Ressources</button></div></section>
+<section class="tab" id="ressources" role="tabpanel" aria-labelledby="t-ressources">
+<h2>Ressources</h2>
+<h3>Le skill</h3>
+<ul class="liens">
+<li><a href="/guides/fichiers/code/reels-en-code.zip">reels-en-code.zip</a><span>Le skill, son modèle et ta configuration. Le réinstaller remet la configuration à zéro : garde une copie de ton <code>marque.json</code>.</span></li>
+</ul>
+<h3>Aller plus loin sur la vidéo en code</h3>
+<ul class="liens">
+<li><a href="https://github.com/heygen-com/hyperframes">HyperFrames sur GitHub</a><span>Le moteur de rendu, gratuit et open source (licence Apache 2.0).</span></li>
+<li><a href="https://hyperframes.heygen.com/guides/common-mistakes">Les erreurs courantes</a><span>En anglais. À ouvrir si ton message d'erreur n'est pas dans l'onglet précédent.</span></li>
+<li><a href="https://gsap.com/docs/v3/Eases/">Les courbes d'animation</a><span>En anglais. Pour voir la différence entre un mouvement sec, doux ou élastique, et demander le bon à Claude.</span></li>
+<li><a href="https://fonts.google.com/">Google Fonts</a><span>Pour choisir ta police : copie son nom exact dans <code>marque.json</code>.</span></li>
+</ul>
+<h3>Mieux te servir de Claude</h3>
+<ul class="liens">
+<li><a href="https://code.claude.com/docs/fr/skills">La doc des skills, en français</a><span>Pour modifier celui-ci ou créer le tien.</span></li>
+<li><a href="/guides/ultracode">Mon guide Ultracode</a><span>Pour lancer plusieurs agents à la fois, par exemple sur une série de scripts.</span></li>
+<li><a href="/ressources/guide-claude">Mon guide complet de Claude</a><span>Les offres, les modèles et les prompts de base.</span></li>
+</ul>
+<h3>Bon à savoir</h3>
+<p>HyperFrames envoie par défaut des statistiques d'utilisation anonymes à son éditeur. Pour les couper :</p>
+<div class="copie cmd"><header><span>Désactiver les statistiques</span><button type="button">Copier</button></header><pre>npx --yes hyperframes@0.10.56 telemetry disable</pre></div>
+</section>
+
+</main>
+<footer><div class="w">
+<p><strong>Tu bloques ?</strong> Réponds au mail qui t'a amené ici, je lis tout. Ou pose ta question sur <a href="https://discord.com/invite/Mvq8UNaRQf?src=guide-code">le Discord</a> : j'y réponds en direct chaque samedi à 18 h.</p>
+<p><strong>Tu veux que ce soit installé chez toi ?</strong> <a href="https://cal.com/igor-sautier/audit-des-taches-automatisables">Réserve 30 minutes avec moi</a>.</p>
+<p class="petit">Guide vérifié le 20 décembre 2026. © Igor Sautier, Nevios · <a href="/mentions-legales">Mentions légales</a></p>
+</div></footer>
+<script>
+(function(){
+document.documentElement.classList.add('js');
+var b=[].slice.call(document.querySelectorAll('[role=tab]')),s=[].slice.call(document.querySelectorAll('section.tab'));
+function go(id,scroll){
+  var el=id&&document.getElementById(id),sec=el&&el.closest('section.tab');
+  if(!sec){sec=s[0];el=null}
+  s.forEach(function(x){x.hidden=x!==sec});
+  b.forEach(function(x){var on=x.dataset.t===sec.id;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;
+    if(on){var p=x.parentNode;p.scrollLeft=x.offsetLeft-p.offsetLeft-20}});
+  if(scroll){(el||sec).scrollIntoView()}
+}
+function open(id){history.pushState(null,'','#'+id);go(id,true)}
+b.forEach(function(x,i){x.onclick=function(){open(x.dataset.t)};
+  x.onkeydown=function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){var n=b[(i+d+b.length)%b.length];n.focus();open(n.dataset.t)}}});
+[].forEach.call(document.querySelectorAll('.suite button'),function(x){x.onclick=function(){open(x.dataset.t)}});
+window.addEventListener('popstate',function(){go(location.hash.slice(1),true)});
+window.addEventListener('hashchange',function(){go(location.hash.slice(1),true)});
+go(location.hash.slice(1),!!location.hash);
+[].forEach.call(document.querySelectorAll('.copie button'),function(x){x.onclick=function(){
+  var pre=x.closest('.copie').querySelector('pre'),t=pre.textContent;
+  function ok(){x.textContent='Copié';setTimeout(function(){x.textContent='Copier'},1600)}
+  function sel(){var r=document.createRange();r.selectNodeContents(pre);var g=getSelection();g.removeAllRanges();g.addRange(r);try{document.execCommand('copy')?ok():0}catch(e){}}
+  navigator.clipboard?navigator.clipboard.writeText(t).then(ok,sel):sel();
+}});
+})();
+</script>
+</body>
+</html>
