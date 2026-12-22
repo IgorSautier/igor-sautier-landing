@@ -59,6 +59,19 @@ h1{font-size:32px;font-weight:800;line-height:1.15;margin-bottom:14px}
     'moyen': "Merci, je vais faire mieux. Réponds au mail si tu veux me dire ce qui manquait.",
     'pas-pour-moi': "Merci pour ta franchise. Réponds au mail pour me dire ce que tu aimerais lire."
   };
+  // ?profil=apprendre|entreprise : the two "Qu'est-ce que tu cherches ici ?" buttons of the Brevo emails.
+  // Brevo starts the "Prospects" automation from the click on profil=entreprise, so keep these values.
+  var PROFILS = {
+    'apprendre': "Tu veux apprendre à le faire toi-même. Rendez-vous mardi : chaque newsletter contient un tuto à refaire chez toi.",
+    'entreprise': "Tu veux que ce soit fait pour ton entreprise. Le plus rapide, c'est qu'on en parle 30 minutes en visio, sans engagement."
+  };
+  var profil = (new URLSearchParams(location.search).get('profil') || '').toLowerCase();
+  if (Object.prototype.hasOwnProperty.call(PROFILS, profil)) {
+    document.title = "C'est noté ! | Igor Sautier";
+    document.querySelector('h1').textContent = "C'est noté !";
+    document.getElementById('msg').textContent = PROFILS[profil];
+    return;
+  }
   var avis = (new URLSearchParams(location.search).get('avis') || '').toLowerCase();
   if (Object.prototype.hasOwnProperty.call(MESSAGES, avis)) document.getElementById('msg').textContent = MESSAGES[avis];
 })();
