@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ta machine à leads dans Claude | Igor Sautier</title>
+<meta name="description" content="Tu décris ton client idéal, Claude trouve les entreprises, leurs coordonnées publiées, les classe et écrit un email pour chacune.">
+<meta property="og:title" content="Ta machine à leads dans Claude">
+<meta property="og:description" content="Tu décris ton client idéal, Claude trouve les entreprises, leurs coordonnées publiées, les classe et écrit un email pour chacune.">
+<meta property="og:image" content="https://nevios.fr/og-image.jpg">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="bc9d294b-7ed0-4bb4-a810-b07bada25d07"></script>
+<style>
+@font-face{font-family:'Outfit';font-weight:400 800;font-display:swap;src:url(/fonts/outfit-latin.woff2) format('woff2')}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{color-scheme:light dark;--accent:#BB111C;--on:#fff;--t1:#1a1a1a;--t2:#4d4a48;--t3:#6b6764;--bg:#f5f2ef;--tint:#ebe6e1;--card:#fff;--line:#ded9d3}
+@media (prefers-color-scheme:dark){:root{--accent:#ff6b70;--on:#1b1918;--t1:#f4f0ee;--t2:#cfc8c4;--t3:#a39b96;--bg:#1b1918;--tint:#2f2b29;--card:#252220;--line:#3d3835}}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',system-ui,sans-serif;font-size:17px;line-height:1.65;background:var(--bg);color:var(--t2);-webkit-font-smoothing:antialiased}
+.w{max-width:760px;margin:0 auto;padding:0 20px}
+a{color:var(--accent);text-underline-offset:3px}
+strong{color:var(--t1);font-weight:600}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.top{border-bottom:1px solid var(--line)}
+.top .w{display:flex;align-items:center;justify-content:space-between;height:56px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--t1);font-weight:700;font-size:16px;text-decoration:none}
+.brand img{width:34px;height:34px;border-radius:50%}
+.top .rdv{font-size:14px;font-weight:600}
+header.h{padding:36px 0 24px}
+h1{font-size:clamp(30px,6vw,42px);font-weight:800;line-height:1.12;color:var(--t1);text-wrap:balance}
+.promesse{font-size:19px;line-height:1.5;margin-top:14px}
+.infos{margin-top:16px;font-size:15px;color:var(--t3)}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .w{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none}
+.tabs .w::-webkit-scrollbar{display:none}
+.tabs button{flex:none;font:600 15px 'Outfit',system-ui,sans-serif;color:var(--t3);background:none;border:0;border-bottom:3px solid transparent;padding:15px 0 12px;cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--t1);border-color:var(--accent)}
+section.tab{padding:30px 0 10px;scroll-margin-top:52px}
+.js section.tab[hidden]{display:none}
+h2{font-size:26px;font-weight:700;line-height:1.25;color:var(--t1);margin:0 0 14px;text-wrap:balance}
+h3{font-size:20px;font-weight:700;line-height:1.3;color:var(--t1);margin:34px 0 10px}
+p,ul,ol{margin-bottom:16px}
+ul,ol{padding-left:22px}
+li{margin-bottom:7px}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;background:var(--tint);color:var(--t1);border-radius:4px;padding:2px 5px;overflow-wrap:anywhere}
+.etape{display:flex;gap:14px;align-items:baseline;margin:40px 0 12px}
+.etape b{flex:none;color:var(--accent);font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+.etape h3{margin:0;font-size:22px}
+.copie{margin:16px 0 22px;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.copie header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 16px;border-bottom:1px solid var(--line)}
+.copie header span{font-size:15px;font-weight:600;color:var(--t1);line-height:1.35}
+.copie button{flex:none;min-height:40px;min-width:78px;font:600 14px 'Outfit',system-ui,sans-serif;color:var(--on);background:var(--accent);border:0;border-radius:7px;padding:0 14px;cursor:pointer}
+.copie pre{white-space:pre-wrap;overflow-wrap:anywhere;font:400 16px/1.6 'Outfit',system-ui,sans-serif;color:var(--t1);padding:14px 16px 16px}
+.copie.cmd pre{font:400 14.5px/1.6 ui-monospace,Menlo,Consolas,monospace}
+.note{margin:18px 0 22px;padding:14px 16px;background:var(--tint);border-radius:10px}
+.note>:last-child{margin-bottom:0}
+.note>b{display:block;color:var(--t1);font-weight:700;margin-bottom:3px}
+.note.attention>b{color:var(--accent)}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:15px 0;font-weight:600;color:var(--t1);line-height:1.4}
+details>div{padding:0 0 8px}
+.tw{overflow-x:auto;margin:0 0 20px}
+table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.45}
+th,td{text-align:left;vertical-align:top;padding:11px 14px 11px 0;border-bottom:1px solid var(--line)}
+th{color:var(--t1);font-weight:700}
+.liens{list-style:none;padding:0}
+.liens li{padding:13px 0;border-bottom:1px solid var(--line);margin:0}
+.liens a{font-weight:600}
+.liens span{display:block;font-size:16px}
+.suite{display:flex;justify-content:flex-end;padding:14px 0 34px}
+.suite button{font:600 16px 'Outfit',system-ui,sans-serif;min-height:46px;color:var(--accent);background:none;border:1.5px solid var(--accent);border-radius:9px;padding:0 18px;cursor:pointer}
+footer{border-top:1px solid var(--line);padding:26px 0 46px;font-size:16px}
+footer p{margin-bottom:10px}
+.petit{font-size:14px;color:var(--t3)}
+@media print{.tabs,.suite,.copie button,.top .rdv{display:none}.js section.tab[hidden]{display:block!important}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="top"><div class="w"><a class="brand" href="/"><img src="/igor-avatar-sm.jpg" alt="" width="34" height="34">Igor Sautier</a><a class="rdv" href="https://cal.com/igor-sautier/audit-des-taches-automatisables">Prendre rendez-vous</a></div></div>
+<header class="h"><div class="w"><h1>Ta machine à leads dans Claude</h1><p class="promesse">Tu décris ton client idéal, Claude trouve les entreprises, leurs coordonnées publiées, les classe et écrit un email pour chacune.</p><p class="infos">30 minutes pour ta première liste. Gratuit pour environ 800 entreprises par mois avec le plan gratuit d'Apify.</p></div></header>
+<nav class="tabs" aria-label="Parties du guide"><div class="w" role="tablist"><button type="button" role="tab" id="t-demarrer" data-t="demarrer" aria-controls="demarrer">Démarrer</button><button type="button" role="tab" id="t-chercher" data-t="chercher" aria-controls="chercher">Bien chercher</button><button type="button" role="tab" id="t-regles" data-t="regles" aria-controls="regles">Règles</button><button type="button" role="tab" id="t-prompts" data-t="prompts" aria-controls="prompts">Prompts</button><button type="button" role="tab" id="t-exemple" data-t="exemple" aria-controls="exemple">Exemple complet</button><button type="button" role="tab" id="t-blocages" data-t="blocages" aria-controls="blocages">Si ça bloque</button><button type="button" role="tab" id="t-ressources" data-t="ressources" aria-controls="ressources">Ressources</button></div></nav>
+<main class="w">
+<section class="tab" id="demarrer" role="tabpanel" aria-labelledby="t-demarrer">
+<h2>Démarrer</h2>
+<p>Le skill <code>/leads</code> réunit trois outils : il cherche et classe les entreprises, écrit les emails avec ta voix, puis les relit pour enlever tout ce qui sonne automatique.</p>
+<div class="etape"><b>1</b><h3>Installe le skill leads</h3></div>
+<p>Un <strong>skill</strong> est un dossier d'instructions que Claude suit quand tu l'appelles.</p>
+<h3>Dans l'application Claude ou sur claude.ai</h3>
+<ol><li><a href="/guides/fichiers/leads/skill-leads.zip">Télécharge skill-leads.zip</a> et ne le décompresse pas.</li>
+<li>Ouvre <a href="https://claude.ai/plugins">claude.ai/plugins</a> (ou Plugins dans le menu), clique sur <strong>Add</strong>, puis <strong>Upload plugin</strong>, et choisis le ZIP.</li>
+<li>Ton menu affiche encore « Customize » ? Passe par Customize, Skills, le bouton +, puis <strong>Upload a skill</strong>.</li></ol>
+<h3>Dans Claude Code</h3>
+<div class="copie cmd"><header><span>Windows (PowerShell)</span><button type="button">Copier</button></header><pre>$z = "$env:TEMP\skill-leads.zip"
+Invoke-WebRequest https://nevios.fr/guides/fichiers/leads/skill-leads.zip -OutFile $z
+Expand-Archive $z "$env:USERPROFILE\.claude\skills" -Force</pre></div>
+<div class="copie cmd"><header><span>Mac et Linux</span><button type="button">Copier</button></header><pre>mkdir -p ~/.claude/skills
+curl -fsSL https://nevios.fr/guides/fichiers/leads/skill-leads.zip -o /tmp/skill-leads.zip
+unzip -o /tmp/skill-leads.zip -d ~/.claude/skills</pre></div>
+<div class="note"><b>Ce que tu dois voir</b><p>Dans l'application, <code>leads</code> est dans ta liste de skills, activé. Dans Claude Code, il apparaît quand tu tapes <code>/skills</code>. Sinon, ouvre une nouvelle session.</p></div>
+<div class="etape"><b>2</b><h3>Connecte Apify</h3></div>
+<p>Apify est le service qui lit Google Maps et les sites à ta place. Crée un <a href="https://apify.com/pricing">compte gratuit</a> : 5 $ d'utilisation offerts chaque mois, sans carte bancaire.</p>
+<ul><li><strong>Application Claude ou claude.ai</strong> : ouvre <a href="https://claude.ai/directory">le Répertoire de Claude</a>, cherche « Apify », ajoute-le et connecte-toi. Puis ouvre une nouvelle conversation.</li>
+<li><strong>Claude Code</strong> : colle la ligne ci-dessous, tape <code>/mcp</code>, choisis apify et connecte-toi.</li></ul>
+<div class="copie cmd"><header><span>Dans ton terminal</span><button type="button">Copier</button></header><pre>claude mcp add --transport http --scope user apify https://mcp.apify.com</pre></div>
+<div class="note"><b>Ce que tu dois voir</b><p>Demande « Apify est-il connecté ? ». Claude répond avec le nom de ton compte, ou lance une petite recherche dans la boutique d'Apify.</p></div>
+<div class="etape"><b>3</b><h3>Décris ton client idéal</h3></div>
+<div class="copie cmd"><header><span>Dans Claude Code</span><button type="button">Copier</button></header><pre>/leads https://ton-site.fr</pre></div>
+<div class="copie cmd"><header><span>Dans l'application Claude</span><button type="button">Copier</button></header><pre>Utilise le skill leads sur https://ton-site.fr</pre></div>
+<p>Tu peux donner ton site, ou celui d'un annuaire de ton secteur. Claude pose ses questions, puis écrit tes critères.</p>
+<div class="note"><b>Ce que tu dois voir</b><p>Un petit fichier <code>criteres.json</code> : métier, ville, nombre d'avis, avec ou sans site, ce qui exclut. Relis-le bien, tout le classement en dépend.</p></div>
+<div class="etape"><b>4</b><h3>Commence par 20 entreprises</h3></div>
+<p>Claude annonce le nombre de fiches et le coût, puis attend ton accord. Regarde ces 20 fiches avant d'en demander 300 : une mauvaise recherche coûte le même prix qu'une bonne.</p>
+<div class="note"><b>Ce que tu dois voir</b><p>Un fichier <code>leads.csv</code>, à ouvrir dans Excel ou Google Sheets : note sur 10, raison de la note, email, téléphone, site, lien LinkedIn quand le site l'affiche.</p></div>
+<div class="etape"><b>5</b><h3>Relis les emails, puis envoie</h3></div>
+<p>Donne à Claude trois emails que tu as vraiment écrits : il s'en sert pour prendre ta façon de parler. Avec Gmail connecté, il crée des <strong>brouillons</strong>, et envoie ceux que tu valides. Sans Gmail, il prépare des fichiers à ouvrir dans ta messagerie.</p>
+<div class="note attention"><b>Attention</b><p>Lis l'onglet <a href="#regles">Règles</a> avant ton premier envoi. Et n'envoie pas 300 emails le premier jour : ton adresse finirait en spam, y compris pour tes clients actuels.</p></div>
+<div class="suite"><button type="button" data-t="chercher">Suite : Bien chercher</button></div></section>
+<section class="tab" id="chercher" role="tabpanel" aria-labelledby="t-chercher">
+<h2>Bien chercher</h2>
+<h3>Quelle source choisir</h3>
+<div class="tw"><table><tr><th>Tu vends à</th><th>Cherche sur</th><th>Pourquoi</th></tr>
+<tr><td>Commerces, artisans, cabinets</td><td>Google Maps</td><td>Téléphone, site et avis sont déjà là</td></tr>
+<tr><td>Un métier très précis</td><td>L'annuaire de son syndicat ou d'un salon</td><td>La liste est déjà triée</td></tr>
+<tr><td>Des entreprises en ligne</td><td>Une liste de sites que tu as faite</td><td>Google Maps ne les connaît pas</td></tr>
+<tr><td>Quelqu'un qui vient de parler de son problème</td><td><a href="/guides/prospect">Mon guide Prospect</a></td><td>Moins de noms, bien plus de réponses</td></tr></table></div>
+<h3>Ce que ça coûte vraiment</h3>
+<div class="tw"><table><tr><th>Ce que tu demandes</th><th>Prix Apify affiché</th></tr>
+<tr><td>Une fiche Google Maps</td><td>0,004 $</td></tr>
+<tr><td>Lire les coordonnées sur son site</td><td>+ 0,002 $</td></tr>
+<tr><td>Chercher des personnes dans l'entreprise</td><td>+ 0,10 $ par personne</td></tr>
+<tr><td>Vérifier une adresse email</td><td>+ 0,10 $</td></tr></table></div>
+<p>Avec les deux premières lignes, 5 $ couvrent environ 800 entreprises. Les deux dernières vident ton mois en 50 fiches : le skill les laisse désactivées.</p>
+<h3>Des critères qui trient vraiment</h3>
+<p>« PME dynamique » ne trie rien. Choisis ce qui se voit sur une fiche :</p>
+<div class="tw"><table><tr><th>Ce que tu veux savoir</th><th>Ce que tu regardes</th></tr>
+<tr><td>Elle a des clients</td><td>Plus de 20 avis</td></tr>
+<tr><td>Ce n'est pas une grande chaîne</td><td>Moins de 300 avis, et des noms à exclure</td></tr>
+<tr><td>Elle a besoin d'un site</td><td>Pas de site, ou une page Facebook à la place</td></tr>
+<tr><td>Elle perd des clients</td><td>Une note sous 4, avec le même reproche qui revient</td></tr></table></div>
+<p>Ajoute toujours une raison d'écrire. Une entreprise notée 10/10 sans raison précise recevra un email que personne ne lit.</p>
+<h3>Faut-il encore acheter des listes ?</h3>
+<p>Pour des entreprises locales, non : ces informations sont publiques et plus fraîches ici. Pour joindre un directeur précis dans un grand groupe, un outil spécialisé reste plus efficace.</p>
+<div class="suite"><button type="button" data-t="regles">Suite : Règles</button></div></section>
+<section class="tab" id="regles" role="tabpanel" aria-labelledby="t-regles">
+<h2>Règles</h2>
+<p>Je ne suis pas juriste. Voici l'essentiel pour la France, avec les sources officielles.</p>
+<div class="tw"><table><tr><th>Tu écris à</th><th>La règle</th></tr>
+<tr><td>Un particulier</td><td>Il te faut son accord <strong>avant</strong></td></tr>
+<tr><td>Un professionnel, pour son activité</td><td>Possible sans accord, si tu dis d'où viennent ses coordonnées, pourquoi tu écris, et s'il peut refuser simplement</td></tr>
+<tr><td>Quelqu'un qui a dit non</td><td>Plus jamais. Garde une liste des refus</td></tr></table></div>
+<p>Source : <a href="https://www.cnil.fr/fr/communication-electronique-quelles-regles">CNIL, communications aux prospects</a>.</p>
+<h3>Et LinkedIn ?</h3>
+<p>Le skill note le lien LinkedIn que l'entreprise affiche sur son propre site. Il ne collecte pas les profils : LinkedIn l'interdit et peut bloquer ton compte. En 2024, la CNIL a infligé <a href="https://cnil.fr/fr/aspiration-de-donnees-sanction-de-240-000-euros-lencontre-de-la-societe-kaspr">240 000 euros d'amende</a> à une société qui collectait notamment des coordonnées masquées sur LinkedIn.</p>
+<h3>Ce que le skill bloque pour toi</h3>
+<ul><li>Un message qui ne dit pas d'où vient l'adresse, ou sans moyen de refuser.</li>
+<li>Un objet qui imite une réponse (« Re: »).</li>
+<li>Deux messages qui commencent pareil.</li>
+<li>Une entreprise présente dans <code>opposition.csv</code>, ta liste des refus.</li>
+<li>Plus de 20 messages par lot.</li></ul>
+<h3>Pour ne pas finir en spam</h3>
+<ul><li>5 emails par jour la première semaine, 20 au maximum ensuite.</li>
+<li>Pas de pièce jointe, un seul lien.</li>
+<li>Demande à ton hébergeur si SPF, DKIM et DMARC sont actifs : ce sont les réglages qui prouvent que l'email vient de toi.</li>
+<li>Trois adresses qui n'existent pas dans un lot : arrête et vérifie la liste.</li></ul>
+<div class="suite"><button type="button" data-t="prompts">Suite : Prompts</button></div></section>
+<section class="tab" id="prompts" role="tabpanel" aria-labelledby="t-prompts">
+<h2>Prompts</h2>
+<p>À utiliser avec le skill, dans la même conversation. Remplace ce qui est entre crochets.</p>
+<h3>1. Chercher</h3>
+<p>Le cas le plus courant.</p>
+<div class="copie"><header><span>Une liste sur Google Maps</span><button type="button">Copier</button></header><pre>Utilise le skill leads. Je vends [offre] à [métier] dans [ville ou zone].
+Une bonne entreprise : [critère visible 1], [critère visible 2]. À exclure : [chaînes, concurrents].
+
+Commence par 20 fiches avec leurs coordonnées. Annonce le coût maximum et attends mon accord. Montre-moi ensuite les 5 meilleures et les 5 pires, avec la raison de la note.</pre></div>
+<p>Quand la liste existe déjà quelque part.</p>
+<div class="copie"><header><span>Partir d'un annuaire</span><button type="button">Copier</button></header><pre>Utilise le skill leads. Voici un annuaire : [adresse].
+Vérifie d'abord que ses conditions d'utilisation autorisent la lecture automatique, et cite la phrase. Si oui, liste les entreprises de [zone ou catégorie] avec nom, ville et site. Ensuite, cherche l'email publié sur le site de chacune. Une case vide reste vide.</pre></div>
+<h3>2. Trier</h3>
+<p>Le travail qui change tout, et que personne ne fait.</p>
+<div class="copie"><header><span>Trouver une vraie raison d'écrire</span><button type="button">Copier</button></header><pre>Prends les 20 premières lignes de leads.csv. Ouvre le site de chaque entreprise et ses avis récents.
+
+Dans la colonne « detail », écris un fait vrai, daté si possible, lié à [ton offre]. Donne le lien où tu l'as lu. Si tu ne trouves rien de précis, laisse vide et ne force pas. Dis-moi combien il en reste.</pre></div>
+<p>Avec l'historique de tes ventes.</p>
+<div class="copie"><header><span>Trouver qui ressemble à tes meilleurs clients</span><button type="button">Copier</button></header><pre>Voici mes 5 meilleurs clients et 5 qui ne sont pas restés : [noms ou sites]. Regarde leurs fiches et leurs sites. Qu'est-ce que les bons ont en commun et que les autres n'ont pas ? Garde seulement ce qui se voit de l'extérieur. Dix exemples, c'est peu : dis-moi ce qui reste une supposition. Propose un nouveau criteres.json.</pre></div>
+<h3>3. Écrire</h3>
+<p>À faire une fois, puis à garder.</p>
+<div class="copie"><header><span>Apprendre ta voix</span><button type="button">Copier</button></header><pre>Voici 3 emails que j'ai écrits moi-même : [coller, sans les noms]. Décris ma façon d'écrire en 5 points : début, tu ou vous, longueur des phrases, mots qui reviennent, fin. Attends ma validation, puis enregistre-la dans voix.md et utilise-la pour tous les messages.</pre></div>
+<p>Quand la colonne « detail » est remplie.</p>
+<div class="copie"><header><span>Un email par entreprise</span><button type="button">Copier</button></header><pre>Utilise le skill leads. Écris les messages pour les lignes [1 à 5] de leads.csv, avec ma voix.
+Ce que je propose : [une phrase]. Ma preuve réelle : [résultat, client qui accepte d'être cité, démonstration].
+
+110 mots maximum. Première phrase : le fait de la colonne « detail ». Une question simple à la fin. Passe-les à l'humaniseur, puis contrôle avec le script. Montre-les-moi un par un avant de créer les brouillons Gmail.</pre></div>
+<h3>4. Apprendre</h3>
+<p>Après 20 envois, pas avant.</p>
+<div class="copie"><header><span>Ce que disent les réponses</span><button type="button">Copier</button></header><pre>Voici mes 20 emails et leurs réponses : [coller ou chercher dans Gmail]. Quels types d'entreprises ont répondu ? Quelle première phrase ? Sépare les faits des suppositions. Propose UN seul changement pour les 20 prochains. Ajoute les refus à opposition.csv.</pre></div>
+<div class="suite"><button type="button" data-t="exemple">Suite : Exemple complet</button></div></section>
+<section class="tab" id="exemple" role="tabpanel" aria-labelledby="t-exemple">
+<h2>Exemple complet</h2>
+<p>Karim fait des sites pour les cabinets dentaires de Lyon. Les noms sont inventés, c'est un exemple et pas un cas client.</p>
+<div class="etape"><b>1</b><h3>Il décrit son client</h3></div>
+<div class="copie"><header><span>Ce qu'il tape</span><button type="button">Copier</button></header><pre>/leads https://karim-exemple.fr
+Des dentistes à Lyon et Villeurbanne, avec un site, entre 20 et 300 avis. Pas de centres qui appartiennent à une chaîne.</pre></div>
+<div class="etape"><b>2</b><h3>Il teste sur 20 fiches</h3></div>
+<p>Coût annoncé : 20 × 0,006 $, soit 0,12 $. Trois fiches sont des centres d'une même chaîne. Il ajoute son nom dans « exclure », puis demande 200 fiches.</p>
+<div class="etape"><b>3</b><h3>Il lit le classement</h3></div>
+<div class="tw"><table><tr><th>Note</th><th>Entreprise</th><th>Raison</th></tr>
+<tr><td>10</td><td>Cabinet Soleya</td><td>Ville, avis, site et email : tout y est</td></tr>
+<tr><td>3</td><td>Dentaire Kerval</td><td>3 avis, pas de site, pas d'email</td></tr></table></div>
+<p>Sur le site de Soleya, Claude lit l'annonce d'un deuxième cabinet. La page de rendez-vous, elle, ne parle que du premier. Voilà la raison d'écrire.</p>
+<div class="etape"><b>4</b><h3>Il envoie ce message</h3></div>
+<div class="copie"><header><span>Le message validé</span><button type="button">Copier</button></header><pre>Objet : votre 2e cabinet
+
+Bonjour,
+
+Votre site annonce un deuxième cabinet à Lyon, mais la page de rendez-vous ne propose que le premier. Un nouveau patient peut croire que l'autre n'est pas ouvert.
+
+Le plus simple : deux boutons en haut de la page, un par adresse. Votre prestataire peut le faire rapidement.
+
+Je m'occupe de sites de cabinets dentaires. Je peux aussi vous montrer ce que je changerais sur le reste, en 10 minutes.
+
+C'est déjà prévu de votre côté ?
+
+Karim, karim-exemple.fr
+J'ai trouvé votre adresse sur votre site. Répondez non et je ne vous écris plus.</pre></div>
+<p>L'email donne la solution avant de vendre quoi que ce soit. Même sans réponse, il ne laisse pas l'image d'un spam.</p>
+<div class="suite"><button type="button" data-t="blocages">Suite : Si ça bloque</button></div></section>
+<section class="tab" id="blocages" role="tabpanel" aria-labelledby="t-blocages">
+<h2>Si ça bloque</h2>
+<details><summary>Claude ne voit pas Apify</summary><div><p>Un connecteur ajouté en cours de conversation n'y apparaît pas : ouvre une nouvelle conversation. Vérifie aussi qu'il est activé avec le bouton +, Connectors.</p></div></details>
+<details><summary>Apify s'arrête ou affiche une limite</summary><div><p>Les 5 $ du mois sont utilisés. Le compteur repart au mois suivant et ce qui reste n'est pas reporté. Vérifie que la recherche de personnes et la vérification d'emails sont bien désactivées.</p></div></details>
+<details><summary>Beaucoup de fiches sans email</summary><div><p>C'est normal : tous les sites n'en affichent pas. Utilise leur formulaire ou appelle. Ne laisse pas Claude deviner une adresse du type prenom.nom@.</p></div></details>
+<details><summary>Les résultats sont hors sujet</summary><div><p>Google Maps élargit la recherche. Écris le métier exactement comme sur une fiche (« Dentiste » plutôt que « soins dentaires »), une ville à la fois, et ajoute des mots à exclure.</p></div></details>
+<details><summary>Le script refuse un message</summary><div><p>Il dit pourquoi, ligne par ligne. Le plus fréquent : la colonne « detail » est vide. Sans raison précise d'écrire, passe à l'entreprise suivante.</p></div></details>
+<details><summary>Les accents s'affichent mal dans Excel</summary><div><p>N'ouvre pas le fichier par un double-clic : dans Excel, passe par Données, puis « À partir d'un fichier texte/CSV », et choisis UTF-8 et le point-virgule.</p></div></details>
+<details><summary>Le ZIP est refusé</summary><div><p>Envoie le fichier d'origine, sans le décompresser ni le renommer. Vérifie que <strong>Code execution and file creation</strong> est actif dans Settings, Capabilities.</p></div></details><details><summary>Le script ne se lance pas</summary><div><p>Sur Windows, il faut Python : <code>winget install --id Python.Python.3.12 --exact</code>, puis rouvre Claude Code. Dans l'application, rien à installer, mais <strong>Code execution and file creation</strong> doit être actif dans Settings, Capabilities.</p></div></details>
+<details><summary>Quelqu'un me demande où j'ai eu son adresse</summary><div><p>Réponds tout de suite avec le lien de la colonne « source », propose de l'effacer, et fais-le.</p></div></details>
+<div class="suite"><button type="button" data-t="ressources">Suite : Ressources</button></div></section>
+<section class="tab" id="ressources" role="tabpanel" aria-labelledby="t-ressources">
+<h2>Ressources</h2>
+<h3>Les outils</h3>
+<ul class="liens"><li><a href="/guides/fichiers/leads/skill-leads.zip">skill-leads.zip</a><span>Le skill de la vidéo : recherche, rédaction et humaniseur.</span></li>
+<li><a href="https://apify.com/compass/crawler-google-places">L'outil Apify pour Google Maps</a><span>En anglais. Le prix à jour et toutes les options.</span></li>
+<li><a href="https://docs.apify.com/platform/integrations/claude-desktop">Connecter Apify à Claude</a><span>En anglais. La page officielle si la connexion échoue.</span></li></ul>
+<h3>Pour comprendre</h3>
+<ul class="liens"><li><a href="https://www.cnil.fr/fr/communication-electronique-quelles-regles">CNIL : la prospection par email</a><span>En français. À lire avant ton premier envoi.</span></li>
+<li><a href="/guides/prospect">Mon guide Prospect</a><span>Pour trouver des gens qui ont déjà dit leur problème en public.</span></li>
+<li><a href="/guides/pub">Mon guide Pub</a><span>Pour que les clients viennent à toi.</span></li></ul>
+</section>
+
+</main>
+<footer><div class="w">
+<p><strong>Tu bloques ?</strong> Réponds au mail qui t'a amené ici, je lis tout. Ou pose ta question sur <a href="https://discord.com/invite/Mvq8UNaRQf?src=guide-leads">le Discord</a> : j'y réponds en direct chaque samedi à 18 h.</p>
+<p><strong>Tu veux que ce soit installé chez toi ?</strong> <a href="https://cal.com/igor-sautier/audit-des-taches-automatisables">Réserve 30 minutes avec moi</a>.</p>
+<p class="petit">Guide vérifié le 30 décembre 2026. © Igor Sautier, Nevios · <a href="/mentions-legales">Mentions légales</a></p>
+</div></footer>
+<script>
+(function(){
+document.documentElement.classList.add('js');
+var b=[].slice.call(document.querySelectorAll('[role=tab]')),s=[].slice.call(document.querySelectorAll('section.tab'));
+function go(id,scroll){
+  var el=id&&document.getElementById(id),sec=el&&el.closest('section.tab');
+  if(!sec){sec=s[0];el=null}
+  s.forEach(function(x){x.hidden=x!==sec});
+  b.forEach(function(x){var on=x.dataset.t===sec.id;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;
+    if(on){var p=x.parentNode;p.scrollLeft=x.offsetLeft-p.offsetLeft-20}});
+  if(scroll){(el||sec).scrollIntoView()}
+}
+function open(id){history.pushState(null,'','#'+id);go(id,true)}
+b.forEach(function(x,i){x.onclick=function(){open(x.dataset.t)};
+  x.onkeydown=function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){var n=b[(i+d+b.length)%b.length];n.focus();open(n.dataset.t)}}});
+[].forEach.call(document.querySelectorAll('.suite button'),function(x){x.onclick=function(){open(x.dataset.t)}});
+window.addEventListener('popstate',function(){go(location.hash.slice(1),true)});
+window.addEventListener('hashchange',function(){go(location.hash.slice(1),true)});
+go(location.hash.slice(1),!!location.hash);
+[].forEach.call(document.querySelectorAll('.copie button'),function(x){x.onclick=function(){
+  var pre=x.closest('.copie').querySelector('pre'),t=pre.textContent;
+  function ok(){x.textContent='Copié';setTimeout(function(){x.textContent='Copier'},1600)}
+  function sel(){var r=document.createRange();r.selectNodeContents(pre);var g=getSelection();g.removeAllRanges();g.addRange(r);try{document.execCommand('copy')?ok():0}catch(e){}}
+  navigator.clipboard?navigator.clipboard.writeText(t).then(ok,sel):sel();
+}});
+})();
+</script>
+</body>
+</html>

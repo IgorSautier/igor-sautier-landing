@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ta machine à pub Meta dans Claude | Igor Sautier</title>
+<meta name="description" content="Claude lit les pubs que tes concurrents paient sur Facebook et Instagram, repère celles qui durent, puis écrit les tiennes, images comprises.">
+<meta property="og:title" content="Ta machine à pub Meta dans Claude">
+<meta property="og:description" content="Claude lit les pubs que tes concurrents paient sur Facebook et Instagram, repère celles qui durent, puis écrit les tiennes, images comprises.">
+<meta property="og:image" content="https://nevios.fr/og-image.jpg">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="bc9d294b-7ed0-4bb4-a810-b07bada25d07"></script>
+<style>
+@font-face{font-family:'Outfit';font-weight:400 800;font-display:swap;src:url(/fonts/outfit-latin.woff2) format('woff2')}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{color-scheme:light dark;--accent:#BB111C;--on:#fff;--t1:#1a1a1a;--t2:#4d4a48;--t3:#6b6764;--bg:#f5f2ef;--tint:#ebe6e1;--card:#fff;--line:#ded9d3}
+@media (prefers-color-scheme:dark){:root{--accent:#ff6b70;--on:#1b1918;--t1:#f4f0ee;--t2:#cfc8c4;--t3:#a39b96;--bg:#1b1918;--tint:#2f2b29;--card:#252220;--line:#3d3835}}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',system-ui,sans-serif;font-size:17px;line-height:1.65;background:var(--bg);color:var(--t2);-webkit-font-smoothing:antialiased}
+.w{max-width:760px;margin:0 auto;padding:0 20px}
+a{color:var(--accent);text-underline-offset:3px}
+strong{color:var(--t1);font-weight:600}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.top{border-bottom:1px solid var(--line)}
+.top .w{display:flex;align-items:center;justify-content:space-between;height:56px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--t1);font-weight:700;font-size:16px;text-decoration:none}
+.brand img{width:34px;height:34px;border-radius:50%}
+.top .rdv{font-size:14px;font-weight:600}
+header.h{padding:36px 0 24px}
+h1{font-size:clamp(30px,6vw,42px);font-weight:800;line-height:1.12;color:var(--t1);text-wrap:balance}
+.promesse{font-size:19px;line-height:1.5;margin-top:14px}
+.infos{margin-top:16px;font-size:15px;color:var(--t3)}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .w{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none}
+.tabs .w::-webkit-scrollbar{display:none}
+.tabs button{flex:none;font:600 15px 'Outfit',system-ui,sans-serif;color:var(--t3);background:none;border:0;border-bottom:3px solid transparent;padding:15px 0 12px;cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--t1);border-color:var(--accent)}
+section.tab{padding:30px 0 10px;scroll-margin-top:52px}
+.js section.tab[hidden]{display:none}
+h2{font-size:26px;font-weight:700;line-height:1.25;color:var(--t1);margin:0 0 14px;text-wrap:balance}
+h3{font-size:20px;font-weight:700;line-height:1.3;color:var(--t1);margin:34px 0 10px}
+p,ul,ol{margin-bottom:16px}
+ul,ol{padding-left:22px}
+li{margin-bottom:7px}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;background:var(--tint);color:var(--t1);border-radius:4px;padding:2px 5px;overflow-wrap:anywhere}
+.etape{display:flex;gap:14px;align-items:baseline;margin:40px 0 12px}
+.etape b{flex:none;color:var(--accent);font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+.etape h3{margin:0;font-size:22px}
+.copie{margin:16px 0 22px;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.copie header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 16px;border-bottom:1px solid var(--line)}
+.copie header span{font-size:15px;font-weight:600;color:var(--t1);line-height:1.35}
+.copie button{flex:none;min-height:40px;min-width:78px;font:600 14px 'Outfit',system-ui,sans-serif;color:var(--on);background:var(--accent);border:0;border-radius:7px;padding:0 14px;cursor:pointer}
+.copie pre{white-space:pre-wrap;overflow-wrap:anywhere;font:400 16px/1.6 'Outfit',system-ui,sans-serif;color:var(--t1);padding:14px 16px 16px}
+.copie.cmd pre{font:400 14.5px/1.6 ui-monospace,Menlo,Consolas,monospace}
+.note{margin:18px 0 22px;padding:14px 16px;background:var(--tint);border-radius:10px}
+.note>:last-child{margin-bottom:0}
+.note>b{display:block;color:var(--t1);font-weight:700;margin-bottom:3px}
+.note.attention>b{color:var(--accent)}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:15px 0;font-weight:600;color:var(--t1);line-height:1.4}
+details>div{padding:0 0 8px}
+.tw{overflow-x:auto;margin:0 0 20px}
+table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.45}
+th,td{text-align:left;vertical-align:top;padding:11px 14px 11px 0;border-bottom:1px solid var(--line)}
+th{color:var(--t1);font-weight:700}
+.liens{list-style:none;padding:0}
+.liens li{padding:13px 0;border-bottom:1px solid var(--line);margin:0}
+.liens a{font-weight:600}
+.liens span{display:block;font-size:16px}
+.suite{display:flex;justify-content:flex-end;padding:14px 0 34px}
+.suite button{font:600 16px 'Outfit',system-ui,sans-serif;min-height:46px;color:var(--accent);background:none;border:1.5px solid var(--accent);border-radius:9px;padding:0 18px;cursor:pointer}
+footer{border-top:1px solid var(--line);padding:26px 0 46px;font-size:16px}
+footer p{margin-bottom:10px}
+.petit{font-size:14px;color:var(--t3)}
+@media print{.tabs,.suite,.copie button,.top .rdv{display:none}.js section.tab[hidden]{display:block!important}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="top"><div class="w"><a class="brand" href="/"><img src="/igor-avatar-sm.jpg" alt="" width="34" height="34">Igor Sautier</a><a class="rdv" href="https://cal.com/igor-sautier/audit-des-taches-automatisables">Prendre rendez-vous</a></div></div>
+<header class="h"><div class="w"><h1>Ta machine à pub Meta dans Claude</h1><p class="promesse">Claude lit les pubs que tes concurrents paient sur Facebook et Instagram, repère celles qui durent, puis écrit les tiennes, images comprises.</p><p class="infos">20 minutes pour tes premières annonces. Le skill est gratuit, ton budget pub reste à toi.</p></div></header>
+<nav class="tabs" aria-label="Parties du guide"><div class="w" role="tablist"><button type="button" role="tab" id="t-demarrer" data-t="demarrer" aria-controls="demarrer">Démarrer</button><button type="button" role="tab" id="t-lire" data-t="lire" aria-controls="lire">Lire les pubs</button><button type="button" role="tab" id="t-compte" data-t="compte" aria-controls="compte">Ton compte</button><button type="button" role="tab" id="t-prompts" data-t="prompts" aria-controls="prompts">Prompts</button><button type="button" role="tab" id="t-exemple" data-t="exemple" aria-controls="exemple">Exemple complet</button><button type="button" role="tab" id="t-blocages" data-t="blocages" aria-controls="blocages">Si ça bloque</button><button type="button" role="tab" id="t-ressources" data-t="ressources" aria-controls="ressources">Ressources</button></div></nav>
+<main class="w">
+<section class="tab" id="demarrer" role="tabpanel" aria-labelledby="t-demarrer">
+<h2>Démarrer</h2>
+<p>Meta publie toutes les pubs en cours dans sa <a href="https://www.facebook.com/ads/library/">bibliothèque publicitaire</a>. C'est gratuit et public. Le skill <code>/ads</code> s'en sert avec trois outils : il lit les pubs, écrit les annonces et prépare les images.</p>
+<div class="etape"><b>1</b><h3>Installe le skill ads</h3></div>
+<p>Un <strong>skill</strong> est un dossier d'instructions que Claude suit quand tu l'appelles.</p>
+<h3>Dans l'application Claude ou sur claude.ai</h3>
+<ol><li><a href="/guides/fichiers/pub/skill-ads.zip">Télécharge skill-ads.zip</a> et ne le décompresse pas.</li>
+<li>Ouvre <a href="https://claude.ai/plugins">claude.ai/plugins</a> (ou Plugins dans le menu), clique sur <strong>Add</strong>, puis <strong>Upload plugin</strong>, et choisis le ZIP.</li>
+<li>Ton menu affiche encore « Customize » ? Passe par Customize, Skills, le bouton +, puis <strong>Upload a skill</strong>.</li></ol>
+<h3>Dans Claude Code</h3>
+<div class="copie cmd"><header><span>Windows (PowerShell)</span><button type="button">Copier</button></header><pre>$z = "$env:TEMP\skill-ads.zip"
+Invoke-WebRequest https://nevios.fr/guides/fichiers/pub/skill-ads.zip -OutFile $z
+Expand-Archive $z "$env:USERPROFILE\.claude\skills" -Force</pre></div>
+<div class="copie cmd"><header><span>Mac et Linux</span><button type="button">Copier</button></header><pre>mkdir -p ~/.claude/skills
+curl -fsSL https://nevios.fr/guides/fichiers/pub/skill-ads.zip -o /tmp/skill-ads.zip
+unzip -o /tmp/skill-ads.zip -d ~/.claude/skills</pre></div>
+<div class="note"><b>Ce que tu dois voir</b><p>Dans l'application, <code>ads</code> est dans ta liste de skills, activé. Dans Claude Code, il apparaît quand tu tapes <code>/skills</code>. Sinon, ouvre une nouvelle session.</p></div>
+<div class="etape"><b>2</b><h3>Donne-lui ton site</h3></div>
+<div class="copie cmd"><header><span>Dans Claude Code</span><button type="button">Copier</button></header><pre>/ads https://ton-site.fr</pre></div>
+<div class="copie cmd"><header><span>Dans l'application Claude</span><button type="button">Copier</button></header><pre>Utilise le skill ads sur https://ton-site.fr</pre></div>
+<div class="note"><b>Ce que tu dois voir</b><p>Claude résume ton offre en 5 lignes, puis demande le produit à pousser, ce que rapporte un client et 2 ou 3 concurrents. Ensuite, il te propose les mots à chercher.</p></div>
+<div class="etape"><b>3</b><h3>Fais-lui lire les pubs</h3></div>
+<p>La bibliothèque se charge avec du code : Claude ne peut pas la lire comme une page normale. Choisis une méthode :</p>
+<div class="tw"><table><tr><th>Méthode</th><th>Combien de pubs</th><th>Coût</th></tr>
+<tr><td>Tu envoies des captures</td><td>Une dizaine</td><td>Gratuit</td></tr>
+<tr><td><a href="https://claude.com/chrome">Claude in Chrome</a> ouvre la page et lit</td><td>20 à 40</td><td>Compris dans ton abonnement Claude</td></tr>
+<tr><td><a href="https://apify.com/apify/facebook-ads-scraper">Apify</a> récupère tout dans un fichier</td><td>Des centaines</td><td>Environ 0,006 $ par pub. Le plan gratuit offre 5 $ par mois, soit à peu près 800 pubs</td></tr></table></div>
+<p>Pour Apify : crée un compte gratuit, puis dans Claude ouvre <a href="https://claude.ai/directory">le Répertoire de Claude</a>, cherche « Apify » et connecte-le. Ouvre ensuite une nouvelle conversation.</p>
+<div class="note"><b>Ce que tu dois voir</b><p>Avec Apify, Claude annonce le nombre de pubs et le coût avant de lancer. Après, tu as un fichier <code>pubs.csv</code> : les pubs regroupées et classées par nombre de jours de diffusion.</p></div>
+<div class="etape"><b>4</b><h3>Récupère tes annonces et tes images</h3></div>
+<p>Claude écrit 3 à 5 annonces, une idée différente par annonce, et un script contrôle les longueurs. Tu reçois aussi <code>images.html</code>. Ouvre ce fichier dans ton navigateur.</p>
+<div class="note"><b>Ce que tu dois voir</b><p>Chaque pub s'affiche en 4:5 pour le fil et en 9:16 pour les stories. Clique sur « Ajouter ma photo », puis sur « Télécharger ». Tes photos ne quittent pas ton ordinateur.</p></div>
+<div class="etape"><b>5</b><h3>Crée la campagne en pause</h3></div>
+<p>Recopie l'annonce dans le Gestionnaire de publicités, laisse-la en pause, relis tout, puis active-la avec un petit budget. Tu veux que Claude lise ton compte ? C'est dans l'onglet <a href="#compte">Ton compte</a>.</p>
+<div class="suite"><button type="button" data-t="lire">Suite : Lire les pubs</button></div></section>
+<section class="tab" id="lire" role="tabpanel" aria-labelledby="t-lire">
+<h2>Lire les pubs</h2>
+<h3>Le lien à garder en favori</h3>
+<p>Il montre les pubs actives en France, les plus vues d'abord. Remplace seulement <code>formation</code> par un mot que tes concurrents utilisent :</p>
+<div class="copie cmd"><header><span>Les pubs actives, les plus vues d'abord</span><button type="button">Copier</button></header><pre>https://www.facebook.com/ads/library/?active_status=active&amp;ad_type=all&amp;country=FR&amp;media_type=all&amp;q=formation&amp;search_type=keyword_unordered&amp;sort_data[mode]=total_impressions&amp;sort_data[direction]=desc</pre></div>
+<p>Cherche les mots de la pub, pas le nom du métier. « Devis en 24 h » trouve plus de vraies pubs que « plombier ».</p>
+<h3>Ce que Meta montre, et ce qu'il cache</h3>
+<div class="tw"><table><tr><th>Tu peux voir</th><th>Tu ne peux pas voir</th></tr>
+<tr><td>Le texte, l'image, la vidéo, le bouton</td><td>Les ventes et le coût par client</td></tr>
+<tr><td>La date de début et les plateformes</td><td>Le budget (sauf pubs politiques)</td></tr>
+<tr><td>« Cette publicité a plusieurs versions »</td><td>Quelle version gagne</td></tr>
+<tr><td>Le nombre de personnes touchées dans l'Union européenne, dans « Voir les détails de la publicité »</td><td>Ce que ces personnes ont fait ensuite</td></tr></table></div>
+<h3>Reconnaître une pub qui marche</h3>
+<p>Tu n'auras jamais de preuve, seulement des indices. Cumule-les :</p>
+<ul><li>Elle tourne depuis <strong>plus de 60 jours</strong>. Peu de gens paient deux mois pour une pub inutile.</li>
+<li>Elle existe en <strong>plusieurs versions</strong> autour de la même idée.</li>
+<li><strong>Plusieurs concurrents</strong> utilisent la même structure.</li></ul>
+<p>Attention aux grosses marques : elles laissent tourner des pubs pour être connues, pas pour vendre.</p>
+<h3>Reprendre la structure, pas la pub</h3>
+<div class="tw"><table><tr><th>Tu reprends</th><th>Tu ne reprends pas</th></tr>
+<tr><td>L'ordre : problème, preuve, offre</td><td>Les phrases mot pour mot</td></tr>
+<tr><td>Le type d'image : avant et après, capture, visage</td><td>Leur photo ou leur vidéo</td></tr>
+<tr><td>Le type de preuve : un délai, un avis</td><td>Leur chiffre, leur avis client, leur logo</td></tr></table></div>
+<p>Copier une pub à l'identique, c'est risquer une plainte pour droit d'auteur et une pub refusée. Et surtout, tu promets ce que ton concurrent sait faire, pas toi.</p>
+<div class="suite"><button type="button" data-t="compte">Suite : Ton compte</button></div></section>
+<section class="tab" id="compte" role="tabpanel" aria-labelledby="t-compte">
+<h2>Ton compte</h2>
+<h3>Est-ce que la pub Meta est faite pour toi ?</h3>
+<div class="tw"><table><tr><th>Ta situation</th><th>Mon avis</th></tr>
+<tr><td>Ton produit se comprend en une image</td><td>Oui, c'est le terrain idéal</td></tr>
+<tr><td>Les gens cherchent déjà ton service en urgence</td><td>Commence par <a href="/guides/google">Google Ads</a></td></tr>
+<tr><td>Un client te rapporte 15 €</td><td>Difficile, sauf s'il rachète souvent</td></tr>
+<tr><td>Aucune publication ne marche chez toi sans payer</td><td>Trouve d'abord une accroche qui plaît, puis paie pour la montrer</td></tr></table></div>
+<h3>Laisser Claude lire tes chiffres</h3>
+<div class="tw"><table><tr><th>Méthode</th><th>Pour qui</th></tr>
+<tr><td>Exporter un tableau depuis le Gestionnaire de publicités</td><td>Tout le monde, pour commencer. Claude ne peut rien modifier</td></tr>
+<tr><td>Le <a href="https://developers.facebook.com/documentation/ads-commerce/ads-ai-connectors/ads-mcp-server/ads-mcp-server-overview">connecteur officiel de Meta</a></td><td>Quand tu regardes tes chiffres chaque semaine</td></tr></table></div>
+<p>Pour le connecteur officiel, dans Claude : ouvre <a href="https://claude.ai/directory">le Répertoire</a>, clique sur <strong>Ajouter</strong>, <strong>Ajouter un connecteur personnalisé</strong>, puis colle cette adresse :</p>
+<div class="copie cmd"><header><span>Adresse du connecteur Meta Ads</span><button type="button">Copier</button></header><pre>https://mcp.facebook.com/ads</pre></div>
+<p>Connecte-toi avec Facebook et choisis seulement l'entreprise concernée. Le plan gratuit de Claude accepte un seul connecteur ajouté à la main.</p>
+<div class="note attention"><b>Attention</b><p>Ce connecteur peut lire <strong>et modifier</strong> tes campagnes. Ce qu'il crée est mis en pause par défaut, mais une campagne active peut être changée. Il est encore en bêta et n'est pas ouvert à tous les comptes. Garde une limite de dépense sur ton compte publicitaire, refuse toute action que tu ne comprends pas, et la première semaine, demande-lui seulement de lire.</p></div>
+<h3>Le calcul avant de payer</h3>
+<div class="tw"><table><tr><th>Étape</th><th>Exemple</th></tr>
+<tr><td>Budget ÷ prix d'un clic</td><td>200 € ÷ 1 € = 200 clics</td></tr>
+<tr><td>× part qui te laisse ses coordonnées</td><td>200 × 5 % = 10 contacts</td></tr>
+<tr><td>× part qui achète</td><td>10 × 20 % = 2 clients</td></tr>
+<tr><td>Budget ÷ clients</td><td>Un client coûte 100 €</td></tr></table></div>
+<p>Ce sont des chiffres d'exemple. Prends les tiens dès que tu en as. Si un client te rapporte moins que ce qu'il coûte, change l'offre ou la page avant d'augmenter le budget.</p>
+<div class="suite"><button type="button" data-t="prompts">Suite : Prompts</button></div></section>
+<section class="tab" id="prompts" role="tabpanel" aria-labelledby="t-prompts">
+<h2>Prompts</h2>
+<p>À utiliser avec le skill, dans la même conversation. Remplace ce qui est entre crochets.</p>
+<h3>1. Étudier</h3>
+<p>Le premier à lancer, avec Claude in Chrome ou Apify.</p>
+<div class="copie"><header><span>Les pubs qui durent dans ton secteur</span><button type="button">Copier</button></header><pre>Utilise le skill ads. Mon activité : [ce que tu vends, à qui, à quel prix]. Cherche les pubs actives en France avec ces mots : [mot 1], [mot 2], [mot 3].
+
+Garde celles diffusées depuis plus de 60 jours. Tableau : identifiant, page, jours, format, première phrase, promesse, preuve, bouton. Ouvre chaque image avant de la décrire.
+
+Termine par les 3 structures qui reviennent et 2 angles que personne n'utilise et que je peux prouver. Dis-moi quelle preuve il me faut.</pre></div>
+<p>Quand une seule pub t'intrigue.</p>
+<div class="copie"><header><span>Démonter une pub</span><button type="button">Copier</button></header><pre>Voici une pub qui tourne depuis [nombre] jours : [capture ou lien].
+
+Explique dans l'ordre ce que la personne voit : la première seconde, la première phrase, la preuve, la demande. À quelle objection répond chaque élément ? Qu'est-ce qui dépend de leur marque et que je ne peux pas reproduire ? Donne-moi seulement la structure, en 5 étapes, sans leurs mots.</pre></div>
+<h3>2. Écrire</h3>
+<p>Plus tes preuves sont précises, meilleures sont les annonces.</p>
+<div class="copie"><header><span>Cinq annonces, cinq idées</span><button type="button">Copier</button></header><pre>Utilise le skill ads. Produit : [produit]. Page : [adresse]. Mes preuves réelles : [avis, délai, nombre de clients, garantie]. Ce que je ne fais pas : [limites].
+
+Écris 5 annonces, une par idée : problème, preuve, démonstration, objection, offre. La promesse doit tenir dans les 125 premiers caractères. Aucune phrase qui suppose quelque chose de personnel sur le lecteur. Contrôle avec le script et montre-moi le résultat.</pre></div>
+<p>Pour savoir quoi filmer ou photographier.</p>
+<div class="copie"><header><span>La liste des images à faire</span><button type="button">Copier</button></header><pre>Pour ces annonces : [coller]. Dis-moi quelle photo ou vidéo prendre avec mon téléphone pour chacune : ce qu'on voit, l'angle, la lumière, le texte à poser dessus en 8 mots maximum. Seulement des choses que je peux montrer en vrai : [ton lieu, ton produit, ton équipe]. Ensuite, crée images.html avec mes couleurs : [couleurs].</pre></div>
+<h3>3. Améliorer</h3>
+<p>Avec un export du Gestionnaire de publicités, ou le connecteur.</p>
+<div class="copie"><header><span>Garder, réécrire ou arrêter</span><button type="button">Copier</button></header><pre>Voici mes pubs des 30 derniers jours, avec dépenses, résultats et répétition : [fichier]. Un client me rapporte [montant].
+
+Commence par me dire si le suivi des résultats semble fiable. Puis classe chaque pub : garder, réécrire, arrêter, trop tôt pour juger, avec le calcul. Pour celles à réécrire, pars de ce qui marche déjà chez moi. Ne modifie rien dans le compte.</pre></div>
+<p>Une fois par semaine, pas tous les jours.</p>
+<div class="copie"><header><span>Où mettre le budget</span><button type="button">Copier</button></header><pre>Voici mes chiffres de cette semaine et de la semaine dernière : [fichier]. Objectif : un client à moins de [montant].
+
+Propose un seul déplacement de budget, de quelle pub vers quelle pub, avec le calcul, le risque et la date où on vérifie. Si je n'ai pas assez de résultats pour décider, dis-le et dis combien il en manque.</pre></div>
+<div class="suite"><button type="button" data-t="exemple">Suite : Exemple complet</button></div></section>
+<section class="tab" id="exemple" role="tabpanel" aria-labelledby="t-exemple">
+<h2>Exemple complet</h2>
+<p>Un atelier de céramique de Nantes veut remplir ses cours du samedi. C'est un exemple pour te montrer le déroulé, pas un cas client.</p>
+<div class="etape"><b>1</b><h3>Il lance le skill</h3></div>
+<div class="copie"><header><span>Ce qu'il tape</span><button type="button">Copier</button></header><pre>/ads https://atelier-exemple.fr
+Je veux remplir le cours découverte du samedi : 2 h, 55 €, 8 places. Cherche « cours de poterie » et « atelier créatif ».</pre></div>
+<div class="etape"><b>2</b><h3>Il regarde ce qui dure</h3></div>
+<p>Claude garde les pubs de plus de 60 jours. La structure qui revient : des mains dans la terre, puis « aucune expérience requise ». Personne ne dit ce qu'on rapporte chez soi. Lui, il cuit les pièces et les garde un mois : voilà son angle.</p>
+<div class="etape"><b>3</b><h3>Il corrige une annonce</h3></div>
+<div class="tw"><table><tr><th>Proposition</th><th>Contrôle</th></tr>
+<tr><td>Titre : « Repartez avec votre bol »</td><td>23 / 40 : accepté</td></tr>
+<tr><td>Texte : « Vous êtes seul le samedi ? »</td><td>Refusé : suppose une situation personnelle</td></tr>
+<tr><td>Texte : « Deux heures, un bol, zéro expérience. On cuit votre pièce, vous la récupérez dans le mois. »</td><td>Accepté, visible en entier</td></tr></table></div>
+<div class="etape"><b>4</b><h3>Il ajoute sa photo</h3></div>
+<p>Dans <code>images.html</code>, il met une photo de l'étagère de bols prise au téléphone, puis télécharge les deux formats.</p>
+<div class="etape"><b>5</b><h3>Il décide avec son calcul</h3></div>
+<div class="copie"><header><span>Sa question avant de payer</span><button type="button">Copier</button></header><pre>Une place vaut 55 €, il me reste 35 € une fois la terre et la cuisson payées. J'ai 100 € de budget. Combien de places dois-je vendre pour ne pas perdre d'argent ? Refais le calcul si un élève sur cinq revient pour un trimestre à 240 €, dont 150 € de marge.</pre></div>
+<p>Réponse : 3 places couvrent les 100 €. Il lance deux annonces, attend une semaine, et garde celle qui remplit.</p>
+<div class="suite"><button type="button" data-t="blocages">Suite : Si ça bloque</button></div></section>
+<section class="tab" id="blocages" role="tabpanel" aria-labelledby="t-blocages">
+<h2>Si ça bloque</h2>
+<details><summary>Claude dit qu'il ne peut pas lire la bibliothèque</summary><div><p>C'est normal sans navigateur. Envoie des captures, utilise Claude in Chrome ou Apify. S'il te sort quand même des pubs sans avoir rien ouvert, arrête-le et demande l'identifiant de chacune.</p></div></details>
+<details><summary>« Désactivez le bloqueur de publicités » s'affiche</summary><div><p>Clique sur OK : la recherche marche quand même la plupart du temps. Si les images manquent, coupe ton bloqueur sur cette page.</p></div></details>
+<details><summary>Je ne trouve aucune pub de mon concurrent</summary><div><p>Il paie peut-être sous un autre nom de page, ou il ne fait pas de pub en ce moment. Enlève le filtre « Actives », vérifie le pays, puis cherche une phrase de son site.</p></div></details>
+<details><summary>Apify s'arrête en cours de route</summary><div><p>Tu as sans doute atteint les 5 $ du mois. Le compteur repart au mois suivant. Demande à Claude de fixer <code>resultsLimit</code> à 100 : c'est largement assez pour une première étude.</p></div></details>
+<details><summary>/ads ouvre un autre skill</summary><div><p>Un plugin du même nom est peut-être installé. Écris « utilise mon skill ads, celui d'Igor », ou désactive l'autre.</p></div></details>
+<details><summary>Le ZIP est refusé</summary><div><p>Envoie le fichier d'origine, sans le décompresser ni le renommer. Vérifie que <strong>Code execution and file creation</strong> est actif dans Settings, Capabilities.</p></div></details><details><summary>Le script ne se lance pas</summary><div><p>Sur Windows, il faut Python : <code>winget install --id Python.Python.3.12 --exact</code>, puis rouvre Claude Code. Dans l'application, rien à installer, mais <strong>Code execution and file creation</strong> doit être actif dans Settings, Capabilities.</p></div></details>
+<details><summary>Le connecteur Meta ne se connecte pas</summary><div><p>Il est en bêta : certains comptes n'y ont pas encore accès. Sur un plan Team, c'est le propriétaire de l'espace qui doit l'ajouter. En attendant, l'export du Gestionnaire de publicités donne les mêmes chiffres.</p></div></details>
+<details><summary>Meta refuse ma pub</summary><div><p>Lis le motif exact dans le Gestionnaire, puis donne-le à Claude avec l'annonce. Les causes fréquentes : une phrase qui parle de la vie du lecteur, une promesse de résultat, une page d'arrivée qui ne dit pas la même chose.</p></div></details>
+<div class="suite"><button type="button" data-t="ressources">Suite : Ressources</button></div></section>
+<section class="tab" id="ressources" role="tabpanel" aria-labelledby="t-ressources">
+<h2>Ressources</h2>
+<h3>Les outils</h3>
+<ul class="liens"><li><a href="/guides/fichiers/pub/skill-ads.zip">skill-ads.zip</a><span>Le skill de la vidéo, avec ses trois outils.</span></li>
+<li><a href="https://www.facebook.com/ads/library/">Bibliothèque publicitaire de Meta</a><span>Gratuite. Regarde aussi ce que tu diffuses toi-même : c'est public.</span></li>
+<li><a href="https://apify.com/apify/facebook-ads-scraper">L'outil Apify pour les pubs Meta</a><span>En anglais. Le prix à jour et la liste des options.</span></li></ul>
+<h3>Pour comprendre</h3>
+<ul class="liens"><li><a href="https://developers.facebook.com/documentation/ads-commerce/ads-ai-connectors/ads-mcp-server/ads-mcp-server-overview">Le connecteur officiel Meta Ads</a><span>En anglais. Ce qu'il sait faire dans ton compte.</span></li>
+<li><a href="https://www.jonloomer.com/meta-ads-ai-connectors-claude/">L'avis de Jon Loomer sur ce connecteur</a><span>En anglais. L'installation pas à pas et les risques, par un spécialiste de Meta Ads.</span></li>
+<li><a href="/guides/google">Mon guide Google Ads</a><span>Si tes clients cherchent déjà ton service.</span></li>
+<li><a href="/guides/leads">Mon guide Leads</a><span>Pour trouver des entreprises sans payer de pub.</span></li></ul>
+</section>
+
+</main>
+<footer><div class="w">
+<p><strong>Tu bloques ?</strong> Réponds au mail qui t'a amené ici, je lis tout. Ou pose ta question sur <a href="https://discord.com/invite/Mvq8UNaRQf?src=guide-pub">le Discord</a> : j'y réponds en direct chaque samedi à 18 h.</p>
+<p><strong>Tu veux que ce soit installé chez toi ?</strong> <a href="https://cal.com/igor-sautier/audit-des-taches-automatisables">Réserve 30 minutes avec moi</a>.</p>
+<p class="petit">Guide vérifié le 30 décembre 2026. © Igor Sautier, Nevios · <a href="/mentions-legales">Mentions légales</a></p>
+</div></footer>
+<script>
+(function(){
+document.documentElement.classList.add('js');
+var b=[].slice.call(document.querySelectorAll('[role=tab]')),s=[].slice.call(document.querySelectorAll('section.tab'));
+function go(id,scroll){
+  var el=id&&document.getElementById(id),sec=el&&el.closest('section.tab');
+  if(!sec){sec=s[0];el=null}
+  s.forEach(function(x){x.hidden=x!==sec});
+  b.forEach(function(x){var on=x.dataset.t===sec.id;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;
+    if(on){var p=x.parentNode;p.scrollLeft=x.offsetLeft-p.offsetLeft-20}});
+  if(scroll){(el||sec).scrollIntoView()}
+}
+function open(id){history.pushState(null,'','#'+id);go(id,true)}
+b.forEach(function(x,i){x.onclick=function(){open(x.dataset.t)};
+  x.onkeydown=function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){var n=b[(i+d+b.length)%b.length];n.focus();open(n.dataset.t)}}});
+[].forEach.call(document.querySelectorAll('.suite button'),function(x){x.onclick=function(){open(x.dataset.t)}});
+window.addEventListener('popstate',function(){go(location.hash.slice(1),true)});
+window.addEventListener('hashchange',function(){go(location.hash.slice(1),true)});
+go(location.hash.slice(1),!!location.hash);
+[].forEach.call(document.querySelectorAll('.copie button'),function(x){x.onclick=function(){
+  var pre=x.closest('.copie').querySelector('pre'),t=pre.textContent;
+  function ok(){x.textContent='Copié';setTimeout(function(){x.textContent='Copier'},1600)}
+  function sel(){var r=document.createRange();r.selectNodeContents(pre);var g=getSelection();g.removeAllRanges();g.addRange(r);try{document.execCommand('copy')?ok():0}catch(e){}}
+  navigator.clipboard?navigator.clipboard.writeText(t).then(ok,sel):sel();
+}});
+})();
+</script>
+</body>
+</html>
