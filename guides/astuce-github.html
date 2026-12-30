@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Toutes les astuces pour comprendre n'importe quel projet GitHub | Igor Sautier</title>
+<meta name="description" content="Tu changes un mot dans l'adresse d'un projet GitHub et tu obtiens sa carte, son code prêt pour ChatGPT ou Claude, et bien plus.">
+<meta property="og:title" content="Toutes les astuces pour comprendre n'importe quel projet GitHub">
+<meta property="og:description" content="Tu changes un mot dans l'adresse d'un projet GitHub et tu obtiens sa carte, son code prêt pour ChatGPT ou Claude, et bien plus.">
+<meta property="og:image" content="https://nevios.fr/og-image.jpg">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="bc9d294b-7ed0-4bb4-a810-b07bada25d07"></script>
+<style>
+@font-face{font-family:'Outfit';font-weight:400 800;font-display:swap;src:url(/fonts/outfit-latin.woff2) format('woff2')}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{color-scheme:light dark;--accent:#BB111C;--on:#fff;--t1:#1a1a1a;--t2:#4d4a48;--t3:#6b6764;--bg:#f5f2ef;--tint:#ebe6e1;--card:#fff;--line:#ded9d3}
+@media (prefers-color-scheme:dark){:root{--accent:#ff6b70;--on:#1b1918;--t1:#f4f0ee;--t2:#cfc8c4;--t3:#a39b96;--bg:#1b1918;--tint:#2f2b29;--card:#252220;--line:#3d3835}}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',system-ui,sans-serif;font-size:17px;line-height:1.65;background:var(--bg);color:var(--t2);-webkit-font-smoothing:antialiased}
+.w{max-width:760px;margin:0 auto;padding:0 20px}
+a{color:var(--accent);text-underline-offset:3px}
+strong{color:var(--t1);font-weight:600}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.top{border-bottom:1px solid var(--line)}
+.top .w{display:flex;align-items:center;justify-content:space-between;height:56px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--t1);font-weight:700;font-size:16px;text-decoration:none}
+.brand img{width:34px;height:34px;border-radius:50%}
+.top .rdv{font-size:14px;font-weight:600}
+header.h{padding:36px 0 24px}
+h1{font-size:clamp(30px,6vw,42px);font-weight:800;line-height:1.12;color:var(--t1);text-wrap:balance}
+.promesse{font-size:19px;line-height:1.5;margin-top:14px}
+.infos{margin-top:16px;font-size:15px;color:var(--t3)}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .w{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none}
+.tabs .w::-webkit-scrollbar{display:none}
+.tabs button{flex:none;font:600 15px 'Outfit',system-ui,sans-serif;color:var(--t3);background:none;border:0;border-bottom:3px solid transparent;padding:15px 0 12px;cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--t1);border-color:var(--accent)}
+section.tab{padding:30px 0 10px;scroll-margin-top:52px}
+.js section.tab[hidden]{display:none}
+h2{font-size:26px;font-weight:700;line-height:1.25;color:var(--t1);margin:0 0 14px;text-wrap:balance}
+h3{font-size:20px;font-weight:700;line-height:1.3;color:var(--t1);margin:34px 0 10px}
+p,ul,ol{margin-bottom:16px}
+ul,ol{padding-left:22px}
+li{margin-bottom:7px}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;background:var(--tint);color:var(--t1);border-radius:4px;padding:2px 5px;overflow-wrap:anywhere}
+.etape{display:flex;gap:14px;align-items:baseline;margin:40px 0 12px}
+.etape b{flex:none;color:var(--accent);font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+.etape h3{margin:0;font-size:22px}
+.copie{margin:16px 0 22px;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.copie header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 16px;border-bottom:1px solid var(--line)}
+.copie header span{font-size:15px;font-weight:600;color:var(--t1);line-height:1.35}
+.copie button{flex:none;min-height:40px;min-width:78px;font:600 14px 'Outfit',system-ui,sans-serif;color:var(--on);background:var(--accent);border:0;border-radius:7px;padding:0 14px;cursor:pointer}
+.copie pre{white-space:pre-wrap;overflow-wrap:anywhere;font:400 16px/1.6 'Outfit',system-ui,sans-serif;color:var(--t1);padding:14px 16px 16px}
+.copie.cmd pre{font:400 14.5px/1.6 ui-monospace,Menlo,Consolas,monospace}
+.note{margin:18px 0 22px;padding:14px 16px;background:var(--tint);border-radius:10px}
+.note>:last-child{margin-bottom:0}
+.note>b{display:block;color:var(--t1);font-weight:700;margin-bottom:3px}
+.note.attention>b{color:var(--accent)}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:15px 0;font-weight:600;color:var(--t1);line-height:1.4}
+details>div{padding:0 0 8px}
+.tw{overflow-x:auto;margin:0 0 20px}
+table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.45}
+th,td{text-align:left;vertical-align:top;padding:11px 14px 11px 0;border-bottom:1px solid var(--line)}
+th{color:var(--t1);font-weight:700}
+.liens{list-style:none;padding:0}
+.liens li{padding:13px 0;border-bottom:1px solid var(--line);margin:0}
+.liens a{font-weight:600}
+.liens span{display:block;font-size:16px}
+.suite{display:flex;justify-content:flex-end;padding:14px 0 34px}
+.suite button{font:600 16px 'Outfit',system-ui,sans-serif;min-height:46px;color:var(--accent);background:none;border:1.5px solid var(--accent);border-radius:9px;padding:0 18px;cursor:pointer}
+footer{border-top:1px solid var(--line);padding:26px 0 46px;font-size:16px}
+footer p{margin-bottom:10px}
+.petit{font-size:14px;color:var(--t3)}
+@media print{.tabs,.suite,.copie button,.top .rdv{display:none}.js section.tab[hidden]{display:block!important}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="top"><div class="w"><a class="brand" href="/"><img src="/igor-avatar-sm.jpg" alt="" width="34" height="34">Igor Sautier</a><a class="rdv" href="https://cal.com/igor-sautier/audit-des-taches-automatisables">Prendre rendez-vous</a></div></div>
+<header class="h"><div class="w"><h1>Toutes les astuces pour comprendre n'importe quel projet GitHub</h1><p class="promesse">Tu changes un mot dans l'adresse d'un projet GitHub et tu obtiens sa carte, son code prêt pour ChatGPT ou Claude, et bien plus.</p><p class="infos">5 minutes pour ta première carte. Gratuit, rien à installer : un navigateur suffit.</p></div></header>
+<nav class="tabs" aria-label="Parties du guide"><div class="w" role="tablist"><button type="button" role="tab" id="t-demarrer" data-t="demarrer" aria-controls="demarrer">Démarrer</button><button type="button" role="tab" id="t-astuces" data-t="astuces" aria-controls="astuces">Toutes les astuces</button><button type="button" role="tab" id="t-prompts" data-t="prompts" aria-controls="prompts">Prompts</button><button type="button" role="tab" id="t-exemple" data-t="exemple" aria-controls="exemple">Exemple complet</button><button type="button" role="tab" id="t-blocages" data-t="blocages" aria-controls="blocages">Si ça bloque</button><button type="button" role="tab" id="t-ressources" data-t="ressources" aria-controls="ressources">Ressources</button></div></nav>
+<main class="w">
+<section class="tab" id="demarrer" role="tabpanel" aria-labelledby="t-demarrer">
+<h2>Démarrer</h2>
+<p>Un projet GitHub, c'est souvent des dizaines de fichiers et un README écrit pour des développeurs. Deux sites gratuits font la lecture à ta place, et tu y accèdes en changeant <strong>un seul mot dans l'adresse</strong>.</p>
+<p>Pour suivre, on prend le projet de la vidéo : <a href="https://github.com/karpathy/nanoGPT">nanoGPT</a>, un petit programme pour entraîner un modèle de langage. Ça marche pareil avec n'importe quel projet public.</p>
+
+<div class="etape"><b>1</b><h3>Ouvre un projet GitHub</h3></div>
+<p>Va sur la page principale du projet. Son adresse a toujours cette forme : <code>github.com/propriétaire/projet</code>. Par exemple :</p>
+<div class="copie cmd"><header><span>Le projet de la vidéo</span><button type="button">Copier</button></header><pre>https://github.com/karpathy/nanoGPT</pre></div>
+
+<div class="etape"><b>2</b><h3>Remplace « hub » par « diagram »</h3></div>
+<p>Clique dans la barre d'adresse, efface <strong>hub</strong> dans « github » et tape <strong>diagram</strong> à la place, puis Entrée.</p>
+<div class="copie cmd"><header><span>Ce que tu obtiens</span><button type="button">Copier</button></header><pre>https://gitdiagram.com/karpathy/nanoGPT</pre></div>
+<div class="note"><b>Ce que tu dois voir</b><p>Une carte des grandes parties du projet, avec des flèches qui montrent qui utilise quoi. Si personne ne l'a encore demandée, GitDiagram la dessine en une dizaine de secondes. <strong>Clique sur une case</strong> : tu arrives directement sur le fichier ou le dossier correspondant, sur GitHub. Une courte explication écrite accompagne la carte.</p></div>
+
+<div class="etape"><b>3</b><h3>Remplace « hub » par « ingest »</h3></div>
+<p>Retourne sur la page GitHub du projet et fais la même chose avec <strong>ingest</strong>.</p>
+<div class="copie cmd"><header><span>Ce que tu obtiens</span><button type="button">Copier</button></header><pre>https://gitingest.com/karpathy/nanoGPT</pre></div>
+<div class="note"><b>Ce que tu dois voir</b><p>Trois blocs. <strong>Summary</strong> : le nombre de fichiers lus et les « Estimated tokens » (pour nanoGPT, 22 fichiers et environ 27&nbsp;100 tokens). <strong>Directory Structure</strong> : l'arborescence des dossiers. <strong>Files Content</strong> : le code de chaque fichier, l'un après l'autre, sur une seule page.</p></div>
+<p>Un <strong>token</strong>, c'est un morceau de mot. C'est l'unité avec laquelle ChatGPT et Claude mesurent la longueur d'un texte : plus le chiffre est gros, plus le contenu est long à lire pour eux.</p>
+
+<div class="etape"><b>4</b><h3>Donne tout à ChatGPT ou Claude</h3></div>
+<p>Petit projet : clique <strong>Copy all</strong> et colle dans la conversation. Gros projet : clique <strong>Download</strong> et joins le fichier téléchargé avec le bouton « + » ou le trombone, c'est plus fiable qu'un énorme copier-coller. Puis envoie ce prompt :</p>
+<div class="copie"><header><span>Ton premier prompt</span><button type="button">Copier</button></header><pre>Voici le contenu complet d'un projet GitHub, généré par Gitingest (résumé, arborescence, puis le code de chaque fichier).
+
+[colle le contenu ici, ou joins le fichier téléchargé]
+
+Explique-moi en termes simples :
+1. À quoi sert ce projet et pour qui.
+2. Comment il est organisé : les 5 fichiers ou dossiers les plus importants et le rôle de chacun.
+3. Ce qu'il faut pour l'installer et le lancer.
+
+Appuie chaque affirmation sur le nom du fichier où tu l'as lue. Si une information n'est pas dans le contenu, dis-le au lieu de deviner.</pre></div>
+<div class="note"><b>Ce que tu dois voir</b><p>Une réponse qui cite de vrais noms de fichiers (pour nanoGPT : <code>model.py</code>, <code>train.py</code>, <code>sample.py</code>...). Si l'IA cite un fichier absent de Directory Structure, elle invente : demande-lui de corriger.</p></div>
+
+<div class="etape"><b>5</b><h3>Bonus : deux favoris qui changent l'adresse pour toi</h3></div>
+<p>Plus besoin de retaper l'adresse. Dans Chrome, Edge ou Firefox, fais un clic droit sur la barre de favoris, puis « Ajouter une page » (ou « Ajouter un favori »). Donne-lui un nom, et colle le code ci-dessous à la place de l'adresse. Fais-en un pour la carte et un pour le code.</p>
+<div class="copie cmd"><header><span>Favori « Carte » (GitDiagram)</span><button type="button">Copier</button></header><pre>javascript:(()=&gt;{const p=location.pathname.split('/').filter(Boolean);if(location.hostname!=='github.com'||p.length&lt;2){alert('Ouvre un projet sur github.com');return}location.href='https://gitdiagram.com/'+p[0]+'/'+p[1]})()</pre></div>
+<div class="copie cmd"><header><span>Favori « Code » (Gitingest)</span><button type="button">Copier</button></header><pre>javascript:(()=&gt;{const p=location.pathname.split('/').filter(Boolean);if(location.hostname!=='github.com'||p.length&lt;2){alert('Ouvre un projet sur github.com');return}location.href='https://gitingest.com'+location.pathname})()</pre></div>
+<div class="note"><b>Ce que tu dois voir</b><p>Sur la page d'un projet GitHub, un clic sur le favori ouvre la carte ou le code. Le favori « Code » garde le dossier où tu te trouves, donc tu peux n'envoyer qu'une partie du projet. Ailleurs que sur GitHub, un message te demande d'ouvrir un projet.</p></div>
+<p>Tu préfères un bouton tout fait ? Gitingest a une <a href="https://chromewebstore.google.com/detail/adfjahbijlkjfoicpjkhjicpjpjfaood">extension Chrome officielle</a> qui ajoute un bouton sur les pages GitHub.</p>
+<div class="suite"><button type="button" data-t="astuces">Suite : Toutes les astuces</button></div></section>
+<section class="tab" id="astuces" role="tabpanel" aria-labelledby="t-astuces">
+<h2>Toutes les astuces</h2>
+<p>Diagram et ingest ne sont pas les seuls mots qui marchent. Voici toutes les variantes utiles, sur des projets publics. Garde ce tableau sous la main.</p>
+<div class="tw"><table><tr><th>Ce que tu changes dans l'adresse</th><th>Ce que tu obtiens</th><th>Quand t'en servir</th></tr>
+<tr><td><code>hub</code> devient <code>diagram</code></td><td>La carte interactive du projet</td><td>Comprendre l'organisation en 10 secondes</td></tr>
+<tr><td><code>hub</code> devient <code>ingest</code></td><td>Tout le code en texte, prêt pour une IA</td><td>Poser des questions précises à ChatGPT ou Claude</td></tr>
+<tr><td><code>github.com</code> devient <code>deepwiki.com</code></td><td>Une documentation façon wiki, écrite par IA, avec une zone pour poser tes questions</td><td>Lire un gros projet connu comme un manuel</td></tr>
+<tr><td><code>github.com</code> devient <code>github.dev</code>, ou touche <code>.</code> sur la page du projet</td><td>Le projet ouvert dans un éditeur de code, directement dans le navigateur</td><td>Chercher un mot dans tous les fichiers. Il faut être connecté à GitHub</td></tr>
+<tr><td>Ajoute <code>/video</code> à l'adresse GitDiagram</td><td>Une vidéo commentée d'environ une minute, si elle existe déjà</td><td>Expliquer le projet à quelqu'un</td></tr>
+<tr><td>Ajoute <code>.md</code> à l'adresse GitDiagram</td><td>L'explication du projet en texte simple</td><td>La coller dans tes notes ou la donner à une IA</td></tr>
+<tr><td><code>github.com</code> devient <code>gitmcp.io</code></td><td>L'adresse d'un serveur MCP pour ce projet</td><td>Pour que ton assistant de code (Claude Code, Cursor) lise la doc à jour du projet. Avancé</td></tr></table></div>
+<p>Exemples : <code>deepwiki.com/karpathy/nanoGPT</code>, <code>gitdiagram.com/karpathy/nanogpt/video</code>, <code>gitdiagram.com/karpathy/nanogpt.md</code>. Pour DeepWiki, un projet peu connu n'est pas toujours prêt : le site te propose alors de l'ajouter et il faut patienter.</p>
+
+<h3>Les réglages de Gitingest qui changent tout</h3>
+<ul><li><strong>Un seul dossier</strong> : garde la fin de l'adresse GitHub. <code>gitingest.com/karpathy/nanoGPT/tree/master/config</code> ne prend que le dossier config : 7 fichiers et environ 1&nbsp;200 tokens, au lieu de 27&nbsp;100 pour tout le projet.</li>
+<li><strong>Include / Exclude</strong> : le menu à gauche du champ d'adresse. Tape un motif comme <code>*.py</code> (seulement les fichiers Python) ou <code>*.md</code> (seulement la documentation). Sur nanoGPT, <code>*.py</code> fait passer de 22 à 15 fichiers et d'environ 27&nbsp;100 à 13&nbsp;800 tokens.</li>
+<li><strong>Include files under: 50kB</strong> : le curseur écarte les fichiers trop lourds (données, carnets de calcul). Monte-le si un fichier important manque dans le résultat.</li>
+<li><strong>Private Repository</strong> : pour un projet privé, coche la case et colle un jeton d'accès GitHub. Gitingest indique qu'il s'en sert une fois pour télécharger le projet, puis l'oublie. Crée quand même un jeton en lecture seule, limité à ce projet, et supprime-le après.</li></ul>
+
+<h3>Les réglages de GitDiagram</h3>
+<ul><li><strong>Regenerate</strong> : la carte est une photo du projet à un instant. Après de gros changements dans le code, relance-la.</li>
+<li><strong>Export</strong> : télécharge l'image en PNG, ou choisis « Copy Mermaid » pour coller le schéma dans ton propre README entre une ligne <code>```mermaid</code> et une ligne <code>```</code>. GitHub le dessine tout seul.</li>
+<li><strong>Private Repos</strong> (en haut) : connecte ton compte GitHub et choisis les projets privés qu'il peut lire.</li>
+<li><strong>Le coût</strong> : gratuit, avec une limite quotidienne partagée entre tous les utilisateurs pour les nouvelles cartes. Au-delà, tu peux mettre ta propre clé OpenAI, payée à l'usage.</li></ul>
+
+<h3>Quand ne pas s'y fier</h3>
+<ul><li>GitDiagram montre les grandes parties (34 au maximum) : ce n'est pas la liste complète de qui utilise quoi, et une flèche peut être fausse. Vérifie dans le code avant de t'appuyer dessus.</li>
+<li>Sur un très gros projet qui en contient plusieurs, la carte ne montre que le niveau du dessus.</li>
+<li>Ces sites lisent GitHub. Pour un dossier sur ton ordinateur, passe par Gitingest en ligne de commande (plus bas).</li>
+<li>Avant d'envoyer le code d'un projet privé à un site ou à une IA, demande-toi s'il contient des mots de passe, des clés ou des données clients.</li></ul>
+
+<h3>Pour aller plus loin : branche-les à ton IA</h3>
+<p>GitDiagram est aussi un serveur MCP gratuit, sans clé : ton IA peut lire elle-même la carte d'un projet public. Dans Claude Code :</p>
+<div class="copie cmd"><header><span>Claude Code</span><button type="button">Copier</button></header><pre>claude mcp add --transport http gitdiagram https://gitdiagram.com/mcp</pre></div>
+<p>Dans Claude ou ChatGPT, ajoute un connecteur personnalisé (MCP distant) avec l'adresse <code>https://gitdiagram.com/mcp</code>, si ton offre le permet. Ensuite, demande simplement : « Comment est organisé le projet fastapi/fastapi ? »</p>
+<p>Gitingest existe aussi en ligne de commande, pratique pour un dossier de ton ordinateur. Il faut Python 3.8 ou plus et Git installés.</p>
+<div class="copie cmd"><header><span>Installer</span><button type="button">Copier</button></header><pre>pip install gitingest</pre></div>
+<div class="copie cmd"><header><span>Un projet GitHub, puis seulement le Python</span><button type="button">Copier</button></header><pre>gitingest https://github.com/karpathy/nanoGPT
+gitingest https://github.com/karpathy/nanoGPT -i "*.py"</pre></div>
+<div class="copie cmd"><header><span>Le dossier où tu te trouves</span><button type="button">Copier</button></header><pre>gitingest .</pre></div>
+<div class="note"><b>Ce que tu dois voir</b><p>Le terminal affiche « Analysis complete! », le nombre de fichiers et les tokens estimés. Le résultat est dans un fichier <code>digest.txt</code>, dans le dossier où tu as lancé la commande.</p></div>
+<div class="suite"><button type="button" data-t="prompts">Suite : Prompts</button></div></section>
+<section class="tab" id="prompts" role="tabpanel" aria-labelledby="t-prompts">
+<h2>Prompts</h2>
+<p>Tous partent du contenu donné par Gitingest : colle-le ou joins le fichier au début de la conversation, puis envoie le prompt. Remplace ce qui est entre crochets. Ils exigent tous la même chose : citer les fichiers. C'est ce qui t'évite les réponses inventées.</p>
+
+<h3>Comprendre</h3>
+<p>Quand tu veux savoir ce qui se passe vraiment derrière un bouton ou une commande.</p>
+<div class="copie"><header><span>Suivre le chemin d'une action</span><button type="button">Copier</button></header><pre>Dans ce projet, que se passe-t-il exactement quand [l'action : ex. on lance l'entraînement, un utilisateur envoie un formulaire] ?
+
+Suis le chemin dans le code, étape par étape : pour chaque étape, le fichier, la fonction concernée et ce qu'elle fait, en une phrase simple.
+Termine par un schéma en texte (flèches) du chemin complet.
+Si une étape dépend d'un fichier qui n'est pas dans le contenu, signale-le.</pre></div>
+<p>Pour reprendre un projet ou en parler à un client sans être développeur.</p>
+<div class="copie"><header><span>Le glossaire du projet</span><button type="button">Copier</button></header><pre>Fais-moi le glossaire de ce projet : les 15 mots, noms de fichiers ou réglages que je vais croiser le plus souvent.
+
+Pour chacun : une définition en une phrase, sans jargon, et le fichier où il apparaît.
+Classe-les dans l'ordre où je dois les comprendre, du plus basique au plus avancé.</pre></div>
+
+<h3>Décider</h3>
+<p>Avant de bâtir quelque chose dessus ou de le proposer à un client.</p>
+<div class="copie"><header><span>Est-ce que je peux l'utiliser ?</span><button type="button">Copier</button></header><pre>Mon besoin : [ce que tu veux faire avec ce projet, pour qui].
+Mon matériel et mon niveau : [ex. PC portable Windows sans carte graphique, je ne code pas].
+
+À partir du contenu du projet, dis-moi :
+1. S'il répond à mon besoin, oui ou non, et pourquoi.
+2. Ce qu'il exige : langage, outils à installer, puissance de calcul, comptes ou clés payantes.
+3. Ce que dit la licence sur un usage commercial (cite le fichier LICENSE s'il existe).
+4. Les 3 risques principaux pour moi.
+
+Réponds dans un tableau, puis donne ton verdict en 3 lignes. Si une information manque dans le contenu, écris « non trouvé ».</pre></div>
+<p>À faire avant d'installer un projet inconnu sur ton ordinateur.</p>
+<div class="copie"><header><span>Vérifier avant d'installer</span><button type="button">Copier</button></header><pre>Avant que j'installe ce projet sur mon ordinateur, relis tout le code et liste :
+- ce qui envoie des données vers internet (vers quelles adresses) ;
+- ce qui lit, modifie ou supprime des fichiers en dehors du dossier du projet ;
+- ce qui demande des clés, des mots de passe ou des accès ;
+- ce qui exécute des commandes système ou télécharge d'autres programmes.
+
+Pour chaque point : le fichier, la ligne ou la fonction, et si c'est normal pour ce que fait le projet. Termine par un niveau de confiance (faible, moyen, élevé) et ce qu'il faudrait vérifier à la main.</pre></div>
+
+<h3>Installer et modifier</h3>
+<p>L'IA te guide une étape à la fois, en lisant ce que ton écran affiche. C'est bien plus fiable qu'une liste de 20 commandes d'un coup.</p>
+<div class="copie"><header><span>Installe-le avec moi, pas à pas</span><button type="button">Copier</button></header><pre>Je veux installer et lancer ce projet sur [Windows / Mac], et je débute.
+
+Donne-moi UNE seule étape à la fois : la commande exacte à copier, où la taper, et ce que je dois voir si ça marche. Attends que je te colle ce que mon écran affiche avant de passer à la suite.
+Appuie-toi sur le README et les fichiers d'installation du contenu. Si une étape n'y est pas décrite, préviens-moi que c'est ta proposition.</pre></div>
+<div class="copie"><header><span>Où modifier pour faire [changement]</span><button type="button">Copier</button></header><pre>Je veux [le changement : ex. changer la langue des messages, ajouter un champ, modifier un réglage par défaut].
+
+Dis-moi quels fichiers toucher et pourquoi. Propose la modification la plus petite possible, en montrant pour chaque fichier l'avant et l'après.
+Liste ensuite ce qui pourrait casser ailleurs à cause de ce changement, et comment le tester.</pre></div>
+
+<h3>Documenter et comparer</h3>
+<div class="copie"><header><span>Écris la doc qui manque</span><button type="button">Copier</button></header><pre>Écris un README en français pour ce projet, destiné à quelqu'un qui ne code pas.
+
+Sections : à quoi ça sert (3 lignes), ce qu'il faut avant de commencer, installation pas à pas, premier usage, problèmes fréquents, et un schéma Mermaid des grandes parties.
+N'écris que ce que tu peux appuyer sur le code ou la doc existante. Marque « à vérifier » tout ce que tu supposes.</pre></div>
+<p>Ouvre une nouvelle conversation et colle deux contenus Gitingest l'un après l'autre, chacun précédé de son nom.</p>
+<div class="copie"><header><span>Comparer deux projets</span><button type="button">Copier</button></header><pre>Voici deux projets qui font à peu près la même chose : [projet A] puis [projet B].
+Mon besoin : [ce que tu veux faire].
+
+Compare-les dans un tableau : ce qu'ils font, ce qu'il faut pour les installer, la licence, la date des derniers changements si elle apparaît, la qualité de la documentation, ce qui manque à chacun pour mon besoin.
+Termine par celui que tu me conseilles et pourquoi, en 3 lignes, en citant les fichiers qui justifient ton choix.</pre></div>
+<div class="suite"><button type="button" data-t="exemple">Suite : Exemple complet</button></div></section>
+<section class="tab" id="exemple" role="tabpanel" aria-labelledby="t-exemple">
+<h2>Exemple complet</h2>
+<p>Prenons un consultant qui a vu passer nanoGPT, le projet de la vidéo. Il se demande s'il pourrait entraîner un petit modèle sur la documentation interne d'un client. Voici comment il s'y prend, sans lire une ligne de code lui-même.</p>
+
+<div class="etape"><b>1</b><h3>Il regarde la carte</h3></div>
+<p>Il ouvre <code>gitdiagram.com/karpathy/nanoGPT</code>. En quelques secondes, il voit les quatre grandes étapes : la préparation des textes (dossier <code>data</code>), l'entraînement (<code>train.py</code>), le modèle lui-même (<code>model.py</code>) et la génération de texte (<code>sample.py</code>). Il clique sur la case de l'entraînement pour voir à quoi ressemble le fichier.</p>
+
+<div class="etape"><b>2</b><h3>Il ne garde que l'essentiel</h3></div>
+<p>Sur <code>gitingest.com/karpathy/nanoGPT</code>, il choisit <strong>Include</strong> et tape <code>*.py</code> : 15 fichiers et environ 13&nbsp;800 tokens au lieu de 27&nbsp;100, parce que les carnets de calcul et la licence ne l'intéressent pas encore. Il clique <strong>Copy all</strong>.</p>
+
+<div class="etape"><b>3</b><h3>Il pose sa vraie question</h3></div>
+<div class="copie"><header><span>Ce qu'il colle dans Claude</span><button type="button">Copier</button></header><pre>[le contenu copié depuis Gitingest]
+
+Mon besoin : entraîner un petit modèle sur environ 200 pages de documentation interne d'un client, pour qu'il réponde dans le même style.
+Mon matériel et mon niveau : PC portable Windows sans carte graphique dédiée, je ne code pas.
+
+À partir du contenu du projet, dis-moi :
+1. S'il répond à mon besoin, oui ou non, et pourquoi.
+2. Ce qu'il exige : langage, outils à installer, puissance de calcul, comptes ou clés payantes.
+3. Ce que dit la licence sur un usage commercial (cite le fichier LICENSE s'il existe).
+4. Les 3 risques principaux pour moi.
+
+Réponds dans un tableau, puis donne ton verdict en 3 lignes. Si une information manque dans le contenu, écris « non trouvé ».</pre></div>
+
+<div class="etape"><b>4</b><h3>Il complète ce qui manque</h3></div>
+<p>Son filtre <code>*.py</code> a écarté le fichier de licence : la réponse ne peut donc pas trancher le point 3. Il ouvre <code>github.com/karpathy/nanoGPT/blob/master/LICENSE</code>, colle le texte dans la conversation et demande de compléter le tableau.</p>
+
+<div class="etape"><b>5</b><h3>Il contrôle avant de répondre au client</h3></div>
+<p>Pour chaque fichier cité dans la réponse, il vérifie qu'il existe dans Directory Structure. Il ouvre les deux points qui décident de tout (la puissance de calcul nécessaire et la licence) dans les fichiers cités.</p>
+<div class="note attention"><b>Attention</b><p>L'IA peut se tromper avec beaucoup d'assurance, surtout sur ce qu'un projet « permet ». Avant de promettre quoi que ce soit à un client, vérifie les points décisifs dans les fichiers cités, ou fais un essai réel sur un petit échantillon.</p></div>
+<div class="suite"><button type="button" data-t="blocages">Suite : Si ça bloque</button></div></section>
+<section class="tab" id="blocages" role="tabpanel" aria-labelledby="t-blocages">
+<h2>Si ça bloque</h2>
+<details><summary>Gitingest tourne sans fin, ou affiche une erreur</summary><div><p>Le projet est sans doute trop gros. Limite-toi à un dossier (garde la fin de l'adresse, par exemple <code>/tree/main/src</code>), utilise <strong>Include</strong> avec un motif comme <code>*.py</code>, ou baisse le curseur de taille. Pour un très gros projet, la ligne de commande (onglet Toutes les astuces) est plus robuste.</p></div></details>
+<details><summary>ChatGPT ou Claude dit que mon message est trop long</summary><div><p>Ne colle pas : clique <strong>Download</strong> et joins le fichier. Si c'est encore trop, filtre avec Include ou envoie un dossier à la fois, dans des conversations séparées. Regarde le chiffre « Estimated tokens » avant d'envoyer : c'est lui qui te dit si ça va passer.</p></div></details>
+<details><summary>La carte GitDiagram affiche « Syntax error »</summary><div><p>C'est le problème le plus signalé sur le projet GitDiagram : le schéma généré contient une erreur de dessin. Clique <strong>Regenerate</strong>. Si ça revient, passe par Gitingest et demande à ChatGPT ou Claude un schéma Mermaid des grandes parties.</p></div></details>
+<details><summary>GitDiagram dit que la limite du jour est atteinte</summary><div><p>Les nouvelles cartes partagent une limite quotidienne entre tous les utilisateurs. Les cartes déjà faites restent visibles tout de suite. Réessaie plus tard, ou entre ta propre clé OpenAI (payante à l'usage).</p></div></details>
+<details><summary>« Repository not found » ou page vide sur un projet privé</summary><div><p>Par défaut, ces sites ne voient que les projets publics. Sur Gitingest, coche <strong>Private Repository</strong> et colle un jeton GitHub. Sur GitDiagram, passe par <strong>Private Repos</strong> en haut de la page. Pour créer un jeton en lecture seule, suis <a href="https://docs.github.com/fr/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens">la page officielle de GitHub</a>.</p></div></details>
+<details><summary>L'IA cite des fichiers ou des fonctions qui n'existent pas</summary><div><p>Compare avec Directory Structure. Un fichier important peut aussi manquer parce qu'il dépasse la taille du curseur (50 kB par défaut) : monte-le et recommence. Puis renvoie : « Cite uniquement des fichiers présents dans l'arborescence ci-dessus. »</p></div></details>
+<details><summary>La touche « . » ne fait rien, ou github.dev me demande de me connecter</summary><div><p>Il faut être connecté à ton compte GitHub, et le curseur ne doit pas être dans un champ de texte. D'après GitHub, l'éditeur peut aussi mal fonctionner en navigation privée ou avec un bloqueur de publicité.</p></div></details>
+<details><summary>Le favori ne fait rien</summary><div><p>Vérifie que l'adresse du favori commence bien par <code>javascript:</code>. Ne colle pas ce code dans la barre d'adresse : Chrome retire ce début par sécurité. Et clique le favori depuis la page d'un projet sur github.com.</p></div></details>
+<details><summary>La commande gitingest n'est pas reconnue</summary><div><p>Ferme le terminal et ouvres-en un nouveau. Si tu l'as installé avec pipx, lance <code>pipx ensurepath</code> puis rouvre le terminal. Vérifie aussi que Git est installé : Gitingest s'en sert pour télécharger le projet.</p></div></details>
+<div class="suite"><button type="button" data-t="ressources">Suite : Ressources</button></div></section>
+<section class="tab" id="ressources" role="tabpanel" aria-labelledby="t-ressources">
+<h2>Ressources</h2>
+<h3>Les deux outils de la vidéo</h3>
+<ul class="liens">
+<li><a href="https://gitdiagram.com/">GitDiagram</a><span>Colle l'adresse d'un projet si tu ne veux pas toucher à la barre d'adresse.</span></li>
+<li><a href="https://github.com/ahmedkhaleel2004/gitdiagram">Le projet GitDiagram sur GitHub</a><span>En anglais. Ses limites, son serveur MCP et comment l'installer chez toi.</span></li>
+<li><a href="https://gitingest.com/">Gitingest</a><span>La version site, avec les filtres et le projet privé.</span></li>
+<li><a href="https://github.com/coderamp-labs/gitingest">Le projet Gitingest sur GitHub</a><span>En anglais. Toutes les options de la ligne de commande et de la version Python.</span></li>
+</ul>
+<h3>Les autres astuces</h3>
+<ul class="liens">
+<li><a href="https://deepwiki.com/">DeepWiki</a><span>La documentation façon wiki d'un projet, avec une zone pour poser tes questions.</span></li>
+<li><a href="https://docs.github.com/fr/codespaces/the-githubdev-web-based-editor">L'éditeur github.dev</a><span>La page officielle en français : la touche « . », ce qu'on peut y faire et ses limites.</span></li>
+<li><a href="https://gitmcp.io/">GitMCP</a><span>Pour brancher la doc d'un projet à ton assistant de code.</span></li>
+</ul>
+<h3>Pour bien parler à ton IA</h3>
+<ul class="liens">
+<li><a href="/ressources/guide-claude">Mon guide complet de Claude</a><span>Les offres, les modèles et les prompts de base.</span></li>
+<li><a href="/ressources/guide-chatgpt">Mon guide de ChatGPT</a><span>Version gratuite, modèles et astuces.</span></li>
+<li><a href="/ressources/claude-ou-chatgpt-pour-coder">Claude ou ChatGPT pour coder</a><span>Lequel choisir quand tu travailles sur du code.</span></li>
+</ul>
+</section>
+
+</main>
+<footer><div class="w">
+<p><strong>Tu bloques ?</strong> Réponds au mail qui t'a amené ici, je lis tout. Ou pose ta question sur <a href="https://discord.com/invite/Mvq8UNaRQf?src=guide-astuce-github">le Discord</a> : j'y réponds en direct chaque samedi à 18 h.</p>
+<p><strong>Tu veux que ce soit installé chez toi ?</strong> <a href="https://cal.com/igor-sautier/audit-des-taches-automatisables">Réserve 30 minutes avec moi</a>.</p>
+<p class="petit">Guide vérifié le 30 décembre 2026. © Igor Sautier, Nevios · <a href="/mentions-legales">Mentions légales</a></p>
+</div></footer>
+<script>
+(function(){
+document.documentElement.classList.add('js');
+var b=[].slice.call(document.querySelectorAll('[role=tab]')),s=[].slice.call(document.querySelectorAll('section.tab'));
+function go(id,scroll){
+  var el=id&&document.getElementById(id),sec=el&&el.closest('section.tab');
+  if(!sec){sec=s[0];el=null}
+  s.forEach(function(x){x.hidden=x!==sec});
+  b.forEach(function(x){var on=x.dataset.t===sec.id;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;
+    if(on){var p=x.parentNode;p.scrollLeft=x.offsetLeft-p.offsetLeft-20}});
+  if(scroll){(el||sec).scrollIntoView()}
+}
+function open(id){history.pushState(null,'','#'+id);go(id,true)}
+b.forEach(function(x,i){x.onclick=function(){open(x.dataset.t)};
+  x.onkeydown=function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){var n=b[(i+d+b.length)%b.length];n.focus();open(n.dataset.t)}}});
+[].forEach.call(document.querySelectorAll('.suite button'),function(x){x.onclick=function(){open(x.dataset.t)}});
+window.addEventListener('popstate',function(){go(location.hash.slice(1),true)});
+window.addEventListener('hashchange',function(){go(location.hash.slice(1),true)});
+go(location.hash.slice(1),!!location.hash);
+[].forEach.call(document.querySelectorAll('.copie button'),function(x){x.onclick=function(){
+  var pre=x.closest('.copie').querySelector('pre'),t=pre.textContent;
+  function ok(){x.textContent='Copié';setTimeout(function(){x.textContent='Copier'},1600)}
+  function sel(){var r=document.createRange();r.selectNodeContents(pre);var g=getSelection();g.removeAllRanges();g.addRange(r);try{document.execCommand('copy')?ok():0}catch(e){}}
+  navigator.clipboard?navigator.clipboard.writeText(t).then(ok,sel):sel();
+}});
+})();
+</script>
+</body>
+</html>
