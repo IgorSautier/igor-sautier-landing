@@ -115,6 +115,23 @@
   status = 301
   force = true
 
+# Links for the social bios: same page, but Umami shows which network each visit comes from
+[[redirects]]
+  from = "/tiktok"
+  to = "/liens?utm_source=tiktok&utm_medium=bio"
+  status = 302
+  force = true
+[[redirects]]
+  from = "/instagram"
+  to = "/liens?utm_source=instagram&utm_medium=bio"
+  status = 302
+  force = true
+[[redirects]]
+  from = "/youtube"
+  to = "/liens?utm_source=youtube&utm_medium=bio"
+  status = 302
+  force = true
+
 # n8n workflows offered as resources (Import from URL in n8n): downloadable, not indexed
 [[headers]]
   for = "/workflows/*"

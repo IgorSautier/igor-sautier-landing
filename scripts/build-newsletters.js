@@ -544,7 +544,7 @@ function archivePage(items) {
 
 // ---------- sitemap.xml and llms.txt: hand-written pages + generated newsletters ----------
 
-const NOT_LISTED = new Set(['merci.html', 'bienvenue.html', '404.html']);
+const NOT_LISTED = new Set(['merci.html', 'bienvenue.html', 'liens.html', '404.html']);
 const ENTITIES = { amp: '&', quot: '"', apos: "'", lt: '<', gt: '>', nbsp: ' ', rarr: '→', middot: '·', eacute: 'é', egrave: 'è', ecirc: 'ê', euml: 'ë', agrave: 'à', acirc: 'â', ccedil: 'ç', icirc: 'î', iuml: 'ï', ocirc: 'ô', ugrave: 'ù', ucirc: 'û', Eacute: 'É', Agrave: 'À', Ccedil: 'Ç', rsquo: '’', hellip: '…' };
 const decode = s => s.replace(/&([a-zA-Z]+);/g, (m, e) => ENTITIES[e] || m).replace(/&#(\d+);/g, (m, c) => String.fromCharCode(c));
 
