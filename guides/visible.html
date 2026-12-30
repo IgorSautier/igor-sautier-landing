@@ -75,6 +75,22 @@ footer p{margin-bottom:10px}
 .petit{font-size:14px;color:var(--t3)}
 @media print{.tabs,.suite,.copie button,.top .rdv{display:none}.js section.tab[hidden]{display:block!important}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* Newsletter box (see nl.js) */
+.nl-box{margin:36px 0;padding:24px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.nl-box .nl-t{font-size:20px;font-weight:700;line-height:1.3;color:var(--t1);margin:0 0 6px}
+.nl-box .nl-d{font-size:16px;line-height:1.5;color:var(--t2);margin:0 0 16px}
+.nl-box form{display:flex;gap:10px}
+.nl-box form[hidden]{display:none}
+.nl-box input[type=email]{flex:1;min-width:0;height:46px;padding:0 14px;border:1px solid var(--line);border-radius:6px;font:400 16px 'Outfit',system-ui,sans-serif;background:var(--bg);color:var(--t1)}
+.nl-box input[type=email]:focus{outline:2px solid var(--accent);outline-offset:1px}
+.nl-box button{height:46px;padding:0 22px;border:0;border-radius:9999px;background:var(--accent);color:var(--on,#fff);font:600 16px 'Outfit',system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.nl-box button:disabled{opacity:.6}
+.nl-box .nl-msg{font-size:16px;font-weight:600;color:var(--t1);margin:0}
+.nl-box .nl-msg:not(:empty){margin-top:12px}
+.nl-box .nl-l{font-size:13px;line-height:1.5;color:var(--t3);margin:10px 0 0}
+.nl-box .nl-l a{color:inherit;text-decoration:underline}
+@media(max-width:560px){.nl-box form{flex-direction:column}.nl-box input[type=email]{flex:none;width:100%}}
+@media print{.nl-box{display:none}}
 </style>
 </head>
 <body>
@@ -228,6 +244,18 @@ Fais un tableau : question, avant, maintenant, page citée. Ne conclus pas à un
 </ul>
 </section>
 
+<aside class="nl-box" aria-label="Newsletter">
+<p class="nl-t">Pas encore inscrit à ma newsletter ?</p>
+<p class="nl-d">Chaque mardi, un cas concret expliqué pas à pas, à refaire chez toi.</p>
+<form name="newsletter" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/bienvenue.html">
+<input type="hidden" name="form-name" value="newsletter">
+<p hidden><label>Ne pas remplir : <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+<input type="email" name="email" required autocomplete="email" placeholder="Ton adresse email" aria-label="Ton adresse email">
+<button type="submit">S'inscrire</button>
+</form>
+<p class="nl-msg" role="status"></p>
+<p class="nl-l">Gratuit, désinscription en un clic. <a href="/mentions-legales#donnees">Tes données</a></p>
+</aside>
 </main>
 <footer><div class="w">
 <p><strong>Tu bloques ?</strong> Réponds au mail qui t'a amené ici, je lis tout. Ou pose ta question sur <a href="https://discord.com/invite/Mvq8UNaRQf?src=guide-visible">le Discord</a> : j'y réponds en direct chaque samedi à 18 h.</p>
@@ -261,5 +289,6 @@ go(location.hash.slice(1),!!location.hash);
 }});
 })();
 </script>
+<script src="/nl.js" defer></script>
 </body>
 </html>
