@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Crée tes apps iPhone sans Mac avec xtool | Igor Sautier</title>
+<meta name="description" content="Le lien de xtool et chaque étape pour installer ta première app iPhone depuis ton PC Windows (ou Linux), gratuitement, avec ton compte Apple.">
+<meta property="og:title" content="Crée tes apps iPhone sans Mac avec xtool">
+<meta property="og:description" content="Le lien de xtool et chaque étape pour installer ta première app iPhone depuis ton PC Windows (ou Linux), gratuitement, avec ton compte Apple.">
+<meta property="og:image" content="https://nevios.fr/og-image.jpg">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="bc9d294b-7ed0-4bb4-a810-b07bada25d07"></script>
+<style>
+@font-face{font-family:'Outfit';font-weight:400 800;font-display:swap;src:url(/fonts/outfit-latin.woff2) format('woff2')}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{color-scheme:light dark;--accent:#BB111C;--on:#fff;--t1:#1a1a1a;--t2:#4d4a48;--t3:#6b6764;--bg:#f5f2ef;--tint:#ebe6e1;--card:#fff;--line:#ded9d3}
+@media (prefers-color-scheme:dark){:root{--accent:#ff6b70;--on:#1b1918;--t1:#f4f0ee;--t2:#cfc8c4;--t3:#a39b96;--bg:#1b1918;--tint:#2f2b29;--card:#252220;--line:#3d3835}}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',system-ui,sans-serif;font-size:17px;line-height:1.65;background:var(--bg);color:var(--t2);-webkit-font-smoothing:antialiased}
+.w{max-width:760px;margin:0 auto;padding:0 20px}
+a{color:var(--accent);text-underline-offset:3px}
+strong{color:var(--t1);font-weight:600}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.top{border-bottom:1px solid var(--line)}
+.top .w{display:flex;align-items:center;justify-content:space-between;height:56px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--t1);font-weight:700;font-size:16px;text-decoration:none}
+.brand img{width:34px;height:34px;border-radius:50%}
+.top .rdv{font-size:14px;font-weight:600}
+header.h{padding:36px 0 24px}
+h1{font-size:clamp(30px,6vw,42px);font-weight:800;line-height:1.12;color:var(--t1);text-wrap:balance}
+.promesse{font-size:19px;line-height:1.5;margin-top:14px}
+.infos{margin-top:16px;font-size:15px;color:var(--t3)}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .w{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none}
+.tabs .w::-webkit-scrollbar{display:none}
+.tabs button{flex:none;font:600 15px 'Outfit',system-ui,sans-serif;color:var(--t3);background:none;border:0;border-bottom:3px solid transparent;padding:15px 0 12px;cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--t1);border-color:var(--accent)}
+section.tab{padding:30px 0 10px;scroll-margin-top:52px}
+.js section.tab[hidden]{display:none}
+h2{font-size:26px;font-weight:700;line-height:1.25;color:var(--t1);margin:0 0 14px;text-wrap:balance}
+h3{font-size:20px;font-weight:700;line-height:1.3;color:var(--t1);margin:34px 0 10px}
+p,ul,ol{margin-bottom:16px}
+ul,ol{padding-left:22px}
+li{margin-bottom:7px}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88em;background:var(--tint);color:var(--t1);border-radius:4px;padding:2px 5px;overflow-wrap:anywhere}
+.etape{display:flex;gap:14px;align-items:baseline;margin:40px 0 12px}
+.etape b{flex:none;color:var(--accent);font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+.etape h3{margin:0;font-size:22px}
+.copie{margin:16px 0 22px;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.copie header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 16px;border-bottom:1px solid var(--line)}
+.copie header span{font-size:15px;font-weight:600;color:var(--t1);line-height:1.35}
+.copie button{flex:none;min-height:40px;min-width:78px;font:600 14px 'Outfit',system-ui,sans-serif;color:var(--on);background:var(--accent);border:0;border-radius:7px;padding:0 14px;cursor:pointer}
+.copie pre{white-space:pre-wrap;overflow-wrap:anywhere;font:400 16px/1.6 'Outfit',system-ui,sans-serif;color:var(--t1);padding:14px 16px 16px}
+.copie.cmd pre{font:400 14.5px/1.6 ui-monospace,Menlo,Consolas,monospace}
+.note{margin:18px 0 22px;padding:14px 16px;background:var(--tint);border-radius:10px}
+.note>:last-child{margin-bottom:0}
+.note>b{display:block;color:var(--t1);font-weight:700;margin-bottom:3px}
+.note.attention>b{color:var(--accent)}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:15px 0;font-weight:600;color:var(--t1);line-height:1.4}
+details>div{padding:0 0 8px}
+.tw{overflow-x:auto;margin:0 0 20px}
+table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.45}
+th,td{text-align:left;vertical-align:top;padding:11px 14px 11px 0;border-bottom:1px solid var(--line)}
+th{color:var(--t1);font-weight:700}
+.liens{list-style:none;padding:0}
+.liens li{padding:13px 0;border-bottom:1px solid var(--line);margin:0}
+.liens a{font-weight:600}
+.liens span{display:block;font-size:16px}
+.suite{display:flex;justify-content:flex-end;padding:14px 0 34px}
+.suite button{font:600 16px 'Outfit',system-ui,sans-serif;min-height:46px;color:var(--accent);background:none;border:1.5px solid var(--accent);border-radius:9px;padding:0 18px;cursor:pointer}
+footer{border-top:1px solid var(--line);padding:26px 0 46px;font-size:16px}
+footer p{margin-bottom:10px}
+.petit{font-size:14px;color:var(--t3)}
+@media print{.tabs,.suite,.copie button,.top .rdv{display:none}.js section.tab[hidden]{display:block!important}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="top"><div class="w"><a class="brand" href="/"><img src="/igor-avatar-sm.jpg" alt="" width="34" height="34">Igor Sautier</a><a class="rdv" href="https://cal.com/igor-sautier/audit-des-taches-automatisables">Prendre rendez-vous</a></div></div>
+<header class="h"><div class="w"><h1>Crée tes apps iPhone sans Mac avec xtool</h1><p class="promesse">Le lien de xtool et chaque étape pour installer ta première app iPhone depuis ton PC Windows (ou Linux), gratuitement, avec ton compte Apple.</p><p class="infos">Gratuit avec un compte Apple. Il te faut un PC Windows 11 (ou Linux), un iPhone et son câble. La première installation prend du temps : plusieurs gros téléchargements.</p></div></header>
+<nav class="tabs" aria-label="Parties du guide"><div class="w" role="tablist"><button type="button" role="tab" id="t-demarrer" data-t="demarrer" aria-controls="demarrer">Démarrer</button><button type="button" role="tab" id="t-comprendre" data-t="comprendre" aria-controls="comprendre">Comprendre</button><button type="button" role="tab" id="t-prompts" data-t="prompts" aria-controls="prompts">Prompts</button><button type="button" role="tab" id="t-exemple" data-t="exemple" aria-controls="exemple">Exemple complet</button><button type="button" role="tab" id="t-blocages" data-t="blocages" aria-controls="blocages">Si ça bloque</button><button type="button" role="tab" id="t-ressources" data-t="ressources" aria-controls="ressources">Ressources</button></div></nav>
+<main class="w">
+<section class="tab" id="demarrer" role="tabpanel" aria-labelledby="t-demarrer">
+<h2>Démarrer</h2>
+<p>Le lien promis : <a href="https://github.com/xtool-org/xtool">github.com/xtool-org/xtool</a>. C'est le dépôt officiel de <strong>xtool</strong>, un outil gratuit et open source (licence MIT) qui fait sur Windows ou Linux ce que Xcode fait sur Mac : il <strong>compile</strong> ton code Swift en app iPhone, la <strong>signe</strong> avec ton compte Apple et l'<strong>installe</strong> sur ton iPhone par câble.</p>
+<p>Ce guide suit la doc officielle de xtool (version 1.27, décembre 2026), avec les solutions que les utilisateurs ont trouvées aux problèmes les plus fréquents sur Windows.</p>
+
+<h3>Ce qu'il te faut</h3>
+<ul>
+<li><strong>Un PC Windows 11</strong> (version 22H2 ou plus récente, c'est le cas de presque tous les PC à jour) ou un PC sous Linux. Sur Linux, saute les étapes 1 à 3.</li>
+<li><strong>Un iPhone et un câble qui transfère des données</strong> (pas seulement un câble de charge).</li>
+<li><strong>Un compte Apple</strong>, le même que sur ton iPhone ou un autre. Gratuit.</li>
+<li><strong>Plusieurs dizaines de Go libres</strong> : le fichier d'Xcode à télécharger pèse à lui seul plusieurs Go, et xtool le décompresse.</li>
+</ul>
+<p>Coût : <strong>0 €</strong>. Le programme développeur payant d'Apple (99 $ par an) n'est utile que pour aller plus loin, voir l'onglet <a href="#comprendre">Comprendre</a>.</p>
+
+<div class="etape"><b>1</b><h3>Installe Ubuntu dans Windows (WSL)</h3></div>
+<p>xtool tourne sous Linux. Sur Windows, on utilise <strong>WSL</strong> : un vrai Linux (Ubuntu) intégré à Windows, fourni par Microsoft. Fais un clic droit sur le menu Démarrer, choisis <strong>Terminal (administrateur)</strong> et tape :</p>
+<div class="copie cmd"><header><span>PowerShell (administrateur)</span><button type="button">Copier</button></header><pre>wsl --install</pre></div>
+<p>Redémarre le PC quand c'est demandé. Au redémarrage (ou en ouvrant Ubuntu depuis le menu Démarrer), une fenêtre Ubuntu s'ouvre et te demande de créer un nom d'utilisateur et un mot de passe Linux. Note ce mot de passe : il sert à chaque commande qui commence par <code>sudo</code>.</p>
+<div class="note"><b>Ce que tu dois voir</b><p>Une ligne qui ressemble à <code>julie@PC:~$</code>. C'est ton terminal Ubuntu. Pour le rouvrir plus tard : menu Démarrer, tape « Ubuntu ».</p></div>
+
+<div class="etape"><b>2</b><h3>Active le réseau « miroir » de WSL</h3></div>
+<p>Ce réglage permet à Ubuntu de parler au service Apple installé sur Windows (étape 3). C'est la méthode la plus fiable d'après les utilisateurs de xtool sur Windows. Dans PowerShell (pas besoin d'être administrateur) :</p>
+<div class="copie cmd"><header><span>PowerShell</span><button type="button">Copier</button></header><pre>Add-Content -Path "$env:USERPROFILE\.wslconfig" -Value "[wsl2]`nnetworkingMode=mirrored"
+wsl --shutdown</pre></div>
+<p>Si tu avais déjà un fichier <code>.wslconfig</code> avec une section <code>[wsl2]</code>, ouvre-le plutôt avec le Bloc-notes et ajoute seulement la ligne <code>networkingMode=mirrored</code> sous <code>[wsl2]</code>.</p>
+<div class="note"><b>Ce que tu dois voir</b><p>Rien de visible : <code>wsl --shutdown</code> éteint Ubuntu. Il se rallume avec le réglage la prochaine fois que tu l'ouvres.</p></div>
+
+<div class="etape"><b>3</b><h3>Installe iTunes et fais confiance à ton PC</h3></div>
+<p>Installe <strong>iTunes depuis le Microsoft Store</strong>. Il installe le service qui sait parler à l'iPhone. Si tu as déjà l'app <strong>Appareils Apple</strong>, elle fait le même travail. Branche l'iPhone avec le câble et déverrouille-le.</p>
+<div class="note"><b>Ce que tu dois voir</b><p>Sur l'iPhone : « Se fier à cet ordinateur ? ». Touche <strong>Se fier</strong> et tape ton code. iTunes affiche une petite icône d'iPhone en haut à gauche.</p></div>
+
+<div class="etape"><b>4</b><h3>Relie Ubuntu à ton iPhone</h3></div>
+<p>Ouvre Ubuntu et colle ces commandes (clic droit ou Ctrl+V pour coller). La première installe les outils qui parlent à l'iPhone. La deuxième dit à Ubuntu de passer par le service Apple de Windows.</p>
+<div class="copie cmd"><header><span>Ubuntu</span><button type="button">Copier</button></header><pre>sudo apt-get update
+sudo apt-get install -y usbmuxd libimobiledevice-utils
+echo 'export USBMUXD_SOCKET_ADDRESS=127.0.0.1:27015' &gt;&gt; ~/.bashrc
+source ~/.bashrc
+ideviceinfo -k DeviceName</pre></div>
+<div class="note"><b>Ce que tu dois voir</b><p>La dernière commande affiche <strong>le nom de ton iPhone</strong> (par exemple « iPhone de Julie »). Si tu vois une erreur, ne va pas plus loin : regarde <a href="#blocages">Si ça bloque</a>, tout le reste en dépend.</p></div>
+
+<div class="etape"><b>5</b><h3>Installe Swift</h3></div>
+<p><strong>Swift</strong> est le langage des apps Apple. On l'installe avec <strong>swiftly</strong>, l'installeur officiel de swift.org :</p>
+<div class="copie cmd"><header><span>Ubuntu</span><button type="button">Copier</button></header><pre>curl -O https://download.swift.org/swiftly/linux/swiftly-$(uname -m).tar.gz &amp;&amp; \
+tar zxf swiftly-$(uname -m).tar.gz &amp;&amp; \
+./swiftly init --quiet-shell-followup &amp;&amp; \
+. "${SWIFTLY_HOME_DIR:-$HOME/.local/share/swiftly}/env.sh" &amp;&amp; \
+hash -r
+swift --version</pre></div>
+<p>Si swiftly t'affiche une commande <code>sudo apt-get install ...</code> à lancer pour ses dépendances, copie-la et lance-la, puis refais <code>swift --version</code>.</p>
+<div class="note"><b>Ce que tu dois voir</b><p>Une ligne <code>Swift version 6.4...</code>. xtool demande Swift 6.4 ou plus récent.</p></div>
+
+<div class="etape"><b>6</b><h3>Télécharge le fichier d'Xcode (oui, sans Mac)</h3></div>
+<p>Tu n'installes pas Xcode : xtool a seulement besoin des fichiers d'iPhone qu'il contient. Ouvre <a href="https://developer.apple.com/download/all/?q=Xcode">la page des téléchargements Apple</a> dans ton navigateur Windows, connecte-toi avec ton compte Apple, accepte les conditions et télécharge <strong>Xcode 27.1</strong> (la version demandée par la doc de xtool au 31 décembre 2026). Le fichier finit par <code>.xip</code>.</p>
+<p>Il arrive dans ton dossier Téléchargements de Windows. Depuis Ubuntu, ce dossier est sous <code>/mnt/c/</code>. Pour retrouver le chemin exact :</p>
+<div class="copie cmd"><header><span>Ubuntu</span><button type="button">Copier</button></header><pre>ls /mnt/c/Users/*/Downloads/*.xip</pre></div>
+<div class="note"><b>Ce que tu dois voir</b><p>Un chemin du genre <code>/mnt/c/Users/Julie/Downloads/Xcode_27.1.xip</code>. Garde-le, tu le colles à l'étape 8. Si le nom contient un espace ou des parenthèses (« Xcode_27.1 (1).xip »), renomme le fichier dans Windows pour éviter les soucis.</p></div>
+
+<div class="etape"><b>7</b><h3>Installe xtool</h3></div>
+<div class="copie cmd"><header><span>Ubuntu</span><button type="button">Copier</button></header><pre>curl -fL \
+  "https://github.com/xtool-org/xtool/releases/latest/download/xtool-$(uname -m).AppImage" \
+  -o xtool
+chmod +x xtool
+sudo mv xtool /usr/local/bin/
+xtool --help</pre></div>
+<div class="note"><b>Ce que tu dois voir</b><p><code>OVERVIEW: Cross-platform Xcode replacement</code>, puis la liste des commandes (<code>setup</code>, <code>new</code>, <code>dev</code>...).</p></div>
+<p>Pour mettre xtool à jour plus tard (beaucoup d'erreurs de connexion se règlent comme ça), relance exactement les mêmes lignes.</p>
+
+<div class="etape"><b>8</b><h3>Connecte ton compte Apple et prépare le kit iPhone</h3></div>
+<div class="copie cmd"><header><span>Ubuntu</span><button type="button">Copier</button></header><pre>xtool setup</pre></div>
+<p>xtool te demande un mode de connexion :</p>
+<ul>
+<li><strong>0 : API Key</strong> seulement si tu as le programme développeur payant.</li>
+<li><strong>1 : Password</strong> dans tous les autres cas. Tape <code>1</code>, puis ton adresse Apple, ton mot de passe et le code à deux facteurs reçu sur ton iPhone.</li>
+</ul>
+<p>Ensuite, à « Path to Xcode.xip », colle le chemin de l'étape 6 et valide. xtool décompresse le fichier et fabrique le kit iPhone. C'est long : laisse tourner.</p>
+<div class="copie cmd"><header><span>Pour vérifier, une fois fini</span><button type="button">Copier</button></header><pre>swift sdk list</pre></div>
+<div class="note"><b>Ce que tu dois voir</b><p>Le mot <code>darwin</code>. Ton PC sait maintenant fabriquer des apps iPhone.</p></div>
+<div class="note attention"><b>Attention</b><p>Ton mot de passe part seulement chez Apple, d'après le créateur de xtool (le code est public, tu peux le vérifier). La connexion par mot de passe passe quand même par des interfaces non officielles d'Apple : par prudence, il conseille d'utiliser un compte Apple secondaire.</p></div>
+
+<div class="etape"><b>9</b><h3>Ta première app sur ton iPhone</h3></div>
+<div class="copie cmd"><header><span>Ubuntu</span><button type="button">Copier</button></header><pre>cd ~
+xtool new Hello
+cd Hello
+xtool dev</pre></div>
+<p>La première compilation prend quelques minutes. Les suivantes sont bien plus rapides. Garde l'iPhone branché et déverrouillé. Ensuite, sur l'iPhone :</p>
+<ol>
+<li>Si un message te demande d'activer le <strong>mode développeur</strong> : Réglages, Confidentialité et sécurité, <strong>Mode développeur</strong>, active-le, laisse l'iPhone redémarrer, puis relance <code>xtool dev</code>.</li>
+<li>Touche l'app <strong>Hello</strong> sur l'écran d'accueil. Au premier lancement, « Développeur non approuvé » : va dans Réglages, Général, <strong>VPN et gestion de l'appareil</strong>, touche ton adresse Apple, puis confirme que tu lui fais confiance.</li>
+</ol>
+<div class="note"><b>Ce que tu dois voir</b><p>Dans le terminal, une suite de lignes jusqu'à <code>[Installing] 100%</code> et <code>[Verifying] 100%</code>. Sur l'iPhone, l'app Hello s'ouvre sur un globe et « Hello, world! ». C'est ta première app, installée sans Mac.</p></div>
+
+<div class="etape"><b>10</b><h3>Modifie l'app et réinstalle-la</h3></div>
+<p>Installe <a href="https://code.visualstudio.com/">VS Code</a> sur Windows (garde l'option « Ajouter à PATH » cochée), puis depuis le dossier du projet dans Ubuntu :</p>
+<div class="copie cmd"><header><span>Ubuntu, dans le dossier Hello</span><button type="button">Copier</button></header><pre>code .</pre></div>
+<p>VS Code s'ouvre, relié à Ubuntu. Dans l'onglet Extensions, cherche et installe <strong>Swift</strong> : il colore le code et signale les erreurs. Ouvre <code>Sources/Hello/ContentView.swift</code> et remplace la ligne <code>Text("Hello, world!")</code> par :</p>
+<div class="copie cmd"><header><span>ContentView.swift</span><button type="button">Copier</button></header><pre>Text("Ma première app sans Mac")
+    .bold()
+    .foregroundStyle(.purple)</pre></div>
+<p>Enregistre, puis relance <code>xtool dev</code> dans Ubuntu.</p>
+<div class="note"><b>Ce que tu dois voir</b><p>Quelques secondes plus tard, l'app affiche ton texte en gras et en violet.</p></div>
+
+<h3>Le fichier prêt à installer : CLAUDE.md</h3>
+<p>Tu ne connais pas Swift ? Pas grave : Claude ou ChatGPT écrivent le code (voir <a href="#prompts">Prompts</a>). Si tu utilises <strong>Claude Code</strong>, ce fichier lui explique en une page comment est rangé un projet xtool, ce qu'il ne doit pas toucher et comment vérifier son travail. Dans le dossier de ton projet :</p>
+<div class="copie cmd"><header><span>Ubuntu, dans le dossier du projet</span><button type="button">Copier</button></header><pre>curl -fsSL https://nevios.fr/guides/fichiers/mac/CLAUDE.md -o CLAUDE.md</pre></div>
+<p>Ou <a href="/guides/fichiers/mac/CLAUDE.md">ouvre CLAUDE.md dans ton navigateur</a> pour le lire avant.</p>
+
+<h3>Sur Mac ou Linux</h3>
+<ul>
+<li><strong>Linux</strong> : saute les étapes 1 à 3 et, à l'étape 4, ne lance que les deux premières lignes puis <code>ideviceinfo -k DeviceName</code> (pas besoin de la variable <code>USBMUXD_SOCKET_ADDRESS</code>). <code>usbmuxd</code> est souvent déjà installé.</li>
+<li><strong>Mac</strong> : xtool sert à travailler sans l'interface d'Xcode, mais Xcode doit être installé. Puis <code>brew install xtool-org/tap/xtool</code> et reprends à l'étape 8 (<a href="https://xtool.sh/documentation/xtooldocs/installation-macos">la doc pour Mac</a>).</li>
+</ul>
+<div class="suite"><button type="button" data-t="comprendre">Suite : Comprendre</button></div></section>
+<section class="tab" id="comprendre" role="tabpanel" aria-labelledby="t-comprendre">
+<h2>Comprendre</h2>
+<h3>Ce que fait xtool, et ce qu'il ne fait pas</h3>
+<p>Pour qu'une app tourne sur un iPhone, il faut trois choses : la <strong>compiler</strong> (transformer le code en programme pour iPhone), la <strong>signer</strong> (Apple refuse d'installer une app qui n'est pas liée à un compte Apple) et l'<strong>installer</strong>. Jusqu'ici, seul Xcode savait faire les trois, et Xcode ne tourne que sur Mac. xtool fait les trois depuis Windows ou Linux.</p>
+<p>Il ne fait pas tout ce que fait un Mac :</p>
+<ul>
+<li><strong>Pas de simulateur</strong> : tu testes sur ton vrai iPhone (demande ouverte sur GitHub).</li>
+<li><strong>Pas d'envoi sur l'App Store</strong> pour l'instant (demande ouverte aussi). xtool sert à créer des apps pour toi, ton équipe ou tes tests.</li>
+<li><strong>Pas d'éditeur visuel</strong> : l'interface s'écrit en code avec SwiftUI. Bonne nouvelle : c'est exactement ce que Claude et ChatGPT savent bien faire.</li>
+</ul>
+
+<h3>Compte gratuit ou programme payant ?</h3>
+<div class="tw"><table>
+<thead><tr><th></th><th>Compte Apple gratuit</th><th>Programme développeur (99 $ par an)</th></tr></thead>
+<tbody>
+<tr><td>Durée de vie d'une app installée</td><td><strong>7 jours</strong>, puis relance <code>xtool dev</code></td><td>1 an</td></tr>
+<tr><td>Apps installées en même temps</td><td>3 par iPhone</td><td>Pas cette limite</td></tr>
+<tr><td>Connexion dans xtool</td><td>Mot de passe (interfaces non officielles)</td><td>Clé d'API officielle, plus fiable</td></tr>
+<tr><td>Publier sur l'App Store</td><td>Non</td><td>Oui, mais pas encore avec xtool</td></tr>
+</tbody>
+</table></div>
+<p>Ces limites viennent d'Apple, pas de xtool : elles sont les mêmes avec Xcode sur un Mac.</p>
+
+<h3>Ce que je te conseille selon ta situation</h3>
+<div class="tw"><table>
+<thead><tr><th>Ta situation</th><th>Ce que je te conseille</th></tr></thead>
+<tbody>
+<tr><td>Tu veux une petite app pour toi (minuteur, liste, calculatrice de devis)</td><td>xtool et un compte gratuit. Prévois de relancer <code>xtool dev</code> une fois par semaine.</td></tr>
+<tr><td>Tu veux tester une idée d'app avant de payer quoi que ce soit</td><td>xtool et un compte gratuit, sur ton propre iPhone. Tu ne paies Apple que si l'idée tient.</td></tr>
+<tr><td>Tu veux l'installer sur l'iPhone d'un collègue</td><td>Branche son iPhone à ton PC et lance <code>xtool dev</code>. Avec un compte gratuit, il devra aussi la réinstaller chaque semaine.</td></tr>
+<tr><td>Tu veux la vendre ou la publier sur l'App Store</td><td>Prototype avec xtool, puis programme payant. Pour l'envoi final, il te faudra un Mac tant que xtool ne le gère pas.</td></tr>
+<tr><td>Ton PC est sous Windows 10</td><td>Le mode miroir de l'étape 2 n'existe pas. Suis la méthode décrite dans <a href="https://github.com/xtool-org/xtool/issues/19#issuecomment-2898986718">ce message d'un utilisateur</a> (en anglais).</td></tr>
+</tbody>
+</table></div>
+
+<h3>Les fichiers d'un projet xtool</h3>
+<ul>
+<li><code>Sources/Hello/ContentView.swift</code> : l'écran de ton app. C'est là que tu passeras 90 % du temps.</li>
+<li><code>Sources/Hello/HelloApp.swift</code> : le point de départ de l'app. Tu n'y touches presque jamais.</li>
+<li><code>xtool.yml</code> : la carte d'identité de l'app. <code>bundleID</code> est son identifiant unique. Tu peux y ajouter <code>iconPath</code> (une icône en .png) et <code>infoPath</code> (un fichier Info.plist pour le nom affiché et les permissions).</li>
+<li><code>Package.swift</code> : la liste des ingrédients (version d'iOS minimale : 17).</li>
+</ul>
+
+<h3>Trois réflexes qui font gagner du temps</h3>
+<ul>
+<li><strong>Range tes projets dans Ubuntu</strong> (<code>cd ~</code>), pas dans <code>/mnt/c/</code> : Microsoft le recommande, la compilation va bien plus vite.</li>
+<li><strong>Vérifie sans iPhone</strong> avec <code>xtool dev build</code> : il compile sans installer. Pratique pour corriger les erreurs avant de brancher le téléphone.</li>
+<li><strong>Ne crée pas un projet par essai</strong> : chaque nouveau nom de projet consomme un des 10 identifiants de la semaine. Modifie plutôt le même projet.</li>
+</ul>
+<p>Une version 2.0 de xtool est en test (« beta ») : rechargement en direct, projets Xcode existants, apps Mac. Pour débuter, reste sur la version stable que télécharge l'étape 7.</p>
+<div class="suite"><button type="button" data-t="prompts">Suite : Prompts</button></div></section>
+<section class="tab" id="prompts" role="tabpanel" aria-labelledby="t-prompts">
+<h2>Prompts</h2>
+<p>Ces prompts marchent dans Claude ou ChatGPT. Ils rappellent à chaque fois les contraintes de xtool (pas de projet Xcode, iOS 17, fichiers dans <code>Sources/</code>), sinon l'IA te répond comme si tu avais un Mac. Remplace ce qui est entre crochets.</p>
+
+<h3>Créer une app</h3>
+<p>Le point de départ. Plus ta description est concrète (écrans, boutons, ce qui s'enregistre), meilleur est le résultat du premier coup.</p>
+<div class="copie"><header><span>Créer une app complète</span><button type="button">Copier</button></header><pre>Je crée une app iPhone avec xtool, sur Windows (WSL), sans Mac ni Xcode. Mon projet s'appelle [NomDuProjet] et a été créé avec « xtool new [NomDuProjet] ».
+
+Contraintes :
+- SwiftUI, compatible iOS 17 (UIKit seulement si SwiftUI ne sait pas le faire).
+- Tout le code va dans Sources/[NomDuProjet]/. Le fichier [NomDuProjet]App.swift contient déjà @main et affiche ContentView.
+- Pas de projet Xcode, pas de storyboard, pas de dépendance externe.
+- Pour enregistrer des données, @AppStorage ou un fichier JSON avec Codable. Pas de SwiftData.
+
+L'app :
+- Pour qui : [ex. moi, artisan plombier]
+- Ce qu'elle fait : [ex. noter mes interventions de la journée et le temps passé]
+- Les écrans : [ex. une liste, un bouton + pour ajouter, une fiche par intervention]
+- Ce qui doit être gardé quand je ferme l'app : [ex. la liste des interventions]
+
+Donne-moi chaque fichier en entier, avec son chemin exact. Puis dis-moi quoi toucher sur l'iPhone pour vérifier que chaque fonction marche.</pre></div>
+
+<h3>Faire évoluer l'app</h3>
+<p>Colle toujours le code actuel : sans lui, l'IA réécrit une app différente de la tienne.</p>
+<div class="copie"><header><span>Ajouter une fonction</span><button type="button">Copier</button></header><pre>Voici le code actuel de mon app iPhone (projet xtool, SwiftUI, iOS 17, pas de Xcode) :
+
+[colle le contenu de chaque fichier de Sources/, avec son nom au-dessus]
+
+Ajoute cette fonction : [ex. un bouton pour partager le récapitulatif de la journée par message].
+
+Règles :
+- Ne change que ce qui est nécessaire, garde le reste identique.
+- Donne-moi en entier chaque fichier modifié, avec son chemin.
+- Si la fonction demande une permission de l'iPhone (caméra, photos, micro, localisation), dis-le et donne-moi le fichier Info.plist et la ligne à ajouter dans xtool.yml.
+- Termine par la liste des fichiers modifiés et le test à faire sur l'iPhone.</pre></div>
+
+<div class="copie"><header><span>Changer le design</span><button type="button">Copier</button></header><pre>Voici l'écran principal de mon app (SwiftUI, iOS 17, projet xtool) :
+
+[colle ContentView.swift]
+
+Rends-le plus agréable sans changer ce qu'il fait :
+- Couleur principale : [ex. bleu marine], style : [ex. sobre, gros boutons faciles à toucher avec des gants]
+- Respecte le mode sombre de l'iPhone.
+- Textes lisibles, rien qui dépasse sur un petit iPhone.
+
+Donne-moi le fichier complet. Explique en 3 lignes ce que tu as changé.</pre></div>
+
+<h3>Réparer</h3>
+<p>Le plus utile au quotidien. Colle l'erreur entière, pas seulement la dernière ligne.</p>
+<div class="copie"><header><span>Corriger une erreur de compilation</span><button type="button">Copier</button></header><pre>J'utilise xtool sur Windows (WSL) pour compiler une app iPhone en SwiftUI, iOS 17, sans Xcode. La commande « xtool dev build » échoue avec ce message :
+
+[colle tout le texte affiché par le terminal]
+
+Voici le fichier concerné :
+
+[colle le fichier dont le nom apparaît dans l'erreur]
+
+Explique-moi la cause en une phrase simple, puis donne-moi le fichier corrigé en entier. Si l'erreur vient de mon installation (xtool, Swift, le kit iPhone) et pas du code, dis-le clairement au lieu de modifier le code.</pre></div>
+
+<div class="copie"><header><span>L'app se ferme toute seule</span><button type="button">Copier</button></header><pre>Mon app iPhone (SwiftUI, iOS 17, compilée avec xtool) se ferme d'un coup quand je fais ceci : [décris exactement ce que tu touches].
+
+Voici tout le code :
+
+[colle chaque fichier de Sources/ avec son nom]
+
+Cherche ce qui peut provoquer la fermeture (valeur vide forcée avec « ! », index hors de la liste, permission manquante dans Info.plist...). Donne la cause la plus probable, le fichier corrigé en entier, et le test à refaire pour vérifier.</pre></div>
+
+<h3>Finitions</h3>
+<div class="copie"><header><span>Nom, icône et permissions</span><button type="button">Copier</button></header><pre>Mon app iPhone est un projet xtool (pas de Xcode). Voici mon xtool.yml :
+
+[colle xtool.yml]
+
+Je veux :
+- que son nom sous l'icône soit : [ex. Mes chantiers]
+- une icône : j'ai un fichier PNG carré de 1024 x 1024 pixels nommé icon.png à la racine du projet
+- [si besoin] l'accès à [la caméra / les photos / le micro / la localisation] pour [la raison, en une phrase]
+
+Donne-moi le xtool.yml complet (avec iconPath et infoPath) et le fichier Info.plist complet à créer à la racine. Le texte de chaque permission doit être en français et expliquer clairement pourquoi l'app en a besoin.</pre></div>
+
+<div class="copie"><header><span>Relecture avant de l'utiliser pour de vrai</span><button type="button">Copier</button></header><pre>Relis le code de mon app iPhone (SwiftUI, iOS 17, projet xtool) comme un développeur exigeant :
+
+[colle chaque fichier de Sources/ avec son nom]
+
+Je vais m'en servir tous les jours pour [usage]. Liste :
+1. Ce qui peut faire perdre mes données (fermeture de l'app, redémarrage, réinstallation avec xtool dev).
+2. Ce qui peut faire planter l'app.
+3. Ce qui est difficile à utiliser d'une main.
+
+Classe chaque point par gravité. Pour les deux plus graves, donne la correction avec le fichier complet. Ne change rien d'autre.</pre></div>
+
+<h3>Avec Claude Code</h3>
+<p>Si Claude Code est installé dans Ubuntu, il peut modifier les fichiers et lancer la compilation lui-même. Télécharge d'abord le <a href="/guides/fichiers/mac/CLAUDE.md">CLAUDE.md</a> dans le dossier du projet (onglet Démarrer), puis lance <code>claude</code> dans ce dossier.</p>
+<div class="copie"><header><span>Dans Claude Code</span><button type="button">Copier</button></header><pre>Lis CLAUDE.md. Puis ajoute à mon app : [la fonction voulue, avec un exemple concret d'utilisation].
+
+Avant de coder, propose-moi un plan en 5 lignes maximum et attends mon accord. Ensuite, code, lance « xtool dev build » et corrige jusqu'à ce que la compilation passe. Termine par ce que je dois toucher sur l'iPhone pour vérifier, une fois que j'aurai lancé « xtool dev ».</pre></div>
+<div class="suite"><button type="button" data-t="exemple">Suite : Exemple complet</button></div></section>
+<section class="tab" id="exemple" role="tabpanel" aria-labelledby="t-exemple">
+<h2>Exemple complet</h2>
+<p>Un exemple pour voir le chemin entier. Sophie est coach sportive. Elle veut un minuteur de fractionné sur son iPhone pour ses cours : 30 secondes d'effort, 15 de repos, 8 tours, avec un gros affichage lisible à 3 mètres. Elle a un PC Windows et pas de Mac. Elle a déjà fait les étapes 1 à 8 de l'onglet Démarrer.</p>
+
+<div class="etape"><b>1</b><h3>Créer le projet</h3></div>
+<div class="copie cmd"><header><span>Ubuntu</span><button type="button">Copier</button></header><pre>cd ~
+xtool new Fractionne
+cd Fractionne
+code .</pre></div>
+
+<div class="etape"><b>2</b><h3>Demander le code</h3></div>
+<p>Elle envoie le prompt « Créer une app complète », rempli :</p>
+<div class="copie"><header><span>Le prompt de Sophie</span><button type="button">Copier</button></header><pre>Je crée une app iPhone avec xtool, sur Windows (WSL), sans Mac ni Xcode. Mon projet s'appelle Fractionne et a été créé avec « xtool new Fractionne ».
+
+Contraintes :
+- SwiftUI, compatible iOS 17 (UIKit seulement si SwiftUI ne sait pas le faire).
+- Tout le code va dans Sources/Fractionne/. Le fichier FractionneApp.swift contient déjà @main et affiche ContentView.
+- Pas de projet Xcode, pas de storyboard, pas de dépendance externe.
+- Pour enregistrer des données, @AppStorage ou un fichier JSON avec Codable. Pas de SwiftData.
+
+L'app :
+- Pour qui : moi, coach sportive, pendant mes cours collectifs
+- Ce qu'elle fait : un minuteur de fractionné. Je règle le temps d'effort, le temps de repos et le nombre de tours, puis je lance.
+- Les écrans : un écran de réglage avec trois valeurs et un bouton Démarrer, puis un écran plein écran avec le compte à rebours en très gros, « EFFORT » sur fond rouge ou « REPOS » sur fond vert, et le tour en cours (ex. 3/8). Un bouton Pause et un bouton Arrêter.
+- Ce qui doit être gardé quand je ferme l'app : mes derniers réglages.
+- Bonus : un son court au changement entre effort et repos, et l'écran ne doit pas se mettre en veille pendant la séance.
+
+Donne-moi chaque fichier en entier, avec son chemin exact. Puis dis-moi quoi toucher sur l'iPhone pour vérifier que chaque fonction marche.</pre></div>
+
+<div class="etape"><b>3</b><h3>Coller, compiler, corriger</h3></div>
+<p>Elle colle chaque fichier à l'endroit indiqué dans VS Code, puis vérifie sans brancher l'iPhone :</p>
+<div class="copie cmd"><header><span>Ubuntu, dans Fractionne</span><button type="button">Copier</button></header><pre>xtool dev build</pre></div>
+<p>Si une erreur s'affiche, elle la copie en entier dans le prompt « Corriger une erreur de compilation ». En général, un ou deux allers-retours suffisent.</p>
+
+<div class="etape"><b>4</b><h3>Installer et tester</h3></div>
+<div class="copie cmd"><header><span>Ubuntu, iPhone branché</span><button type="button">Copier</button></header><pre>xtool dev</pre></div>
+<p>Elle suit la liste de tests donnée par l'IA : réglages gardés après fermeture de l'app, passage effort/repos, pause, arrêt, écran qui reste allumé.</p>
+<div class="note"><b>Ce que tu dois voir</b><p>L'app Fractionne sur l'écran d'accueil. Si un test échoue, elle décrit exactement ce qu'elle voit dans le prompt « Ajouter une fonction » ou « L'app se ferme toute seule ».</p></div>
+
+<div class="etape"><b>5</b><h3>Les finitions</h3></div>
+<p>Avec le prompt « Nom, icône et permissions », elle ajoute une icône et le nom « Fractionné » sous l'icône. Pas de permission à demander ici : un minuteur n'a besoin ni de la caméra ni des photos.</p>
+
+<div class="etape"><b>6</b><h3>Chaque semaine</h3></div>
+<p>Avec un compte Apple gratuit, l'app cesse de s'ouvrir au bout de 7 jours. Le dimanche soir, Sophie branche son iPhone et relance <code>xtool dev</code> dans le dossier Fractionne : l'app est re-signée pour 7 jours, ses réglages restent en place.</p>
+<div class="suite"><button type="button" data-t="blocages">Suite : Si ça bloque</button></div></section>
+<section class="tab" id="blocages" role="tabpanel" aria-labelledby="t-blocages">
+<h2>Si ça bloque</h2>
+<p>Les problèmes les plus fréquents remontés par les utilisateurs de xtool, surtout sur Windows. Premier réflexe dans presque tous les cas : <strong>mettre xtool à jour</strong> (relance les commandes de l'étape 7).</p>
+
+<details><summary>« Error: muxError » ou xtool reste bloqué sur « [Connecting] »</summary><div>
+<p>Ubuntu n'arrive pas à parler à l'iPhone. Vérifie dans l'ordre :</p>
+<ol>
+<li>L'iPhone est branché, déverrouillé, et iTunes (ou Appareils Apple) le voit sur Windows.</li>
+<li>Tu as bien touché <strong>Se fier</strong> sur l'iPhone. Si le message n'est jamais apparu, débranche, ouvre iTunes, rebranche.</li>
+<li>Dans Ubuntu, <code>echo $USBMUXD_SOCKET_ADDRESS</code> affiche <code>127.0.0.1:27015</code>. Sinon, refais l'étape 4.</li>
+<li>Le mode miroir est actif : refais l'étape 2, puis ferme et rouvre Ubuntu.</li>
+<li><code>ideviceinfo -k DeviceName</code> affiche le nom de l'iPhone. Tant que ce n'est pas le cas, <code>xtool dev</code> ne marchera pas.</li>
+</ol>
+<p>Si tu as suivi d'abord la méthode USB de Microsoft (usbipd) et que ça reste bloqué, c'est un problème connu : les utilisateurs conseillent la méthode iTunes de ce guide.</p>
+</div></details>
+
+<details><summary>« ERROR: No device found! » quand tu lances ideviceinfo</summary><div>
+<p>Le service Apple de Windows ne voit pas l'iPhone, ou Ubuntu ne le trouve pas. Change de câble (beaucoup de câbles ne font que la charge), essaie un autre port USB, vérifie qu'iTunes affiche l'icône de l'iPhone, puis relance la commande.</p>
+</div></details>
+
+<details><summary>Le code à deux facteurs n'arrive jamais pendant « xtool setup »</summary><div>
+<p>Un changement côté Apple a cassé l'envoi des codes par SMS en octobre 2026. Une correction est sortie avec xtool 1.23 : mets xtool à jour et relance <code>xtool auth login</code>. Si le code n'arrive toujours pas, le créateur de xtool donne cette astuce :</p>
+<ol>
+<li>Lance <code>xtool auth login</code> et va jusqu'à la ligne <code>Code:</code>.</li>
+<li>Sur ton ordinateur, ouvre <a href="https://account.apple.com">account.apple.com</a> et connecte-toi au même compte.</li>
+<li>Un code s'affiche sur ton iPhone. Note-le, ferme la page <strong>sans</strong> l'y taper, et tape-le dans xtool.</li>
+</ol>
+<p>Détails dans <a href="https://github.com/xtool-org/xtool/discussions/368">l'annonce officielle</a> (en anglais).</p>
+</div></details>
+
+<details><summary>« This action cannot be completed at this time » ou une autre erreur de connexion Apple</summary><div>
+<p>Les erreurs de connexion par mot de passe (-80045, 29004, 503...) viennent des changements fréquents d'Apple. Elles sont corrigées au fil des versions de xtool. Mets xtool à jour (étape 7), puis reconnecte-toi avec <code>xtool auth login</code>. Après une mise à jour, xtool peut te demander de te reconnecter : c'est normal.</p>
+</div></details>
+
+<details><summary>« No space left on device » pendant l'extraction de Xcode, alors que ton disque a de la place</summary><div>
+<p>L'extraction passe par un dossier temporaire trop petit. Donne-lui un autre dossier :</p>
+<div class="copie cmd"><header><span>Ubuntu</span><button type="button">Copier</button></header><pre>mkdir -p ~/.temporary
+TMPDIR=~/.temporary xtool setup</pre></div>
+</div></details>
+
+<details><summary>« Développeur non approuvé » ou « Developer Mode » sur l'iPhone</summary><div>
+<p><strong>Développeur non approuvé</strong> : normal la première fois. Réglages, Général, <strong>VPN et gestion de l'appareil</strong>, touche ton adresse Apple, puis confirme que tu lui fais confiance.</p>
+<p><strong>Developer Mode</strong> demandé par xtool : Réglages, Confidentialité et sécurité, tout en bas <strong>Mode développeur</strong>. Active-le, l'iPhone redémarre, confirme, puis relance <code>xtool dev</code>.</p>
+</div></details>
+
+<details><summary>L'app ne s'ouvre plus au bout d'une semaine</summary><div>
+<p>Avec un compte gratuit, la signature d'Apple dure 7 jours. Branche l'iPhone et relance <code>xtool dev</code> dans le dossier du projet : l'app est re-signée, tes données restent.</p>
+</div></details>
+
+<details><summary>Erreur qui parle d'une limite d'« App ID »</summary><div>
+<p>Un compte gratuit ne peut créer que 10 identifiants d'app par semaine, et chaque nouveau projet en utilise un. Attends quelques jours, et réutilise tes projets existants au lieu d'en créer un par essai.</p>
+</div></details>
+<div class="suite"><button type="button" data-t="ressources">Suite : Ressources</button></div></section>
+<section class="tab" id="ressources" role="tabpanel" aria-labelledby="t-ressources">
+<h2>Ressources</h2>
+<h3>xtool</h3>
+<ul class="liens">
+<li><a href="https://github.com/xtool-org/xtool">Le dépôt GitHub de xtool</a><span>Le lien promis dans la vidéo. Code source, questions et problèmes connus.</span></li>
+<li><a href="https://xtool.sh/documentation/xtooldocs/installation-linux">L'installation officielle sur Windows et Linux</a><span>En anglais. À relire si une version demande un autre Xcode que la 27.1.</span></li>
+<li><a href="https://xtool.sh/tutorials/xtooldocs/first-app">Le tutoriel officiel de la première app</a><span>En anglais, avec des captures de chaque écran de l'iPhone.</span></li>
+<li><a href="https://github.com/xtool-org/xtool/releases">Les versions de xtool</a><span>Ce qui change à chaque mise à jour, et la version 2.0 en test.</span></li>
+</ul>
+<h3>Windows et Apple</h3>
+<ul class="liens">
+<li><a href="https://learn.microsoft.com/fr-fr/windows/wsl/install">Installer WSL</a><span>La doc de Microsoft en français, si <code>wsl --install</code> coince.</span></li>
+<li><a href="https://learn.microsoft.com/fr-fr/windows/wsl/networking">Le mode réseau miroir de WSL</a><span>En français. Ce que fait le réglage de l'étape 2.</span></li>
+<li><a href="https://learn.microsoft.com/fr-fr/windows/wsl/connect-usb">Brancher un appareil USB à WSL</a><span>La méthode USB officielle (usbipd), l'autre option si la méthode iTunes ne te convient pas.</span></li>
+<li><a href="https://www.swift.org/install/linux/">Installer Swift sur Linux</a><span>La page officielle de swiftly.</span></li>
+<li><a href="https://developer.apple.com/download/all/?q=Xcode">Les téléchargements Apple</a><span>Pour récupérer le fichier d'Xcode avec ton compte Apple.</span></li>
+<li><a href="https://developer.apple.com/programs/">Le programme développeur Apple</a><span>Si tu veux passer au compte payant et publier un jour sur l'App Store.</span></li>
+</ul>
+<h3>Écrire tes apps</h3>
+<ul class="liens">
+<li><a href="https://code.visualstudio.com/docs/remote/wsl">VS Code avec WSL</a><span>Pour modifier tes fichiers Ubuntu depuis Windows avec <code>code .</code>.</span></li>
+<li><a href="https://developer.apple.com/tutorials/swiftui">Les tutoriels SwiftUI d'Apple</a><span>En anglais. Pour comprendre le code que l'IA t'écrit.</span></li>
+<li><a href="/ressources/claude-ou-chatgpt-pour-coder">Claude ou ChatGPT pour coder</a><span>Mon comparatif, pour choisir l'IA qui écrira ton app.</span></li>
+<li><a href="/ressources/guide-claude">Mon guide complet de Claude</a><span>Les offres, les modèles et les bases pour bien lui parler.</span></li>
+</ul>
+</section>
+
+</main>
+<footer><div class="w">
+<p><strong>Tu bloques ?</strong> Réponds au mail qui t'a amené ici, je lis tout. Ou pose ta question sur <a href="https://discord.com/invite/Mvq8UNaRQf?src=guide-mac">le Discord</a> : j'y réponds en direct chaque samedi à 18 h.</p>
+<p><strong>Tu veux que ce soit installé chez toi ?</strong> <a href="https://cal.com/igor-sautier/audit-des-taches-automatisables">Réserve 30 minutes avec moi</a>.</p>
+<p class="petit">Guide vérifié le 31 décembre 2026. © Igor Sautier, Nevios · <a href="/mentions-legales">Mentions légales</a></p>
+</div></footer>
+<script>
+(function(){
+document.documentElement.classList.add('js');
+var b=[].slice.call(document.querySelectorAll('[role=tab]')),s=[].slice.call(document.querySelectorAll('section.tab'));
+function go(id,scroll){
+  var el=id&&document.getElementById(id),sec=el&&el.closest('section.tab');
+  if(!sec){sec=s[0];el=null}
+  s.forEach(function(x){x.hidden=x!==sec});
+  b.forEach(function(x){var on=x.dataset.t===sec.id;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;
+    if(on){var p=x.parentNode;p.scrollLeft=x.offsetLeft-p.offsetLeft-20}});
+  if(scroll){(el||sec).scrollIntoView()}
+}
+function open(id){history.pushState(null,'','#'+id);go(id,true)}
+b.forEach(function(x,i){x.onclick=function(){open(x.dataset.t)};
+  x.onkeydown=function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){var n=b[(i+d+b.length)%b.length];n.focus();open(n.dataset.t)}}});
+[].forEach.call(document.querySelectorAll('.suite button'),function(x){x.onclick=function(){open(x.dataset.t)}});
+window.addEventListener('popstate',function(){go(location.hash.slice(1),true)});
+window.addEventListener('hashchange',function(){go(location.hash.slice(1),true)});
+go(location.hash.slice(1),!!location.hash);
+[].forEach.call(document.querySelectorAll('.copie button'),function(x){x.onclick=function(){
+  var pre=x.closest('.copie').querySelector('pre'),t=pre.textContent;
+  function ok(){x.textContent='Copié';setTimeout(function(){x.textContent='Copier'},1600)}
+  function sel(){var r=document.createRange();r.selectNodeContents(pre);var g=getSelection();g.removeAllRanges();g.addRange(r);try{document.execCommand('copy')?ok():0}catch(e){}}
+  navigator.clipboard?navigator.clipboard.writeText(t).then(ok,sel):sel();
+}});
+})();
+</script>
+</body>
+</html>
