@@ -328,7 +328,7 @@ ${schema}
     <a href="/a-propos" class="mm-link"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg> &Agrave; propos</a>
   </div>
   <div class="mm-bottom">
-    <p>Rejoins 1 500+ lecteurs</p>
+    <p>Rejoins 3 000+ lecteurs</p>
     <div class="mm-sub">Chaque mardi. Pas de spam.</div>
     <a href="#subscribe" class="mm-cta">S'inscrire &agrave; la newsletter</a>
   </div>
@@ -532,7 +532,7 @@ function archivePage(items) {
   <h1>Toutes les newsletters.</h1>
   <p class="lead">Ce qui a vraiment chang&eacute; dans l'IA, ce que &ccedil;a change pour toi, et un truc &agrave; faire tout de suite. Chaque mardi.</p>
   <div class="sub-box" id="subscribe">
-    <p>Rejoins 1 500+ lecteurs. Chaque mardi dans ta bo&icirc;te mail.</p>
+    <p>Rejoins 3 000+ lecteurs. Chaque mardi dans ta bo&icirc;te mail.</p>
     ${subForm('S\'inscrire gratuitement')}
   </div>
   <div class="nl-list">
